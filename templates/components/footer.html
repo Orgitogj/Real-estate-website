@@ -1,0 +1,75 @@
+{% load static i18n %}
+<footer class="footer">
+  <div class="footer__main">
+    <div class="container">
+      <div class="footer__grid">
+
+        <div class="footer__brand">
+          <a href="{% url 'home' %}" class="footer__wordmark">Valor<span>Estate</span></a>
+          <p class="footer__bio">
+            {% trans "Platforma premium e pronave në Shqipëri. Agjenci të verifikuara, agjentë profesionistë dhe listime të përditësuara çdo ditë." %}
+          </p>
+          <span class="footer__badge">
+            <i class="fas fa-award"></i>{% trans "15 vjet eksperiencë" %}
+          </span>
+          <div class="footer__socials">
+            <a href="#" class="footer__social" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="footer__social" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="footer__social" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" class="footer__social" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+
+        <div>
+          <h5 class="footer__title">{% trans "Shërbimet" %}</h5>
+          <ul class="footer__links">
+            <li><a href="{% url 'property_list' %}?transaction=sale"><i class="fas fa-chevron-right"></i>{% trans "Prona për shitje" %}</a></li>
+            <li><a href="{% url 'property_list' %}?transaction=rent"><i class="fas fa-chevron-right"></i>{% trans "Prona me qira" %}</a></li>
+            <li><a href="{% url 'property_map' %}"><i class="fas fa-chevron-right"></i>{% trans "Kërko në hartë" %}</a></li>
+            <li><a href="{% url 'valuation' %}"><i class="fas fa-chevron-right"></i>{% trans "Vlerësim prone" %}</a></li>
+            <li><a href="{% url 'agency_list' %}"><i class="fas fa-chevron-right"></i>{% trans "Agjencitë partnere" %}</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h5 class="footer__title">{% trans "Lidhje të shpejta" %}</h5>
+          <ul class="footer__links">
+            <li><a href="{% url 'about' %}"><i class="fas fa-chevron-right"></i>{% trans "Rreth nesh" %}</a></li>
+            <li><a href="{% url 'agent_list' %}"><i class="fas fa-chevron-right"></i>{% trans "Ekipi ynë" %}</a></li>
+            <li><a href="{% url 'blog' %}"><i class="fas fa-chevron-right"></i>{% trans "Blog & lajme" %}</a></li>
+            <li><a href="{% url 'careers' %}"><i class="fas fa-chevron-right"></i>{% trans "Karriera" %}</a></li>
+            <li><a href="{% url 'testimonial_submit' %}"><i class="fas fa-chevron-right"></i>{% trans "Lër përshtypjen" %}</a></li>
+            <li><a href="{% url 'contact' %}"><i class="fas fa-chevron-right"></i>{% trans "Kontakt" %}</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h5 class="footer__title">{% trans "Na kontaktoni" %}</h5>
+          <ul class="footer__contact">
+            <li>
+              <i class="fas fa-location-dot"></i>
+              <span>{% trans "Rruga Myslym Shyri, Nr. 24" %}<br>{% trans "Tiranë, Shqipëri" %}</span>
+            </li>
+            <li><i class="fas fa-phone"></i><a href="tel:+355692963205">+355 69 296 3205</a></li>
+            <li><i class="fas fa-envelope"></i><a href="mailto:info@valorestate.com">info@valorestate.com</a></li>
+            <li><i class="fas fa-clock"></i><span>{% trans "E hënë – E premte, 09:00 – 18:00" %}</span></li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="footer__bottom">
+    <div class="container footer__bottom-inner">
+      <span>© {% now "Y" %} ValorEstate. {% trans "Të gjitha të drejtat e rezervuara." %}</span>
+      <div class="footer__bottom-links">
+        <a href="{% url 'privacy_policy' %}">{% trans "Politika e Privatësisë" %}</a>
+        <span style="opacity:.4">·</span>
+        <a href="{% url 'terms_of_use' %}">{% trans "Kushtet e Përdorimit" %}</a>
+        <span style="opacity:.4">·</span>
+        <a href="{% url 'agency:login' %}">{% trans "Për agjencitë" %}</a>
+      </div>
+    </div>
+  </div>
+</footer>

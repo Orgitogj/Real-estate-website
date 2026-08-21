@@ -1,0 +1,86 @@
+{% extends "agency/_base.html" %}
+{% load i18n %}
+
+{% block title %}{% if action == 'edit' %}{% trans "Ndrysho agjentin" %}{% else %}{% trans "Shto agjent" %}{% endif %} — ValorEstate{% endblock %}
+{% block page_title %}{% if action == 'edit' %}{% trans "Ndrysho agjentin" %}{% else %}{% trans "Shto agjent të ri" %}{% endif %}{% endblock %}
+{% block page_sub %}
+  {% if agent %}<p class="dash-header__sub">{{ agent.full_name }}</p>{% endif %}
+{% endblock %}
+
+{% block header_actions %}
+  <a href="{% url 'agency:agents' %}" class="btn btn--outline btn--sm"><i class="fas fa-arrow-left"></i> {% trans "Kthehu" %}</a>
+{% endblock %}
+
+{% block content %}
+
+<div class="split">
+  <form method="post" enctype="multipart/form-data" novalidate class="card card--pad flex flex-col gap-4">
+    {% csrf_token %}
+
+    {% for error in form.non_field_errors %}<div class="form-errors">{{ error }}</div>{% endfor %}
+
+    {% if action == 'add' %}
+      <div class="form-section">
+        <span class="form-section__title"><i class="fas fa-user-plus"></i> {% trans "Llogaria e agjentit" %}</span>
+        <div class="form-grid form-grid--2">
+          {% field form.full_name icon="fa-user" %}
+          {% field form.email icon="fa-envelope" %}
+          {% field form.phone icon="fa-phone" %}
+          {% field form.role icon="fa-briefcase" %}
+          {% field form.specialization %}
+          {% field form.password icon="fa-lock" %}
+        </div>
+        <span class="field__hint">
+          <i class="fas fa-circle-info"></i>
+          {% trans "Agjenti do të hyjë me këtë email dhe fjalëkalim te paneli i agjentit." %}
+        </span>
+      </div>
+    {% else %}
+      <div class="form-section">
+        <span class="form-section__title"><i class="fas fa-user"></i> {% trans "Të dhënat e agjentit" %}</span>
+        <div class="form-grid form-grid--2">
+          {% field form.full_name icon="fa-user" %}
+          {% field form.email icon="fa-envelope" %}
+          {% field form.phone icon="fa-phone" %}
+          {% field form.role icon="fa-briefcase" %}
+          {% field form.specialization %}
+          {% field form.experience_years %}
+          {% field form.photo %}
+          {% field form.linkedin %}
+          {% field form.instagram %}
+        </div>
+        {% field form.bio %}
+        <div class="check-grid">
+          <label class="check-row">{{ form.is_active }} <span>{% trans "Aktiv" %}</span></label>
+          <label class="check-row">{{ form.show_on_about }} <span>{% trans "Shfaq te 'Rreth Nesh'" %}</span></label>
+        </div>
+      </div>
+    {% endif %}
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn--primary">
+        <i class="fas fa-floppy-disk"></i>
+        {% if action == 'edit' %}{% trans "Ruaj ndryshimet" %}{% else %}{% trans "Krijo agjentin" %}{% endif %}
+      </button>
+      <a href="{% url 'agency:agents' %}" class="btn btn--ghost">{% trans "Anulo" %}</a>
+    </div>
+  </form>
+
+  <aside class="sticky-aside">
+    <div class="card card--pad">
+      <h3 class="card__title mb-4"><i class="fas fa-circle-info"></i> {% trans "Çfarë mund të bëjë agjenti" %}</h3>
+      <ul class="feature-list" style="grid-template-columns:1fr">
+        <li><i class="fas fa-building"></i> {% trans "Shton dhe përditëson pronat e veta" %}</li>
+        <li><i class="fas fa-inbox"></i> {% trans "Përgjigjet kërkesave të klientëve" %}</li>
+        <li><i class="fas fa-calendar-check"></i> {% trans "Konfirmon ose refuzon vizita" %}</li>
+        <li><i class="fas fa-user-gear"></i> {% trans "Menaxhon profilin e vet publik" %}</li>
+      </ul>
+      <p class="text-muted mt-4" style="font-size:var(--fs-xs)">
+        <i class="fas fa-shield-halved"></i>
+        {% trans "Agjenti nuk sheh të dhënat e agjentëve të tjerë dhe as CRM-në e agjencisë." %}
+      </p>
+    </div>
+  </aside>
+</div>
+
+{% endblock %}

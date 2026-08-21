@@ -1,0 +1,126 @@
+{% extends "agent/_base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Kërkesat" %} — ValorEstate{% endblock %}
+{% block page_title %}{% trans "Kërkesat e klientëve" %}{% endblock %}
+{% block page_sub %}<p class="dash-header__sub">{{ total }} {% trans "kërkesa" %}</p>{% endblock %}
+
+{% block content %}
+
+<form method="get" class="table-toolbar">
+  <div class="table-toolbar__filters">
+    <div class="table-toolbar__search">
+      <input type="search" name="q" class="input" value="{{ q }}" placeholder="{% trans 'Emër, email ose pronë…' %}" data-search-input>
+    </div>
+    <select name="status" class="input select" data-inline-select style="min-width:190px">
+      <option value="">{% trans "Të gjitha statuset" %}</option>
+      {% for value, label in statuses %}
+        <option value="{{ value }}" {% if active_status == value %}selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <span class="table-count"><strong>{{ total }}</strong> {% trans "rezultate" %}</span>
+</form>
+
+{% if leads %}
+  <div class="table-wrap">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>{% trans "Klienti" %}</th>
+          <th>{% trans "Prona" %}</th>
+          <th>{% trans "Mesazhi" %}</th>
+          <th>{% trans "Statusi" %}</th>
+          <th>{% trans "Data" %}</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for lead in leads %}
+          <tr>
+            <td>
+              <div class="table__primary">
+                <span class="avatar avatar--sm">{{ lead.name|initials }}</span>
+                <div>
+                  <span class="table__name">{{ lead.name }}</span>
+                  <span class="table__sub">{{ lead.email }}{% if lead.phone %} · {{ lead.phone }}{% endif %}</span>
+                </div>
+              </div>
+            </td>
+            <td>
+              {% if lead.property %}
+                <a href="{{ lead.property.get_absolute_url }}" class="table__sub">{{ lead.property.title|truncatechars:36 }}</a>
+              {% else %}—{% endif %}
+            </td>
+            <td><span class="table__sub clamp-2" style="max-width:280px;display:block">{{ lead.message }}</span></td>
+            <td>
+              <form method="post" action="{% url 'agent:lead_status' lead.pk %}">
+                {% csrf_token %}
+                <select name="status" class="input select" data-inline-select style="min-width:150px;padding:6px 30px 6px 10px;font-size:var(--fs-xs)">
+                  {% for value, label in statuses %}
+                    <option value="{{ value }}" {% if lead.status == value %}selected{% endif %}>{{ label }}</option>
+                  {% endfor %}
+                </select>
+              </form>
+            </td>
+            <td class="table__sub">{{ lead.created_at|date:"d/m/Y H:i" }}</td>
+            <td class="table__actions">
+              <button type="button" class="icon-btn" title="{% trans 'Përgjigju' %}"
+                      data-modal-open="reply-modal"
+                      data-action="{% url 'agent:lead_reply' lead.pk %}"
+                      data-fillclient="{{ lead.name }}"
+                      data-fillmessage="{{ lead.message }}">
+                <i class="fas fa-reply"></i>
+              </button>
+              <a href="mailto:{{ lead.email }}" class="icon-btn" title="Email"><i class="fas fa-envelope"></i></a>
+            </td>
+          </tr>
+          {% if lead.reply %}
+            <tr>
+              <td colspan="6" style="background:var(--gold-soft)">
+                <strong style="font-size:var(--fs-xs);text-transform:uppercase;letter-spacing:.08em;color:var(--gold-dark)">
+                  <i class="fas fa-reply"></i> {% trans "Përgjigja juaj" %} · {{ lead.replied_at|date:"d/m/Y H:i" }}
+                </strong>
+                <p style="font-size:var(--fs-sm);margin-top:6px">{{ lead.reply|linebreaksbr }}</p>
+              </td>
+            </tr>
+          {% endif %}
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  {% include "components/pagination.html" with page_obj=page_obj %}
+{% else %}
+  {% empty_state title=_("Asnjë kërkesë") message=_("Kërkesat e reja nga faqja publike do të shfaqen këtu.") icon="fa-inbox" %}
+{% endif %}
+
+<div class="modal-overlay" id="reply-modal">
+  <div class="modal">
+    <div class="modal__head">
+      <span class="modal__title"><i class="fas fa-reply"></i> {% trans "Përgjigju kërkesës" %}</span>
+      <button type="button" class="modal__close" data-modal-close><i class="fas fa-xmark"></i></button>
+    </div>
+    <form method="post" action="">
+      {% csrf_token %}
+      <div class="modal__body">
+        <div class="field">
+          <span class="field__label">{% trans "Klienti" %}</span>
+          <p data-slot="client" style="font-weight:600"></p>
+        </div>
+        <div class="field">
+          <span class="field__label">{% trans "Mesazhi origjinal" %}</span>
+          <p data-slot="message" class="text-muted" style="font-size:var(--fs-sm)"></p>
+        </div>
+        {% field reply_form.reply %}
+        {% field reply_form.status %}
+      </div>
+      <div class="modal__foot">
+        <button type="button" class="btn btn--ghost" data-modal-close>{% trans "Anulo" %}</button>
+        <button type="submit" class="btn btn--primary"><i class="fas fa-paper-plane"></i> {% trans "Dërgo përgjigjen" %}</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+{% endblock %}

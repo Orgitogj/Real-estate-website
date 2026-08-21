@@ -1,0 +1,64 @@
+{% extends "superadmin/agency/_base.html" %}
+{% load i18n %}
+
+{% block title %}{{ agency.name }} — {% trans "Klientët" %}{% endblock %}
+{% block page_title %}{% trans "Klientët (CRM) e agjencisë" %}{% endblock %}
+
+{% block workspace %}
+
+<div class="table-toolbar">
+  <span class="table-count"><strong>{{ total }}</strong> {% trans "klientë" %}</span>
+  <a href="{% url 'superadmin:agency_export' agency.pk 'clients' %}" class="btn btn--outline btn--sm">
+    <i class="fas fa-file-csv"></i> {% trans "Eksporto CSV" %}
+  </a>
+</div>
+
+{% if clients %}
+  <div class="table-wrap">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>{% trans "Klienti" %}</th>
+          <th>{% trans "Agjenti" %}</th>
+          <th>{% trans "Prona me interes" %}</th>
+          <th>{% trans "Burimi" %}</th>
+          <th>{% trans "Statusi" %}</th>
+          <th>{% trans "Krijuar" %}</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for client in clients %}
+          <tr>
+            <td>
+              <div class="table__primary">
+                <span class="avatar avatar--sm">{{ client.name|initials }}</span>
+                <div>
+                  <span class="table__name">{{ client.name }}</span>
+                  <span class="table__sub">{{ client.email|default:"—" }}{% if client.phone %} · {{ client.phone }}{% endif %}</span>
+                </div>
+              </div>
+            </td>
+            <td class="table__sub">{{ client.agent.full_name|default:"—" }}</td>
+            <td class="table__sub">
+              {% if client.related_property %}{{ client.related_property.title|truncatechars:26 }}{% else %}—{% endif %}
+            </td>
+            <td><span class="badge badge--muted">{{ client.get_source_display }}</span></td>
+            <td><span class="badge badge--{{ client.status|status_tone }}">{{ client.get_status_display }}</span></td>
+            <td class="table__sub">{{ client.created_at|date:"d/m/Y" }}</td>
+            <td class="table__actions">
+              <span class="icon-btn read-only-action" title="{% trans 'Vetëm lexim' %}" aria-disabled="true"><i class="fas fa-pen"></i></span>
+              <span class="icon-btn read-only-action" title="{% trans 'Vetëm lexim' %}" aria-disabled="true"><i class="fas fa-trash"></i></span>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  {% include "components/pagination.html" with page_obj=page_obj %}
+{% else %}
+  {% empty_state title=_("Asnjë klient në CRM") icon="fa-users" %}
+{% endif %}
+
+{% endblock %}

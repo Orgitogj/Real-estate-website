@@ -1,0 +1,66 @@
+{% extends "agency/reports/_base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Raport financiar" %} — ValorEstate{% endblock %}
+{% block page_title %}{% trans "Raport financiar" %}{% endblock %}
+
+{% block report %}
+
+<form method="get" class="card card--pad mb-4">
+  <div class="form-grid form-grid--3">
+    <div class="field">
+      <label class="field__label" for="r-from">{% trans "Nga data" %}</label>
+      <input type="date" id="r-from" name="from" class="input" value="{{ date_from }}">
+    </div>
+    <div class="field">
+      <label class="field__label" for="r-to">{% trans "Deri në datë" %}</label>
+      <input type="date" id="r-to" name="to" class="input" value="{{ date_to }}">
+    </div>
+    <div class="field">
+      <label class="field__label">&nbsp;</label>
+      <button type="submit" class="btn btn--primary"><i class="fas fa-filter"></i> {% trans "Apliko" %}</button>
+    </div>
+  </div>
+</form>
+
+<div class="stat-row">
+  {% stat_card _("Marrëveshje") report.total "fa-file-signature" "default" %}
+  {% stat_card _("Vlera totale") report.total_value|money:"EUR" "fa-coins" "success" %}
+  {% stat_card _("Arkëtuar") report.total_paid|money:"EUR" "fa-hand-holding-dollar" "info" %}
+  {% stat_card _("Për t'u arkëtuar") report.outstanding|money:"EUR" "fa-clock" "danger" %}
+</div>
+
+<div class="panel-row">
+  <div class="card card--pad">
+    <h3 class="card__title mb-4"><i class="fas fa-chart-simple"></i> {% trans "Përmbledhje" %}</h3>
+    <div class="kv-list">
+      <div class="kv-list__row"><span class="kv-list__key">{% trans "Shitje" %}</span><span class="kv-list__value">{{ report.sales }}</span></div>
+      <div class="kv-list__row"><span class="kv-list__key">{% trans "Qira" %}</span><span class="kv-list__value">{{ report.rentals }}</span></div>
+      <div class="kv-list__row"><span class="kv-list__key">{% trans "Vlera mesatare" %}</span><span class="kv-list__value">{{ report.average|money:"EUR" }}</span></div>
+    </div>
+    <a href="{% url 'agency:export' 'deals' %}" class="btn btn--outline btn--sm mt-5">
+      <i class="fas fa-file-csv"></i> {% trans "Eksporto CSV" %}
+    </a>
+  </div>
+
+  <div class="card card--pad">
+    <h3 class="card__title mb-4"><i class="fas fa-ranking-star"></i> {% trans "Performanca sipas agjentit" %}</h3>
+    <div class="bar-chart">
+      {% for row in report.performance %}
+        <div class="bar-chart__row">
+          <div class="bar-chart__head">
+            <span class="bar-chart__label">{{ row.agent__full_name|default:_("Pa agjent") }}</span>
+            <span class="bar-chart__value">{{ row.total }} · {{ row.value|money:"EUR" }}</span>
+          </div>
+          <div class="progress">
+            <div class="progress__bar progress__bar--success" style="width:{% widthratio row.total report.total|default:1 100 %}%"></div>
+          </div>
+        </div>
+      {% empty %}
+        <p class="text-muted" style="font-size:var(--fs-sm)">{% trans "Asnjë marrëveshje në këtë periudhë." %}</p>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+{% endblock %}

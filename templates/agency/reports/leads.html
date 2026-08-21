@@ -1,0 +1,59 @@
+{% extends "agency/reports/_base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Raport kërkesash" %} — ValorEstate{% endblock %}
+{% block page_title %}{% trans "Raport kërkesash" %}{% endblock %}
+
+{% block report %}
+
+<div class="stat-row">
+  {% stat_card _("Kërkesa totale") report.total "fa-inbox" "default" %}
+  {% stat_card _("Të reja") report.new "fa-envelope" "danger" %}
+</div>
+
+<div class="panel-row">
+  <div class="card card--pad">
+    <h3 class="card__title mb-4"><i class="fas fa-chart-pie"></i> {% trans "Sipas statusit" %}</h3>
+    <div class="bar-chart">
+      {% for row in report.by_status %}
+        <div class="bar-chart__row">
+          <div class="bar-chart__head">
+            <span class="bar-chart__label">{{ row.label }}</span>
+            <span class="bar-chart__value">{{ row.total }}</span>
+          </div>
+          <div class="progress">
+            <div class="progress__bar" style="width:{% widthratio row.total report.total|default:1 100 %}%"></div>
+          </div>
+        </div>
+      {% empty %}
+        <p class="text-muted" style="font-size:var(--fs-sm)">{% trans "Asnjë e dhënë." %}</p>
+      {% endfor %}
+    </div>
+    <a href="{% url 'agency:export' 'leads' %}" class="btn btn--outline btn--sm mt-5">
+      <i class="fas fa-file-csv"></i> {% trans "Eksporto CSV" %}
+    </a>
+  </div>
+
+  <div class="card">
+    <div class="card__head"><span class="card__title"><i class="fas fa-clock-rotate-left"></i> {% trans "Kërkesat e fundit" %}</span></div>
+    <div class="mini-list">
+      {% for lead in report.recent %}
+        <div class="mini-list__item">
+          <span class="avatar avatar--sm">{{ lead.name|initials }}</span>
+          <div class="mini-list__body">
+            <div class="mini-list__title">{{ lead.name }}</div>
+            <div class="mini-list__meta clamp-2">{{ lead.property.title|default:"—" }}</div>
+          </div>
+          <div class="mini-list__aside">
+            <span class="badge badge--{{ lead.status|status_tone }}">{{ lead.get_status_display }}</span>
+            <div class="table__sub mt-2">{{ lead.created_at|date:"d/m" }}</div>
+          </div>
+        </div>
+      {% empty %}
+        <div class="mini-list__item"><span class="text-muted" style="font-size:var(--fs-sm)">{% trans "Asnjë kërkesë." %}</span></div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+{% endblock %}

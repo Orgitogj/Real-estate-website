@@ -1,0 +1,2796 @@
+# ValorEstate translation catalog.
+# Language: Greek (el).
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: ValorEstate 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: el\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "1. Pranimi i kushteve"
+msgstr "1. Αποδοχή των όρων"
+
+msgid "1. Të dhënat që mbledhim"
+msgstr "1. Δεδομένα που συλλέγουμε"
+
+msgid "12 muaj"
+msgstr "12 μήνες"
+
+msgid "15 vjet eksperiencë"
+msgstr "15 χρόνια εμπειρίας"
+
+msgid "2. Përmbajtja e listimeve"
+msgstr "2. Περιεχόμενο αγγελιών"
+
+msgid "2. Si i përdorim"
+msgstr "2. Πώς τα χρησιμοποιούμε"
+
+msgid "3 muaj"
+msgstr "3 μήνες"
+
+msgid "3. Llogaritë e përdoruesve"
+msgstr "3. Λογαριασμοί χρηστών"
+
+msgid "3. Ndarja me palë të treta"
+msgstr "3. Κοινοποίηση σε τρίτους"
+
+msgid "30 ditë"
+msgstr "30 ημέρες"
+
+msgid "4. Cookies"
+msgstr "4. Cookies"
+
+msgid "4. Përdorimi i ndaluar"
+msgstr "4. Απαγορευμένη χρήση"
+
+msgid "5. Kufizimi i përgjegjësisë"
+msgstr "5. Περιορισμός ευθύνης"
+
+msgid "5. Të drejtat tuaja"
+msgstr "5. Τα δικαιώματά σας"
+
+msgid "6 muaj"
+msgstr "6 μήνες"
+
+msgid "6. Ndryshimet"
+msgstr "6. Αλλαγές"
+
+msgid "6. Siguria"
+msgstr "6. Ασφάλεια"
+
+msgid "7 ditë"
+msgstr "7 ημέρες"
+
+msgid "7. Kontakti"
+msgstr "7. Επικοινωνία"
+
+msgid "AGJENCI"
+msgstr "ΓΡΑΦΕΙΟ"
+
+msgid "AGJENT"
+msgstr "ΣΥΜΒΟΥΛΟΣ"
+
+msgid "Adresa"
+msgstr "Διεύθυνση"
+
+msgid "Agjenci"
+msgstr "Γραφείο"
+
+msgid "Agjenci imobiliare"
+msgstr "Κτηματομεσιτικό γραφείο"
+
+msgid "Agjenci partnere"
+msgstr "Συνεργαζόμενα γραφεία"
+
+msgid "Agjenci të verifikuara"
+msgstr "Πιστοποιημένα γραφεία"
+
+msgid "Agjencia"
+msgstr "Το γραφείο"
+
+msgid "Agjencia %(name)s u regjistrua"
+msgstr "Το γραφείο %(name)s καταχωρήθηκε"
+
+msgid "Agjencia e selektuar"
+msgstr "Επιλεγμένο γραφείο"
+
+msgid "Agjencitë"
+msgstr "Γραφεία"
+
+msgid "Agjencitë e platformës"
+msgstr "Γραφεία της πλατφόρμας"
+
+msgid "Agjencitë në platformë"
+msgstr "Γραφεία στην πλατφόρμα"
+
+msgid "Agjencitë partnere"
+msgstr "Συνεργαζόμενα γραφεία"
+
+msgid "Agjent"
+msgstr "Σύμβουλος"
+
+msgid "Agjenti"
+msgstr "Σύμβουλος"
+
+msgid "Agjenti do të hyjë me këtë email dhe fjalëkalim te paneli i agjentit."
+msgstr "Ο σύμβουλος θα συνδεθεί στον πίνακα συμβούλου με αυτό το email και τον κωδικό."
+
+msgid "Agjenti nuk sheh të dhënat e agjentëve të tjerë dhe as CRM-në e agjencisë."
+msgstr "Ο σύμβουλος δεν βλέπει τα δεδομένα άλλων συμβούλων ούτε το CRM του γραφείου."
+
+msgid "Agjenti përgjegjës"
+msgstr "Υπεύθυνος σύμβουλος"
+
+msgid "Agjentë"
+msgstr "Σύμβουλοι"
+
+msgid "Agjentë aktivë"
+msgstr "Ενεργοί σύμβουλοι"
+
+msgid "Agjentë totalë"
+msgstr "Σύνολο συμβούλων"
+
+msgid "Agjentët"
+msgstr "Σύμβουλοι"
+
+msgid "Agjentët aktivë"
+msgstr "Ενεργοί σύμβουλοι"
+
+msgid "Agjentët e agjencisë"
+msgstr "Σύμβουλοι του γραφείου"
+
+msgid "Agjentët e platformës"
+msgstr "Σύμβουλοι της πλατφόρμας"
+
+msgid "Agjentët tanë janë të licencuar dhe trajnohen vazhdimisht për tregun lokal."
+msgstr "Οι σύμβουλοί μας είναι αδειοδοτημένοι και εκπαιδεύονται συνεχώς για την τοπική αγορά."
+
+msgid "Agjentët tanë kryesorë"
+msgstr "Οι κορυφαίοι σύμβουλοί μας"
+
+msgid "Akses i ndaluar"
+msgstr "Απαγορεύεται η πρόσβαση"
+
+msgid "Akses read-only mbi të dhënat e agjencive"
+msgstr "Πρόσβαση μόνο για ανάγνωση στα δεδομένα των γραφείων"
+
+msgid "Aktiv"
+msgstr "Ενεργός"
+
+msgid "Aktive"
+msgstr "Ενεργό"
+
+msgid "Aktiviteti i fundit"
+msgstr "Πρόσφατη δραστηριότητα"
+
+msgid "Aktiviteti i pronave"
+msgstr "Δραστηριότητα ακινήτων"
+
+msgid "Aktivizim / pezullim"
+msgstr "Ενεργοποίηση / αναστολή"
+
+msgid "Aktivizo / Pezullo"
+msgstr "Ενεργοποίηση / Αναστολή"
+
+msgid "Aktivizo/Çaktivizo"
+msgstr "Ενεργοποίηση/Απενεργοποίηση"
+
+msgid "Aktivë"
+msgstr "Ενεργοί"
+
+msgid "Analiza e tregut"
+msgstr "Ανάλυση αγοράς"
+
+msgid "Analiza tregu, këshilla për blerës dhe risi nga bota e pronave."
+msgstr "Αναλύσεις αγοράς, συμβουλές για αγοραστές και νέα από τον κόσμο των ακινήτων."
+
+msgid "Anulluar"
+msgstr "Ακυρώθηκε"
+
+msgid "Anulo"
+msgstr "Άκυρο"
+
+msgid "Apartament"
+msgstr "Διαμέρισμα"
+
+msgid "Aplikanti"
+msgstr "Υποψήφιος"
+
+msgid "Aplikimet"
+msgstr "Αιτήσεις"
+
+msgid "Aplikimet për punë"
+msgstr "Αιτήσεις εργασίας"
+
+msgid "Apliko"
+msgstr "Υποβολή αίτησης"
+
+msgid "Apliko filtrat"
+msgstr "Εφαρμογή φίλτρων"
+
+msgid "Aplikoni tani"
+msgstr "Κάντε αίτηση τώρα"
+
+msgid "Aprovo"
+msgstr "Έγκριση"
+
+msgid "Aprovoni ose refuzoni përshtypjet e klientëve."
+msgstr "Εγκρίνετε ή απορρίψτε τις μαρτυρίες πελατών."
+
+msgid "Aprovuar"
+msgstr "Εγκρίθηκε"
+
+msgid "Arkëtuar"
+msgstr "Εισπραχθέν"
+
+msgid "Artikuj"
+msgstr "Άρθρα"
+
+msgid "Artikuj të ngjashëm"
+msgstr "Σχετικά άρθρα"
+
+msgid "Artikujt"
+msgstr "Άρθρα"
+
+msgid "Artikujt e blogut"
+msgstr "Άρθρα του blog"
+
+msgid "Artikull i ri"
+msgstr "Νέο άρθρο"
+
+msgid "Artikulli"
+msgstr "Άρθρο"
+
+msgid "Ashensor"
+msgstr "Ασανσέρ"
+
+msgid "Asnjë agjenci"
+msgstr "Κανένα γραφείο"
+
+msgid "Asnjë agjenci me aktivitet"
+msgstr "Κανένα γραφείο με δραστηριότητα"
+
+msgid "Asnjë agjenci nuk u gjet"
+msgstr "Δεν βρέθηκαν γραφεία"
+
+msgid "Asnjë agjenci."
+msgstr "Κανένα γραφείο."
+
+msgid "Asnjë agjent"
+msgstr "Κανένας σύμβουλος"
+
+msgid "Asnjë agjent ende"
+msgstr "Κανένας σύμβουλος ακόμη"
+
+msgid "Asnjë agjent nuk u gjet"
+msgstr "Δεν βρέθηκαν σύμβουλοι"
+
+msgid "Asnjë agjent."
+msgstr "Κανένας σύμβουλος."
+
+msgid "Asnjë aplikim"
+msgstr "Καμία αίτηση"
+
+msgid "Asnjë artikull"
+msgstr "Κανένα άρθρο"
+
+msgid "Asnjë artikull nuk u gjet"
+msgstr "Δεν βρέθηκαν άρθρα"
+
+msgid "Asnjë e dhënë."
+msgstr "Κανένα δεδομένο."
+
+msgid "Asnjë kategori"
+msgstr "Καμία κατηγορία"
+
+msgid "Asnjë klient në CRM"
+msgstr "Κανένας πελάτης στο CRM"
+
+msgid "Asnjë koment"
+msgstr "Κανένα σχόλιο"
+
+msgid "Asnjë kërkesë"
+msgstr "Καμία αίτηση"
+
+msgid "Asnjë kërkesë e re."
+msgstr "Καμία νέα αίτηση."
+
+msgid "Asnjë kërkesë ende."
+msgstr "Καμία αίτηση ακόμη."
+
+msgid "Asnjë kërkesë për vizitë"
+msgstr "Καμία αίτηση επίσκεψης"
+
+msgid "Asnjë kërkesë vlerësimi"
+msgstr "Καμία αίτηση εκτίμησης"
+
+msgid "Asnjë kërkesë."
+msgstr "Καμία αίτηση."
+
+msgid "Asnjë lokacion"
+msgstr "Καμία τοποθεσία"
+
+msgid "Asnjë marrëveshje"
+msgstr "Καμία συμφωνία"
+
+msgid "Asnjë marrëveshje në këtë periudhë."
+msgstr "Καμία συμφωνία σε αυτή την περίοδο."
+
+msgid "Asnjë mesazh"
+msgstr "Κανένα μήνυμα"
+
+msgid "Asnjë pronë e regjistruar"
+msgstr "Κανένα καταχωρημένο ακίνητο"
+
+msgid "Asnjë pronë ende."
+msgstr "Κανένα ακίνητο ακόμη."
+
+msgid "Asnjë pronë nuk u gjet"
+msgstr "Δεν βρέθηκαν ακίνητα"
+
+msgid "Asnjë pronë."
+msgstr "Κανένα ακίνητο."
+
+msgid "Asnjë përdorues"
+msgstr "Κανένας χρήστης"
+
+msgid "Asnjë përshtypje"
+msgstr "Καμία μαρτυρία"
+
+msgid "Asnjë regjistrim në këtë periudhë"
+msgstr "Καμία εγγραφή σε αυτή την περίοδο"
+
+msgid "Asnjë takim"
+msgstr "Κανένα ραντεβού"
+
+msgid "Asnjë takim sot."
+msgstr "Κανένα ραντεβού σήμερα."
+
+msgid "Asnjë vizitë ende."
+msgstr "Καμία επίσκεψη ακόμη."
+
+msgid "Autori"
+msgstr "Συγγραφέας"
+
+msgid "Ballkon"
+msgstr "Μπαλκόνι"
+
+msgid "Banjo"
+msgstr "Μπάνια"
+
+msgid "Bashkohu me ne"
+msgstr "Ελάτε μαζί μας"
+
+msgid "Blej"
+msgstr "Αγορά"
+
+msgid "Blog"
+msgstr "Blog"
+
+msgid "Blog & Lajme"
+msgstr "Blog & Νέα"
+
+msgid "Blog & lajme"
+msgstr "Blog & νέα"
+
+msgid "Blogu"
+msgstr "Blog"
+
+msgid "Bonus performance"
+msgstr "Μπόνους απόδοσης"
+
+msgid "Burimi"
+msgstr "Πηγή"
+
+msgid "Bëhuni i pari që komenton këtë artikull."
+msgstr "Γίνετε ο πρώτος που θα σχολιάσει αυτό το άρθρο."
+
+msgid "CRM dhe mjete moderne"
+msgstr "CRM και σύγχρονα εργαλεία"
+
+msgid "CRM: klientë, takime, marrëveshje"
+msgstr "CRM: πελάτες, ραντεβού, συμφωνίες"
+
+msgid "CV"
+msgstr "Βιογραφικό"
+
+msgid "Cakto një vizitë"
+msgstr "Κλείστε επίσκεψη"
+
+msgid "Cilësimet"
+msgstr "Ρυθμίσεις"
+
+msgid "Cilësimet e agjencisë"
+msgstr "Ρυθμίσεις γραφείου"
+
+msgid "Dashboard"
+msgstr "Πίνακας ελέγχου"
+
+msgid "Dashboard i platformës"
+msgstr "Πίνακας ελέγχου πλατφόρμας"
+
+msgid "Data"
+msgstr "Ημερομηνία"
+
+msgid "Data / Ora"
+msgstr "Ημερομηνία / Ώρα"
+
+msgid "Data e kërkuar"
+msgstr "Ζητούμενη ημερομηνία"
+
+msgid "Depo"
+msgstr "Αποθήκη"
+
+msgid "Deri në datë"
+msgstr "Έως"
+
+msgid "Detajet e pronës"
+msgstr "Λεπτομέρειες ακινήτου"
+
+msgid "Dhoma gjumi"
+msgstr "Υπνοδωμάτια"
+
+msgid "Dhënë me qira"
+msgstr "Ενοικιάστηκε"
+
+msgid "Dilni"
+msgstr "Αποσύνδεση"
+
+msgid "Diçka shkoi keq"
+msgstr "Κάτι πήγε στραβά"
+
+msgid "Django Admin"
+msgstr "Django Admin"
+
+msgid "Draft"
+msgstr "Πρόχειρο"
+
+msgid "Duke ngarkuar pronat…"
+msgstr "Φόρτωση ακινήτων…"
+
+msgid "Duke ngarkuar…"
+msgstr "Φόρτωση…"
+
+msgid "Duke përdorur ValorEstate ju pranoni këto kushte. Nëse nuk pajtoheni me to, ju lutemi mos e përdorni platformën."
+msgstr "Χρησιμοποιώντας το ValorEstate αποδέχεστε αυτούς τους όρους. Εάν δεν συμφωνείτε, παρακαλούμε μην χρησιμοποιείτε την πλατφόρμα."
+
+msgid "Dyqan"
+msgstr "Κατάστημα"
+
+msgid "Dërgimi i mesazheve spam përmes formularëve."
+msgstr "Αποστολή ανεπιθύμητων μηνυμάτων μέσω των φορμών."
+
+msgid "Dërgo"
+msgstr "Αποστολή"
+
+msgid "Dërgo aplikimin"
+msgstr "Αποστολή αίτησης"
+
+msgid "Dërgo email"
+msgstr "Αποστολή email"
+
+msgid "Dërgo komentin"
+msgstr "Αποστολή σχολίου"
+
+msgid "Dërgo kërkesën"
+msgstr "Αποστολή αιτήματος"
+
+msgid "Dërgo mesazhin"
+msgstr "Αποστολή μηνύματος"
+
+msgid "Dërgo një kërkesë"
+msgstr "Στείλτε ένα αίτημα"
+
+msgid "Dërgo përgjigjen"
+msgstr "Αποστολή απάντησης"
+
+msgid "Dërgo përshtypjen"
+msgstr "Αποστολή μαρτυρίας"
+
+msgid "Dërgoni një mesazh"
+msgstr "Στείλτε μας ένα μήνυμα"
+
+msgid "Dërguar"
+msgstr "Στάλθηκε"
+
+msgid "Dërguesi"
+msgstr "Αποστολέας"
+
+msgid "E disponueshme"
+msgstr "Διαθέσιμο"
+
+msgid "E disponueshme (publike)"
+msgstr "Διαθέσιμο (δημόσιο)"
+
+msgid "E hënë – E premte, 09:00 – 18:00"
+msgstr "Δευτέρα – Παρασκευή, 09:00 – 18:00"
+
+msgid "E hënë – E premte: 09:00 – 18:00"
+msgstr "Δευτέρα – Παρασκευή: 09:00 – 18:00"
+
+msgid "E mobiluar"
+msgstr "Επιπλωμένο"
+
+msgid "E shtunë: 10:00 – 14:00"
+msgstr "Σάββατο: 10:00 – 14:00"
+
+msgid "Ekip mbështetës"
+msgstr "Υποστηρικτική ομάδα"
+
+msgid "Ekipi"
+msgstr "Ομάδα"
+
+msgid "Ekipi ynë"
+msgstr "Η ομάδα μας"
+
+msgid "Ekipi ynë i agjentëve"
+msgstr "Η ομάδα των συμβούλων μας"
+
+msgid "Ekipi ynë përgjigjet brenda 24 orëve në ditët e punës."
+msgstr "Η ομάδα μας απαντά εντός 24 ωρών τις εργάσιμες ημέρες."
+
+msgid "Eksporti është leximi i vetëm i lejuar për SuperAdmin dhe kufizohet te kjo agjenci."
+msgstr "Η εξαγωγή είναι η μόνη ενέργεια ανάγνωσης που επιτρέπεται στον SuperAdmin και περιορίζεται σε αυτό το γραφείο."
+
+msgid "Eksporti është veprim leximi dhe kufizohet vetëm te kjo agjenci."
+msgstr "Η εξαγωγή είναι ενέργεια ανάγνωσης και περιορίζεται μόνο σε αυτό το γραφείο."
+
+msgid "Eksporto"
+msgstr "Εξαγωγή"
+
+msgid "Eksporto CSV"
+msgstr "Εξαγωγή CSV"
+
+msgid "Eksporto të dhënat"
+msgstr "Εξαγωγή δεδομένων"
+
+msgid "Eksporto të dhënat e kësaj agjencie"
+msgstr "Εξαγωγή δεδομένων αυτού του γραφείου"
+
+msgid "Email"
+msgstr "Email"
+
+msgid "Emri"
+msgstr "Όνομα"
+
+msgid "Emri ose qyteti"
+msgstr "Όνομα ή πόλη"
+
+msgid "Emri ose roli"
+msgstr "Όνομα ή ρόλος"
+
+msgid "Emër ose adresë…"
+msgstr "Όνομα ή διεύθυνση…"
+
+msgid "Emër ose email…"
+msgstr "Όνομα ή email…"
+
+msgid "Emër, email ose adresë…"
+msgstr "Όνομα, email ή διεύθυνση…"
+
+msgid "Emër, email ose pronë…"
+msgstr "Όνομα, email ή ακίνητο…"
+
+msgid "Emër, email ose përdorues…"
+msgstr "Όνομα, email ή χρήστης…"
+
+msgid "Emër, email ose telefon…"
+msgstr "Όνομα, email ή τηλέφωνο…"
+
+msgid "Emër, email, NIPT ose qytet…"
+msgstr "Όνομα, email, ΑΦΜ ή πόλη…"
+
+msgid "Ende asnjë aktivitet"
+msgstr "Καμία δραστηριότητα ακόμη"
+
+msgid "Ende asnjë aktivitet pronash"
+msgstr "Καμία δραστηριότητα ακινήτων ακόμη"
+
+msgid "Ende asnjë listim"
+msgstr "Καμία αγγελία ακόμη"
+
+msgid "Ende asnjë pronë e publikuar"
+msgstr "Κανένα δημοσιευμένο ακίνητο ακόμη"
+
+msgid "Ende asnjë pronë e ruajtur"
+msgstr "Κανένα αποθηκευμένο ακίνητο ακόμη"
+
+msgid "Ende asnjë përshtypje"
+msgstr "Καμία μαρτυρία ακόμη"
+
+msgid "Ende asnjë transaksion"
+msgstr "Καμία συναλλαγή ακόμη"
+
+msgid "Fajlli \"%(name)s\" nuk është një imazh i vlefshëm."
+msgstr "Το αρχείο \"%(name)s\" δεν είναι έγκυρη εικόνα."
+
+msgid "Fajlli nuk mund të jetë më i madh se %(max)s."
+msgstr "Το αρχείο δεν μπορεί να ξεπερνά τα %(max)s."
+
+msgid "Falas, pa asnjë detyrim."
+msgstr "Δωρεάν, χωρίς καμία δέσμευση."
+
+msgid "Faqet"
+msgstr "Σελίδες"
+
+msgid "Faqja e mëparshme"
+msgstr "Προηγούμενη σελίδα"
+
+msgid "Faqja kryesore"
+msgstr "Αρχική σελίδα"
+
+msgid "Faqja nuk u gjet"
+msgstr "Η σελίδα δεν βρέθηκε"
+
+msgid "Faqja publike"
+msgstr "Δημόσια σελίδα"
+
+msgid "Faqja publike e agjencisë"
+msgstr "Δημόσια σελίδα του γραφείου"
+
+msgid "Faqja tjetër"
+msgstr "Επόμενη σελίδα"
+
+msgid "Featured / Premium"
+msgstr "Προβεβλημένο / Premium"
+
+msgid "Filloni kërkimin tuaj sot."
+msgstr "Ξεκινήστε την αναζήτησή σας σήμερα."
+
+msgid "Filluam si një agjenci e vogël në Tiranë me një ide të thjeshtë: tregu i pronave meriton transparencë. Sot ValorEstate është platforma ku agjencitë menaxhojnë listimet e tyre dhe klientët gjejnë pronën e duhur pa humbur kohë."
+msgstr "Ξεκινήσαμε ως ένα μικρό γραφείο στα Τίρανα με μια απλή ιδέα: η αγορά ακινήτων αξίζει διαφάνεια. Σήμερα το ValorEstate είναι η πλατφόρμα όπου τα γραφεία διαχειρίζονται τις αγγελίες τους και οι πελάτες βρίσκουν το κατάλληλο ακίνητο χωρίς να χάνουν χρόνο."
+
+msgid "Filtrat kombinohen në bazën e të dhënave — rezultate reale, gjithnjë."
+msgstr "Τα φίλτρα συνδυάζονται στη βάση δεδομένων — πραγματικά αποτελέσματα, πάντα."
+
+msgid "Filtro"
+msgstr "Φιλτράρισμα"
+
+msgid "Fjalë kyçe…"
+msgstr "Λέξεις-κλειδιά…"
+
+msgid "Fjalëkalimi"
+msgstr "Κωδικός πρόσβασης"
+
+msgid "Flisni me një agjent"
+msgstr "Μιλήστε με έναν σύμβουλο"
+
+msgid "Formati \"%(ext)s\" nuk pranohet. Përdorni JPG, PNG, WEBP ose GIF."
+msgstr "Η μορφή \"%(ext)s\" δεν γίνεται δεκτή. Χρησιμοποιήστε JPG, PNG, WEBP ή GIF."
+
+msgid "Formati i fajllit nuk pranohet. Përdorni PDF, DOC ose imazh."
+msgstr "Η μορφή του αρχείου δεν γίνεται δεκτή. Χρησιμοποιήστε PDF, DOC ή εικόνα."
+
+msgid "Formati i imazhit \"%(format)s\" nuk pranohet."
+msgstr "Η μορφή εικόνας \"%(format)s\" δεν γίνεται δεκτή."
+
+msgid "Foto e mëparshme"
+msgstr "Προηγούμενη φωτογραφία"
+
+msgid "Foto tjetër"
+msgstr "Επόμενη φωτογραφία"
+
+msgid "Fotoja \"%(name)s\" është %(size)s. Maksimumi i lejuar është %(max)s."
+msgstr "Η φωτογραφία \"%(name)s\" είναι %(size)s. Το μέγιστο επιτρεπτό είναι %(max)s."
+
+msgid "Fotot ekzistuese"
+msgstr "Υπάρχουσες φωτογραφίες"
+
+msgid "Fshi"
+msgstr "Διαγραφή"
+
+msgid "Garazh"
+msgstr "Γκαράζ"
+
+msgid "Gati për hapin tjetër?"
+msgstr "Έτοιμοι για το επόμενο βήμα;"
+
+msgid "Gjeni pronën"
+msgstr "Βρείτε το ακίνητο"
+
+msgid "Gjeni pronën tuaj"
+msgstr "Βρείτε το ακίνητό σας"
+
+msgid "Gjithçka në rregull"
+msgstr "Όλα εντάξει"
+
+msgid "Gjuha"
+msgstr "Γλώσσα"
+
+msgid "Hap"
+msgstr "Άνοιγμα"
+
+msgid "Hap raportet"
+msgstr "Άνοιγμα αναφορών"
+
+msgid "Hap raportin"
+msgstr "Άνοιγμα αναφοράς"
+
+msgid "Hap videon"
+msgstr "Άνοιγμα βίντεο"
+
+msgid "Hapni një agjenci për të parë raportet e saj të detajuara dhe për të eksportuar të dhënat — gjithnjë vetëm për lexim."
+msgstr "Ανοίξτε ένα γραφείο για να δείτε τις αναλυτικές αναφορές του και να εξαγάγετε τα δεδομένα — πάντα μόνο για ανάγνωση."
+
+msgid "Hapni një pronë dhe dërgoni një kërkesë agjentit përgjegjës."
+msgstr "Ανοίξτε ένα ακίνητο και στείλτε αίτημα στον υπεύθυνο σύμβουλο."
+
+msgid "Harta"
+msgstr "Χάρτης"
+
+msgid "Harta e pronës"
+msgstr "Χάρτης ακινήτου"
+
+msgid "Harta e zyrës"
+msgstr "Χάρτης γραφείου"
+
+msgid "Hiq nga të preferuarat"
+msgstr "Αφαίρεση από τα αγαπημένα"
+
+msgid "Historia jonë"
+msgstr "Η ιστορία μας"
+
+msgid "Hyni këtu"
+msgstr "Συνδεθείτε εδώ"
+
+msgid "Hyni në llogarinë tuaj për të vazhduar."
+msgstr "Συνδεθείτε στον λογαριασμό σας για να συνεχίσετε."
+
+msgid "Hyr"
+msgstr "Σύνδεση"
+
+msgid "Hyr në panel"
+msgstr "Σύνδεση στον πίνακα"
+
+msgid "Hyrja e fundit"
+msgstr "Τελευταία σύνδεση"
+
+msgid "Hyrje Agjencie"
+msgstr "Σύνδεση γραφείου"
+
+msgid "Hyrje Agjenti"
+msgstr "Σύνδεση συμβούλου"
+
+msgid "Hyrje SuperAdmin"
+msgstr "Σύνδεση SuperAdmin"
+
+msgid "Hyrje agjencie"
+msgstr "Σύνδεση γραφείου"
+
+msgid "Hyrje agjenti"
+msgstr "Σύνδεση συμβούλου"
+
+msgid "Hyrje për agjenci"
+msgstr "Σύνδεση για γραφεία"
+
+msgid "Hyrje për agjentë"
+msgstr "Σύνδεση για συμβούλους"
+
+msgid "I ri"
+msgstr "Νέο"
+
+msgid "ID e listimit"
+msgstr "Κωδικός αγγελίας"
+
+msgid "Identiteti vizual"
+msgstr "Οπτική ταυτότητα"
+
+msgid "Imazhi kryesor: 1200×750 px"
+msgstr "Κύρια εικόνα: 1200×750 px"
+
+msgid "Informacioni bazë"
+msgstr "Βασικές πληροφορίες"
+
+msgid "Jeni i identifikuar si SuperAdmin dhe po shikoni të dhënat e agjencisë \"%(name)s\". Leximi, kërkimi, filtrimi dhe eksporti janë të lejuara — çdo ndryshim është i bllokuar nga serveri."
+msgstr "Έχετε συνδεθεί ως SuperAdmin και βλέπετε τα δεδομένα του γραφείου \"%(name)s\". Η ανάγνωση, η αναζήτηση, το φιλτράρισμα και η εξαγωγή επιτρέπονται — κάθε αλλαγή αποκλείεται από τον διακομιστή."
+
+msgid "Jeni përgjegjës për ruajtjen e fjalëkalimit tuaj."
+msgstr "Είστε υπεύθυνοι για τη φύλαξη του κωδικού σας."
+
+msgid "Jo aktive"
+msgstr "Ανενεργό"
+
+msgid "Joaktiv"
+msgstr "Ανενεργός"
+
+msgid "Ju mund të regjistroni agjenci të reja dhe t'i pezulloni ato, por nuk mund të prekni asnjëherë të dhënat e brendshme të tyre."
+msgstr "Μπορείτε να καταχωρείτε νέα γραφεία και να τα αναστέλλετε, αλλά δεν μπορείτε ποτέ να αγγίξετε τα εσωτερικά τους δεδομένα."
+
+msgid "Ju shoqërojmë nga vizita e parë deri te nënshkrimi i kontratës."
+msgstr "Σας συνοδεύουμε από την πρώτη επίσκεψη έως την υπογραφή του συμβολαίου."
+
+msgid "Kalo te përmbajtja"
+msgstr "Μετάβαση στο περιεχόμενο"
+
+msgid "Karakteristikat"
+msgstr "Χαρακτηριστικά"
+
+msgid "Karriera"
+msgstr "Καριέρα"
+
+msgid "Katalogu"
+msgstr "Κατάλογος"
+
+msgid "Kategori e re"
+msgstr "Νέα κατηγορία"
+
+msgid "Kategoria"
+msgstr "Κατηγορία"
+
+msgid "Kategoritë"
+msgstr "Κατηγορίες"
+
+msgid "Kategoritë e blogut"
+msgstr "Κατηγορίες blog"
+
+msgid "Kategoritë ekzistuese"
+msgstr "Υπάρχουσες κατηγορίες"
+
+msgid "Kati"
+msgstr "Όροφος"
+
+msgid "Keni bërë shumë kërkesa. Ju lutem prisni pak '\n                                'para se të provoni përsëri."
+msgstr "Έχετε κάνει πάρα πολλά αιτήματα. Περιμένετε λίγο πριν δοκιμάσετε ξανά."
+
+msgid "Keni bërë shumë kërkesa. Ju lutem prisni pak para se të provoni përsëri."
+msgstr "Έχετε κάνει πάρα πολλά αιτήματα. Περιμένετε λίγο πριν δοκιμάσετε ξανά."
+
+msgid "Keni një pronë për shitje?"
+msgstr "Έχετε ακίνητο προς πώληση;"
+
+msgid "Keni një pronë?"
+msgstr "Έχετε ακίνητο;"
+
+msgid "Keni një pyetje tjetër?"
+msgstr "Έχετε άλλη ερώτηση;"
+
+msgid "Keni pyetje?"
+msgstr "Έχετε ερωτήσεις;"
+
+msgid "Keni tashmë llogari?"
+msgstr "Έχετε ήδη λογαριασμό;"
+
+msgid "Keni të drejtë të kërkoni akses, korrigjim ose fshirje të të dhënave tuaja. Na shkruani në info@valorestate.com dhe do t'ju përgjigjemi brenda 30 ditëve."
+msgstr "Έχετε το δικαίωμα να ζητήσετε πρόσβαση, διόρθωση ή διαγραφή των δεδομένων σας. Γράψτε μας στο info@valorestate.com και θα σας απαντήσουμε εντός 30 ημερών."
+
+msgid "Kjo agjenci nuk ka ende kërkesa nga klientët."
+msgstr "Αυτό το γραφείο δεν έχει ακόμη αιτήματα πελατών."
+
+msgid "Kjo agjenci nuk ka prona aktive"
+msgstr "Αυτό το γραφείο δεν έχει ενεργά ακίνητα"
+
+msgid "Kjo agjenci nuk ka regjistruar ende agjentë."
+msgstr "Αυτό το γραφείο δεν έχει καταχωρήσει ακόμη συμβούλους."
+
+msgid "Kjo faqe nuk ekziston"
+msgstr "Αυτή η σελίδα δεν υπάρχει"
+
+msgid "Klient"
+msgstr "Πελάτης"
+
+msgid "Klienti"
+msgstr "Πελάτης"
+
+msgid "Klientë"
+msgstr "Πελάτες"
+
+msgid "Klientë CRM"
+msgstr "Πελάτες CRM"
+
+msgid "Klientë, agjentë dhe pronarë agjencie"
+msgstr "Πελάτες, σύμβουλοι και ιδιοκτήτες γραφείων"
+
+msgid "Klientët"
+msgstr "Πελάτες"
+
+msgid "Klientët (CRM)"
+msgstr "Πελάτες (CRM)"
+
+msgid "Klientët (CRM) e agjencisë"
+msgstr "Πελάτες (CRM) του γραφείου"
+
+msgid "Klikoni ikonën e zemrës në çdo listim për ta gjetur shpejt këtu më vonë."
+msgstr "Κάντε κλικ στο εικονίδιο καρδιάς σε οποιαδήποτε αγγελία για να τη βρείτε γρήγορα εδώ αργότερα."
+
+msgid "Klikoni një shenjë për detajet e pronës"
+msgstr "Κάντε κλικ σε έναν δείκτη για λεπτομέρειες του ακινήτου"
+
+msgid "Klikoni zemrën në çdo listim për ta ruajtur këtu."
+msgstr "Κάντε κλικ στην καρδιά σε οποιαδήποτε αγγελία για να την αποθηκεύσετε εδώ."
+
+msgid "Klikoni «Shiko» për të hapur hapësirën e punës së një agjencie në modalitetin READ-ONLY."
+msgstr "Κάντε κλικ στο «Προβολή» για να ανοίξετε τον χώρο εργασίας ενός γραφείου σε λειτουργία ΜΟΝΟ ΑΝΑΓΝΩΣΗΣ."
+
+msgid "Kohë e plotë"
+msgstr "Πλήρης απασχόληση"
+
+msgid "Komentet"
+msgstr "Σχόλια"
+
+msgid "Komentet e blogut"
+msgstr "Σχόλια του blog"
+
+msgid "Komenti"
+msgstr "Σχόλιο"
+
+msgid "Komerciale"
+msgstr "Επαγγελματικό"
+
+msgid "Komision konkurrues"
+msgstr "Ανταγωνιστική προμήθεια"
+
+msgid "Kompani imobiliare të verifikuara që publikojnë listimet e tyre në ValorEstate."
+msgstr "Πιστοποιημένες κτηματομεσιτικές εταιρείες που δημοσιεύουν τις αγγελίες τους στο ValorEstate."
+
+msgid "Kondicioner"
+msgstr "Κλιματισμός"
+
+msgid "Konfirmo"
+msgstr "Επιβεβαίωση"
+
+msgid "Konfirmo vizitën"
+msgstr "Επιβεβαίωση επίσκεψης"
+
+msgid "Konfirmon ose refuzon vizita"
+msgstr "Επιβεβαιώνει ή απορρίπτει επισκέψεις"
+
+msgid "Konfirmoni ose refuzoni vizita"
+msgstr "Επιβεβαιώστε ή απορρίψτε επισκέψεις"
+
+msgid "Kontakt"
+msgstr "Επικοινωνία"
+
+msgid "Kontakti"
+msgstr "Επικοινωνία"
+
+msgid "Kontakti juaj"
+msgstr "Τα στοιχεία επικοινωνίας σας"
+
+msgid "Kontakto"
+msgstr "Επικοινωνία"
+
+msgid "Kontaktojeni direkt për të mësuar rreth listimeve të ardhshme."
+msgstr "Επικοινωνήστε απευθείας για να μάθετε για τις επόμενες αγγελίες."
+
+msgid "Kontaktoni agjencinë tuaj"
+msgstr "Επικοινωνήστε με το γραφείο σας"
+
+msgid "Kontaktoni agjentin"
+msgstr "Επικοινωνήστε με τον σύμβουλο"
+
+msgid "Kontaktoni agjentët direkt"
+msgstr "Επικοινωνήστε απευθείας με τους συμβούλους"
+
+msgid "Kontrolli i plotë i platformës."
+msgstr "Πλήρης έλεγχος της πλατφόρμας."
+
+msgid "Koordinatat janë opsionale, por prona shfaqet në kërkimin me hartë vetëm nëse i keni plotësuar të dyja."
+msgstr "Οι συντεταγμένες είναι προαιρετικές, αλλά το ακίνητο εμφανίζεται στην αναζήτηση χάρτη μόνο αν συμπληρώσετε και τις δύο."
+
+msgid "Kopjimi automatik (scraping) i listimeve."
+msgstr "Η αυτόματη αντιγραφή (scraping) των αγγελιών."
+
+msgid "Kopsht"
+msgstr "Κήπος"
+
+msgid "Krahasojmë pronën tuaj me shitjet reale në të njëjtën zonë."
+msgstr "Συγκρίνουμε το ακίνητό σας με πραγματικές πωλήσεις στην ίδια περιοχή."
+
+msgid "Kredencialet ju jepen nga agjencia juaj."
+msgstr "Τα διαπιστευτήρια σας παρέχονται από το γραφείο σας."
+
+msgid "Krijo"
+msgstr "Δημιουργία"
+
+msgid "Krijo agjencinë"
+msgstr "Δημιουργία γραφείου"
+
+msgid "Krijo agjentin"
+msgstr "Δημιουργία συμβούλου"
+
+msgid "Krijo artikullin"
+msgstr "Δημιουργία άρθρου"
+
+msgid "Krijo kategorinë"
+msgstr "Δημιουργία κατηγορίας"
+
+msgid "Krijo llogarinë"
+msgstr "Δημιουργία λογαριασμού"
+
+msgid "Krijohet njëkohësisht llogaria e pronarit."
+msgstr "Ο λογαριασμός του ιδιοκτήτη δημιουργείται ταυτόχρονα."
+
+msgid "Krijoni dhe publikoni artikuj."
+msgstr "Δημιουργήστε και δημοσιεύστε άρθρα."
+
+msgid "Krijoni kategorinë e parë në formularin anash."
+msgstr "Δημιουργήστε την πρώτη κατηγορία στη διπλανή φόρμα."
+
+msgid "Krijoni llogarinë tuaj"
+msgstr "Δημιουργήστε τον λογαριασμό σας"
+
+msgid "Krijoni një llogari falas për të ruajtur listimet, ndjekur kërkesat tuaja dhe marrë përgjigje më shpejt nga agjentët."
+msgstr "Δημιουργήστε δωρεάν λογαριασμό για να αποθηκεύετε αγγελίες, να παρακολουθείτε τα αιτήματά σας και να λαμβάνετε ταχύτερες απαντήσεις από τους συμβούλους."
+
+msgid "Krijuar"
+msgstr "Δημιουργήθηκε"
+
+msgid "Kryefaqja"
+msgstr "Αρχική"
+
+msgid "Kthehu"
+msgstr "Πίσω"
+
+msgid "Kthehu në faqe"
+msgstr "Επιστροφή στον ιστότοπο"
+
+msgid "Kthehu në kryefaqe"
+msgstr "Επιστροφή στην αρχική"
+
+msgid "Kufijtë e SuperAdmin-it"
+msgstr "Όρια του SuperAdmin"
+
+msgid "Kur agjencitë të regjistrojnë marrëveshje, analitika financiare do të shfaqet këtu."
+msgstr "Μόλις τα γραφεία καταχωρήσουν συμφωνίες, τα οικονομικά αναλυτικά στοιχεία θα εμφανιστούν εδώ."
+
+msgid "Kur një klient kërkon një vizitë, do të shfaqet këtu."
+msgstr "Όταν ένας πελάτης ζητήσει επίσκεψη, θα εμφανιστεί εδώ."
+
+msgid "Kushtet"
+msgstr "Όροι"
+
+msgid "Kushtet e Përdorimit"
+msgstr "Όροι Χρήσης"
+
+msgid "Ky agjent nuk ka prona aktive"
+msgstr "Αυτός ο σύμβουλος δεν έχει ενεργά ακίνητα"
+
+msgid "Ky muaj"
+msgstr "Αυτόν τον μήνα"
+
+msgid "Ky veprim nuk lejohet"
+msgstr "Αυτή η ενέργεια δεν επιτρέπεται"
+
+msgid "Kërkesa"
+msgstr "Αιτήματα"
+
+msgid "Kërkesa totale"
+msgstr "Σύνολο αιτημάτων"
+
+msgid "Kërkesa të dërguara"
+msgstr "Απεσταλμένα αιτήματα"
+
+msgid "Kërkesa të reja"
+msgstr "Νέα αιτήματα"
+
+msgid "Kërkesat"
+msgstr "Αιτήματα"
+
+msgid "Kërkesat e agjencisë"
+msgstr "Αιτήματα του γραφείου"
+
+msgid "Kërkesat e ardhura nga faqja publike."
+msgstr "Αιτήματα που ελήφθησαν από τον δημόσιο ιστότοπο."
+
+msgid "Kërkesat e caktuara agjencisë suaj do të shfaqen këtu."
+msgstr "Τα αιτήματα που ανατίθενται στο γραφείο σας θα εμφανίζονται εδώ."
+
+msgid "Kërkesat e fundit"
+msgstr "Πρόσφατα αιτήματα"
+
+msgid "Kërkesat e klientëve"
+msgstr "Αιτήματα πελατών"
+
+msgid "Kërkesat e mia"
+msgstr "Τα αιτήματά μου"
+
+msgid "Kërkesat e reja"
+msgstr "Νέα αιτήματα"
+
+msgid "Kërkesat e reja nga faqja publike do të shfaqen këtu."
+msgstr "Τα νέα αιτήματα από τον δημόσιο ιστότοπο θα εμφανίζονται εδώ."
+
+msgid "Kërkesat në platformë"
+msgstr "Αιτήματα στην πλατφόρμα"
+
+msgid "Kërkesat për vizitë"
+msgstr "Αιτήματα επίσκεψης"
+
+msgid "Kërkesat për vlerësim"
+msgstr "Αιτήματα εκτίμησης"
+
+msgid "Kërkesë e përgjithshme"
+msgstr "Γενικό αίτημα"
+
+msgid "Kërkesë e re nga %(name)s"
+msgstr "Νέο αίτημα από %(name)s"
+
+msgid "Kërkesë vlerësimi nga %(name)s"
+msgstr "Αίτημα εκτίμησης από %(name)s"
+
+msgid "Kërkim i avancuar"
+msgstr "Σύνθετη αναζήτηση"
+
+msgid "Kërkim i saktë"
+msgstr "Ακριβής αναζήτηση"
+
+msgid "Kërkim në hartë"
+msgstr "Αναζήτηση στον χάρτη"
+
+msgid "Kërkimi filtron direkt në bazën e të dhënave — rezultate të sakta në sekonda."
+msgstr "Η αναζήτηση φιλτράρει απευθείας στη βάση δεδομένων — ακριβή αποτελέσματα σε δευτερόλεπτα."
+
+msgid "Kërko"
+msgstr "Αναζήτηση"
+
+msgid "Kërko agjenci"
+msgstr "Αναζήτηση γραφείων"
+
+msgid "Kërko agjent"
+msgstr "Αναζήτηση συμβούλων"
+
+msgid "Kërko agjent…"
+msgstr "Αναζήτηση συμβούλου…"
+
+msgid "Kërko më shumë"
+msgstr "Αναζητήστε περισσότερα"
+
+msgid "Kërko në hartë"
+msgstr "Αναζήτηση στον χάρτη"
+
+msgid "Kërko prona"
+msgstr "Αναζήτηση ακινήτων"
+
+msgid "Kërko vizitë"
+msgstr "Ζητήστε επίσκεψη"
+
+msgid "Kërko vlerësim falas"
+msgstr "Ζητήστε δωρεάν εκτίμηση"
+
+msgid "Kërkojmë njerëz që duan ta bëjnë tregun e pronave më transparent dhe më njerëzor."
+msgstr "Αναζητούμε ανθρώπους που θέλουν να κάνουν την αγορά ακινήτων πιο διαφανή και πιο ανθρώπινη."
+
+msgid "Kërkojnë vëmendje"
+msgstr "Χρειάζονται προσοχή"
+
+msgid "Kërkoni një vizitë direkt nga faqja e një prone."
+msgstr "Ζητήστε επίσκεψη απευθείας από τη σελίδα ενός ακινήτου."
+
+msgid "Kërkoni pronat në hartë"
+msgstr "Αναζητήστε ακίνητα στον χάρτη"
+
+msgid "Kërkoni sipas qytetit"
+msgstr "Αναζήτηση ανά πόλη"
+
+msgid "Këshilla"
+msgstr "Συμβουλές"
+
+msgid "Këshilla dhe lajme nga tregu"
+msgstr "Συμβουλές και νέα από την αγορά"
+
+msgid "Këto të dhëna shfaqen në faqen tuaj publike."
+msgstr "Αυτά τα στοιχεία εμφανίζονται στη δημόσια σελίδα σας."
+
+msgid "Këtu menaxhoni përmbajtjen e platformës (blog, përshtypje, mesazhe, aplikime). Të dhënat operative të agjencive mbeten të paprekshme."
+msgstr "Εδώ διαχειρίζεστε το περιεχόμενο της πλατφόρμας (blog, μαρτυρίες, μηνύματα, αιτήσεις). Τα λειτουργικά δεδομένα των γραφείων παραμένουν απαραβίαστα."
+
+msgid "Lexime"
+msgstr "Αναγνώσεις"
+
+msgid "Lexo"
+msgstr "Ανάγνωση"
+
+msgid "Lidhja"
+msgstr "Σύνδεση"
+
+msgid "Lidhje të shpejta"
+msgstr "Γρήγοροι σύνδεσμοι"
+
+msgid "Lini një koment"
+msgstr "Αφήστε ένα σχόλιο"
+
+msgid "Lini përshtypjen tuaj"
+msgstr "Αφήστε τη μαρτυρία σας"
+
+msgid "Listime dhe galeri të pakufizuara"
+msgstr "Απεριόριστες αγγελίες και συλλογές φωτογραφιών"
+
+msgid "Listime të pakufizuara"
+msgstr "Απεριόριστες αγγελίες"
+
+msgid "Listimet më të reja"
+msgstr "Νεότερες αγγελίες"
+
+msgid "Listimet publikohen nga agjencitë dhe agjentët e regjistruar. ValorEstate bën përpjekje për të verifikuar agjencitë, por përgjegjësia për saktësinë e të dhënave të një prone i takon agjencisë publikuese."
+msgstr "Οι αγγελίες δημοσιεύονται από εγγεγραμμένα γραφεία και συμβούλους. Το ValorEstate καταβάλλει προσπάθειες να πιστοποιεί τα γραφεία, αλλά η ευθύνη για την ακρίβεια των δεδομένων ενός ακινήτου ανήκει στο γραφείο που δημοσιεύει."
+
+msgid "Listë"
+msgstr "Λίστα"
+
+msgid "Llogaria"
+msgstr "Λογαριασμός"
+
+msgid "Llogaria e agjentit"
+msgstr "Λογαριασμός συμβούλου"
+
+msgid "Llogaria e pronarit"
+msgstr "Λογαριασμός ιδιοκτήτη"
+
+msgid "Llogaria ime"
+msgstr "Ο λογαριασμός μου"
+
+msgid "Llogaria juaj nuk ka të drejtat e nevojshme për këtë faqe ose për këtë veprim."
+msgstr "Ο λογαριασμός σας δεν έχει τα απαιτούμενα δικαιώματα για αυτή τη σελίδα ή ενέργεια."
+
+msgid "Llojet e pronave"
+msgstr "Τύποι ακινήτων"
+
+msgid "Lloji"
+msgstr "Τύπος"
+
+msgid "Lokacionet"
+msgstr "Τοποθεσίες"
+
+msgid "Lokacioni"
+msgstr "Τοποθεσία"
+
+msgid "Lër përshtypjen"
+msgstr "Αφήστε μαρτυρία"
+
+msgid "Lëvizni hartën dhe shihni vetëm pronat në zonën që ju intereson."
+msgstr "Μετακινήστε τον χάρτη και δείτε μόνο τα ακίνητα στην περιοχή που σας ενδιαφέρει."
+
+msgid "Lëvizni ose zmadhoni hartën — lista përditësohet automatikisht me pronat brenda zonës së dukshme."
+msgstr "Μετακινήστε ή μεγεθύνετε τον χάρτη — η λίστα ενημερώνεται αυτόματα με τα ακίνητα εντός της ορατής περιοχής."
+
+msgid "Marrëveshje"
+msgstr "Συμφωνίες"
+
+msgid "Marrëveshje e re: %(price)s"
+msgstr "Νέα συμφωνία: %(price)s"
+
+msgid "Marrëveshjet"
+msgstr "Συμφωνίες"
+
+msgid "Marrëveshjet e agjencisë"
+msgstr "Συμφωνίες του γραφείου"
+
+msgid "Max"
+msgstr "Μέγ."
+
+msgid "Mbetur"
+msgstr "Υπόλοιπο"
+
+msgid "Mbi mijëra listime nga agjenci të verifikuara në të gjithë Shqipërinë. Kërkim i saktë, agjentë profesionistë dhe transparencë e plotë."
+msgstr "Χιλιάδες αγγελίες από πιστοποιημένα γραφεία σε όλη την Αλβανία. Ακριβής αναζήτηση, επαγγελματίες σύμβουλοι και πλήρης διαφάνεια."
+
+msgid "Mbikëqyrje e të gjitha agjencive"
+msgstr "Εποπτεία όλων των γραφείων"
+
+msgid "Mbledhim vetëm të dhënat që ju na jepni vullnetarisht: emri, email-i, numri i telefonit dhe mesazhet që dërgoni përmes formularëve tanë. Ruajmë gjithashtu adresën IP për mbrojtje nga spam-i."
+msgstr "Συλλέγουμε μόνο τα δεδομένα που μας παρέχετε οικειοθελώς: όνομα, email, τηλέφωνο και τα μηνύματα που στέλνετε μέσω των φορμών μας. Αποθηκεύουμε επίσης τη διεύθυνση IP για προστασία από ανεπιθύμητα μηνύματα."
+
+msgid "Mbyll"
+msgstr "Κλείσιμο"
+
+msgid "Mbyllur"
+msgstr "Κλειστό"
+
+msgid "Me qira"
+msgstr "Ενοικιασμένα"
+
+msgid "Media"
+msgstr "Πολυμέσα"
+
+msgid "Menaxhim agjentësh dhe kërkesash"
+msgstr "Διαχείριση συμβούλων και αιτημάτων"
+
+msgid "Menaxhim i pronave me qera"
+msgstr "Διαχείριση ακινήτων προς ενοικίαση"
+
+msgid "Menaxhimi"
+msgstr "Διαχείριση"
+
+msgid "Menaxhon profilin e vet publik"
+msgstr "Διαχειρίζεται το δικό του δημόσιο προφίλ"
+
+msgid "Menaxhoni listimet, agjentët dhe klientët tuaj nga një panel i vetëm, i sigurt dhe i shpejtë."
+msgstr "Διαχειριστείτε τις αγγελίες, τους συμβούλους και τους πελάτες σας από έναν ενιαίο, ασφαλή και γρήγορο πίνακα."
+
+msgid "Menaxhoni listimet, agjentët, kërkesat dhe marrëveshjet nga një vend i vetëm."
+msgstr "Διαχειριστείτε αγγελίες, συμβούλους, αιτήματα και συμφωνίες από ένα μέρος."
+
+msgid "Menu"
+msgstr "Μενού"
+
+msgid "Merr me qira"
+msgstr "Ενοικίαση"
+
+msgid "Merrni një vlerësim falas brenda 48 orëve."
+msgstr "Λάβετε δωρεάν εκτίμηση εντός 48 ωρών."
+
+msgid "Merrni një vlerësim profesional të pronës suaj brenda 48 orëve."
+msgstr "Λάβετε επαγγελματική εκτίμηση του ακινήτου σας εντός 48 ωρών."
+
+msgid "Merrni vlerësimin"
+msgstr "Λάβετε την εκτίμηση"
+
+msgid "Mesazhet"
+msgstr "Μηνύματα"
+
+msgid "Mesazhet e kontaktit"
+msgstr "Μηνύματα επικοινωνίας"
+
+msgid "Mesazhet nga forma publike e kontaktit."
+msgstr "Μηνύματα από τη δημόσια φόρμα επικοινωνίας."
+
+msgid "Mesazhi"
+msgstr "Μήνυμα"
+
+msgid "Mesazhi (opsional)"
+msgstr "Μήνυμα (προαιρετικό)"
+
+msgid "Mesazhi origjinal"
+msgstr "Αρχικό μήνυμα"
+
+msgid "Mijëra listime nga agjenci të verifikuara."
+msgstr "Χιλιάδες αγγελίες από πιστοποιημένα γραφεία."
+
+msgid "Min"
+msgstr "Ελάχ."
+
+msgid "Mirë se erdhët"
+msgstr "Καλώς ήρθατε"
+
+msgid "Mobilimi"
+msgstr "Επίπλωση"
+
+msgid "Modaliteti Read-Only"
+msgstr "Λειτουργία μόνο ανάγνωσης"
+
+msgid "Modero"
+msgstr "Έλεγχος"
+
+msgid "Moderoni komentet përpara publikimit."
+msgstr "Ελέγξτε τα σχόλια πριν τη δημοσίευση."
+
+msgid "Mund t'i përditësojmë këto kushte. Versioni në fuqi është gjithnjë ai i publikuar në këtë faqe."
+msgstr "Ενδέχεται να ενημερώσουμε αυτούς τους όρους. Η ισχύουσα έκδοση είναι πάντα αυτή που δημοσιεύεται σε αυτή τη σελίδα."
+
+msgid "Na jepni të dhënat bazë të pronës dhe kontaktin tuaj."
+msgstr "Δώστε μας τα βασικά στοιχεία του ακινήτου και τα στοιχεία επικοινωνίας σας."
+
+msgid "Na kontaktoni"
+msgstr "Επικοινωνήστε μαζί μας"
+
+msgid "Na shkruani"
+msgstr "Γράψτε μας"
+
+msgid "Ndiqni kërkesat dhe vizitat"
+msgstr "Παρακολουθήστε αιτήματα και επισκέψεις"
+
+msgid "Ndodhi një gabim i papritur në server. Ekipi ynë është njoftuar. Ju lutem provoni sërish pas pak."
+msgstr "Παρουσιάστηκε απροσδόκητο σφάλμα διακομιστή. Η ομάδα μας ενημερώθηκε. Δοκιμάστε ξανά σε λίγο."
+
+msgid "Ndryshim i agjentëve dhe kërkesave"
+msgstr "Αλλαγή συμβούλων και αιτημάτων"
+
+msgid "Ndryshim i profilit të agjencisë"
+msgstr "Αλλαγή του προφίλ του γραφείου"
+
+msgid "Ndrysho"
+msgstr "Επεξεργασία"
+
+msgid "Ndrysho agjencinë"
+msgstr "Αλλαγή γραφείου"
+
+msgid "Ndrysho agjentin"
+msgstr "Επεξεργασία συμβούλου"
+
+msgid "Ndrysho artikullin"
+msgstr "Επεξεργασία άρθρου"
+
+msgid "Ndrysho fjalëkalimin"
+msgstr "Αλλαγή κωδικού"
+
+msgid "Ndrysho klientin"
+msgstr "Επεξεργασία πελάτη"
+
+msgid "Ndrysho marrëveshjen"
+msgstr "Επεξεργασία συμφωνίας"
+
+msgid "Ndrysho pronën"
+msgstr "Επεξεργασία ακινήτου"
+
+msgid "Ndrysho statusin"
+msgstr "Αλλαγή κατάστασης"
+
+msgid "Ndrysho takimin"
+msgstr "Επεξεργασία ραντεβού"
+
+msgid "Ndërtojmë besim në tregun e pronave"
+msgstr "Χτίζουμε εμπιστοσύνη στην αγορά ακινήτων"
+
+msgid "Ndërtoni karrierën tuaj me ne"
+msgstr "Χτίστε την καριέρα σας μαζί μας"
+
+msgid "Ndërtuar"
+msgstr "Κατασκευή"
+
+msgid "Nga data"
+msgstr "Από"
+
+msgid "Nga një zyrë e vetme te platforma kombëtare"
+msgstr "Από ένα μόνο γραφείο σε μια πανεθνική πλατφόρμα"
+
+msgid "Ngrohje"
+msgstr "Θέρμανση"
+
+msgid "Njihuni me agjentët tanë"
+msgstr "Γνωρίστε τους συμβούλους μας"
+
+msgid "Një agjent ju kontakton brenda 48 orëve me raportin e plotë."
+msgstr "Ένας σύμβουλος θα επικοινωνήσει μαζί σας εντός 48 ωρών με την πλήρη αναφορά."
+
+msgid "Një llogari falas ju jep akses te të preferuarat, historiku i kërkesave dhe njoftime për prona të reja."
+msgstr "Ένας δωρεάν λογαριασμός σας δίνει πρόσβαση στα αγαπημένα, στο ιστορικό αιτημάτων και σε ειδοποιήσεις για νέα ακίνητα."
+
+msgid "Nuk ka asgjë në pritje për miratim ose shqyrtim."
+msgstr "Δεν υπάρχει τίποτα σε αναμονή έγκρισης ή ελέγχου."
+
+msgid "Nuk keni dërguar ende asnjë kërkesë"
+msgstr "Δεν έχετε στείλει ακόμη κανένα αίτημα"
+
+msgid "Nuk keni ende asnjë pronë"
+msgstr "Δεν έχετε ακόμη κανένα ακίνητο"
+
+msgid "Nuk keni ende llogari agjencie?"
+msgstr "Δεν έχετε ακόμη λογαριασμό γραφείου;"
+
+msgid "Nuk keni llogari?"
+msgstr "Δεν έχετε λογαριασμό;"
+
+msgid "Nuk keni ruajtur asnjë pronë"
+msgstr "Δεν έχετε αποθηκεύσει κανένα ακίνητο"
+
+msgid "Nuk lejohet krijimi i llogarive me të dhëna të rreme."
+msgstr "Δεν επιτρέπεται η δημιουργία λογαριασμών με ψευδή στοιχεία."
+
+msgid "Në hartë"
+msgstr "Στον χάρτη"
+
+msgid "Në platformë që nga"
+msgstr "Στην πλατφόρμα από"
+
+msgid "Në pritje"
+msgstr "Σε αναμονή"
+
+msgid "Në shifra"
+msgstr "Σε αριθμούς"
+
+msgid "Nëse e lini bosh, dërgohet një mesazh standard."
+msgstr "Αν το αφήσετε κενό, αποστέλλεται τυποποιημένο μήνυμα."
+
+msgid "Operacionet"
+msgstr "Λειτουργίες"
+
+msgid "Orar fleksibël"
+msgstr "Ευέλικτο ωράριο"
+
+msgid "Orari"
+msgstr "Ωράριο"
+
+msgid "Organizoni artikujt sipas temave."
+msgstr "Οργανώστε τα άρθρα ανά θέμα."
+
+msgid "P.sh. Blloku"
+msgstr "Π.χ. Blloku"
+
+msgid "Pa agjent"
+msgstr "Χωρίς σύμβουλο"
+
+msgid "Pa mobilje"
+msgstr "Χωρίς έπιπλα"
+
+msgid "Pa qytet"
+msgstr "Χωρίς πόλη"
+
+msgid "Pagesa"
+msgstr "Πληρωμή"
+
+msgid "Paguar"
+msgstr "Πληρωμένο"
+
+msgid "Pamje deti"
+msgstr "Θέα θάλασσα"
+
+msgid "Pamje globale vetëm për lexim. Për të vepruar mbi një pronë, agjencia përkatëse duhet ta bëjë vetë nga paneli i saj."
+msgstr "Καθολική προβολή μόνο για ανάγνωση. Για ενέργειες σε ένα ακίνητο, το αντίστοιχο γραφείο πρέπει να τις κάνει από τον δικό του πίνακα."
+
+msgid "Pamje globale vetëm për lexim. Përgjigjet dhe ndryshimet e statusit bëhen nga agjencia përgjegjëse."
+msgstr "Καθολική προβολή μόνο για ανάγνωση. Οι απαντήσεις και οι αλλαγές κατάστασης γίνονται από το υπεύθυνο γραφείο."
+
+msgid "Pamje mali"
+msgstr "Θέα βουνό"
+
+msgid "Paneli SuperAdmin"
+msgstr "Πίνακας SuperAdmin"
+
+msgid "Paneli i agjencisë"
+msgstr "Πίνακας γραφείου"
+
+msgid "Paneli i agjencisë suaj."
+msgstr "Ο πίνακας του γραφείου σας."
+
+msgid "Paneli i agjentit"
+msgstr "Πίνακας συμβούλου"
+
+msgid "Paneli i platformës"
+msgstr "Πίνακας πλατφόρμας"
+
+msgid "Paneli im"
+msgstr "Ο πίνακάς μου"
+
+msgid "Paneli juaj si agjent."
+msgstr "Ο πίνακάς σας ως σύμβουλος."
+
+msgid "Para"
+msgstr "Επόμενο"
+
+msgid "Parking"
+msgstr "Πάρκινγκ"
+
+msgid "Partnerët tanë"
+msgstr "Οι συνεργάτες μας"
+
+msgid "Pastro"
+msgstr "Καθαρισμός"
+
+msgid "Pastro filtrat"
+msgstr "Καθαρισμός φίλτρων"
+
+msgid "Performanca"
+msgstr "Απόδοση"
+
+msgid "Performanca e agjencive"
+msgstr "Απόδοση γραφείων"
+
+msgid "Performanca e agjentëve"
+msgstr "Απόδοση συμβούλων"
+
+msgid "Performanca sipas agjentit"
+msgstr "Απόδοση ανά σύμβουλο"
+
+msgid "Periudha"
+msgstr "Περίοδος"
+
+msgid "Pezulluar"
+msgstr "Σε αναστολή"
+
+msgid "Pishinë"
+msgstr "Πισίνα"
+
+msgid "Pjesërisht e mobiluar"
+msgstr "Μερικώς επιπλωμένο"
+
+msgid "Planifikoni vizita, telefonata dhe nënshkrime kontratash."
+msgstr "Προγραμματίστε επισκέψεις, τηλεφωνήματα και υπογραφές συμβολαίων."
+
+msgid "Platforma"
+msgstr "Πλατφόρμα"
+
+msgid "Platforma premium e pronave në Shqipëri. Agjenci të verifikuara, agjentë profesionistë dhe listime të përditësuara çdo ditë."
+msgstr "Η premium πλατφόρμα ακινήτων στην Αλβανία. Πιστοποιημένα γραφεία, επαγγελματίες σύμβουλοι και αγγελίες που ενημερώνονται καθημερινά."
+
+msgid "Platforma premium imobiliare"
+msgstr "Η premium πλατφόρμα ακινήτων"
+
+msgid "Plotësoni formularin"
+msgstr "Συμπληρώστε τη φόρμα"
+
+msgid "Plotësoni formularin dhe një agjent i licencuar do t'ju kthejë një vlerësim profesional brenda 48 orëve — pa asnjë kosto."
+msgstr "Συμπληρώστε τη φόρμα και ένας αδειοδοτημένος σύμβουλος θα σας στείλει επαγγελματική εκτίμηση εντός 48 ωρών — χωρίς κόστος."
+
+msgid "Plotësoni formularin dhe një nga agjentët tanë do t'ju kthejë një vlerësim profesional brenda 48 orëve — pa asnjë kosto."
+msgstr "Συμπληρώστε τη φόρμα και ένας από τους συμβούλους μας θα σας στείλει επαγγελματική εκτίμηση εντός 48 ωρών — χωρίς κόστος."
+
+msgid "Politika e Privatësisë"
+msgstr "Πολιτική Απορρήτου"
+
+msgid "Portofoli"
+msgstr "Χαρτοφυλάκιο"
+
+msgid "Pozicionet"
+msgstr "Θέσεις"
+
+msgid "Pozicionet e hapura"
+msgstr "Ανοιχτές θέσεις"
+
+msgid "Pozicioni"
+msgstr "Θέση"
+
+msgid "Prania online"
+msgstr "Διαδικτυακή παρουσία"
+
+msgid "Pranoj"
+msgstr "Αποδέχομαι"
+
+msgid "Prapa"
+msgstr "Προηγούμενο"
+
+msgid "Premium"
+msgstr "Premium"
+
+msgid "Privatësia"
+msgstr "Απόρρητο"
+
+msgid "Probleme me hyrjen?"
+msgstr "Πρόβλημα με τη σύνδεση;"
+
+msgid "Profesionalizëm"
+msgstr "Επαγγελματισμός"
+
+msgid "Profesionistë të licencuar që ju shoqërojnë nga kërkimi i parë deri te nënshkrimi i kontratës."
+msgstr "Αδειοδοτημένοι επαγγελματίες που σας συνοδεύουν από την πρώτη αναζήτηση έως την υπογραφή του συμβολαίου."
+
+msgid "Profili"
+msgstr "Προφίλ"
+
+msgid "Profili i agjencisë"
+msgstr "Προφίλ γραφείου"
+
+msgid "Profili im"
+msgstr "Το προφίλ μου"
+
+msgid "Profili publik"
+msgstr "Δημόσιο προφίλ"
+
+msgid "Prona"
+msgstr "Ακίνητα"
+
+msgid "Prona %(title)s u listua"
+msgstr "Το ακίνητο %(title)s καταχωρήθηκε"
+
+msgid "Prona aktive"
+msgstr "Ενεργά ακίνητα"
+
+msgid "Prona me interes"
+msgstr "Ακίνητο ενδιαφέροντος"
+
+msgid "Prona me qira"
+msgstr "Ακίνητα προς ενοικίαση"
+
+msgid "Prona mund të jetë hequr nga listimi ose linku është i gabuar."
+msgstr "Το ακίνητο μπορεί να έχει αφαιρεθεί από τις αγγελίες ή ο σύνδεσμος είναι λανθασμένος."
+
+msgid "Prona premium"
+msgstr "Premium ακίνητα"
+
+msgid "Prona premium në Shqipëri"
+msgstr "Premium ακίνητα στην Αλβανία"
+
+msgid "Prona për shitje"
+msgstr "Ακίνητα προς πώληση"
+
+msgid "Prona totale"
+msgstr "Σύνολο ακινήτων"
+
+msgid "Prona të listuara"
+msgstr "Καταχωρημένα ακίνητα"
+
+msgid "Prona të ngjashme"
+msgstr "Παρόμοια ακίνητα"
+
+msgid "Prona të ruajtura"
+msgstr "Αποθηκευμένα ακίνητα"
+
+msgid "Pronari do të hyjë me email-in e mësipërm te paneli i agjencisë."
+msgstr "Ο ιδιοκτήτης θα συνδεθεί στον πίνακα του γραφείου με το παραπάνω email."
+
+msgid "Pronarë agjencie"
+msgstr "Ιδιοκτήτες γραφείων"
+
+msgid "Pronat"
+msgstr "Ακίνητα"
+
+msgid "Pronat aktive"
+msgstr "Ενεργά ακίνητα"
+
+msgid "Pronat e agjencisë"
+msgstr "Ακίνητα του γραφείου"
+
+msgid "Pronat e fundit"
+msgstr "Πρόσφατα ακίνητα"
+
+msgid "Pronat e këtij agjenti"
+msgstr "Τα ακίνητα αυτού του συμβούλου"
+
+msgid "Pronat e mia"
+msgstr "Τα ακίνητά μου"
+
+msgid "Pronat e mia të fundit"
+msgstr "Τα πρόσφατα ακίνητά μου"
+
+msgid "Pronat premium në një platformë të vetme."
+msgstr "Premium ακίνητα σε μία μόνο πλατφόρμα."
+
+msgid "Pronat premium të javës"
+msgstr "Premium ακίνητα της εβδομάδας"
+
+msgid "Pronat sipas llojit"
+msgstr "Ακίνητα ανά τύπο"
+
+msgid "Pronat sipas qytetit"
+msgstr "Ακίνητα ανά πόλη"
+
+msgid "Pronë e hequr"
+msgstr "Αφαιρεθέν ακίνητο"
+
+msgid "Provoni filtra të tjerë ose shtoni listimin e parë të agjencisë."
+msgstr "Δοκιμάστε άλλα φίλτρα ή προσθέστε την πρώτη αγγελία του γραφείου."
+
+msgid "Provoni filtra të tjerë ose shtoni listimin tuaj të parë."
+msgstr "Δοκιμάστε άλλα φίλτρα ή προσθέστε την πρώτη σας αγγελία."
+
+msgid "Provoni filtra të tjerë për këtë agjenci."
+msgstr "Δοκιμάστε άλλα φίλτρα για αυτό το γραφείο."
+
+msgid "Provoni filtra të tjerë."
+msgstr "Δοκιμάστε άλλα φίλτρα."
+
+msgid "Provoni një emër ose qytet tjetër."
+msgstr "Δοκιμάστε άλλο όνομα ή πόλη."
+
+msgid "Provoni një emër tjetër ose hiqni filtrin e specializimit."
+msgstr "Δοκιμάστε άλλο όνομα ή αφαιρέστε το φίλτρο ειδίκευσης."
+
+msgid "Provoni një kategori tjetër ose pastroni kërkimin."
+msgstr "Δοκιμάστε άλλη κατηγορία ή καθαρίστε την αναζήτηση."
+
+msgid "Provoni të ndryshoni filtrat, zgjeroni intervalin e çmimit ose kërkoni në një qytet tjetër."
+msgstr "Δοκιμάστε να αλλάξετε τα φίλτρα, να διευρύνετε το εύρος τιμής ή να αναζητήσετε σε άλλη πόλη."
+
+msgid "Publikimi"
+msgstr "Δημοσίευση"
+
+msgid "Publiko"
+msgstr "Δημοσίευση"
+
+msgid "Publiko pronën"
+msgstr "Δημοσίευση ακινήτου"
+
+msgid "Publikoni artikullin e parë për blogun e platformës."
+msgstr "Δημοσιεύστε το πρώτο άρθρο για το blog της πλατφόρμας."
+
+msgid "Publikoni prona, ndiqni kërkesat e klientëve dhe menaxhoni vizitat tuaja."
+msgstr "Δημοσιεύστε ακίνητα, παρακολουθήστε τα αιτήματα πελατών και διαχειριστείτε τις επισκέψεις σας."
+
+msgid "Publikuar"
+msgstr "Δημοσιεύθηκε"
+
+msgid "Puna ime"
+msgstr "Η δουλειά μου"
+
+msgid "Punësim"
+msgstr "Απασχόληση"
+
+msgid "Për Qira"
+msgstr "Προς Ενοικίαση"
+
+msgid "Për agjencitë"
+msgstr "Για γραφεία"
+
+msgid "Për pyetje ligjore:"
+msgstr "Για νομικά ερωτήματα:"
+
+msgid "Për t'ju lidhur me agjentin ose agjencinë përgjegjëse për një pronë."
+msgstr "Για να σας συνδέσουμε με τον σύμβουλο ή το γραφείο που είναι υπεύθυνο για ένα ακίνητο."
+
+msgid "Për t'ju përgjigjur kërkesave dhe pyetjeve tuaja."
+msgstr "Για να απαντήσουμε στα αιτήματα και τις ερωτήσεις σας."
+
+msgid "Për t'u arkëtuar"
+msgstr "Προς είσπραξη"
+
+msgid "Për të përmirësuar shërbimin dhe përvojën në platformë."
+msgstr "Για τη βελτίωση της υπηρεσίας και της εμπειρίας στην πλατφόρμα."
+
+msgid "Për të ruajtur pronat tuaja të preferuara nëse keni një llogari."
+msgstr "Για να αποθηκεύετε τα αγαπημένα σας ακίνητα εάν έχετε λογαριασμό."
+
+msgid "Për çdo pyetje rreth privatësisë:"
+msgstr "Για οποιαδήποτε ερώτηση σχετικά με το απόρρητο:"
+
+msgid "Përditëso fjalëkalimin"
+msgstr "Ενημέρωση κωδικού"
+
+msgid "Përditësuar"
+msgstr "Ενημερώθηκε"
+
+msgid "Përditësuar së fundmi:"
+msgstr "Τελευταία ενημέρωση:"
+
+msgid "Përdorim cookies teknike për sesionin, gjuhën e zgjedhur dhe sigurinë (CSRF). Këto janë të domosdoshme për funksionimin e faqes."
+msgstr "Χρησιμοποιούμε τεχνικά cookies για τη συνεδρία, την επιλεγμένη γλώσσα και την ασφάλεια (CSRF). Είναι απαραίτητα για τη λειτουργία του ιστότοπου."
+
+msgid "Përdorni email-in e regjistruar të agjencisë suaj."
+msgstr "Χρησιμοποιήστε το καταχωρημένο email του γραφείου σας."
+
+msgid "Përdorues"
+msgstr "Χρήστες"
+
+msgid "Përdoruesi"
+msgstr "Χρήστης"
+
+msgid "Përdoruesit"
+msgstr "Χρήστες"
+
+msgid "Përdoruesit e platformës"
+msgstr "Χρήστες της πλατφόρμας"
+
+msgid "Përfunduar"
+msgstr "Ολοκληρώθηκε"
+
+msgid "Përgjigja"
+msgstr "Απάντηση"
+
+msgid "Përgjigja e agjentit"
+msgstr "Απάντηση του συμβούλου"
+
+msgid "Përgjigja juaj"
+msgstr "Η απάντησή σας"
+
+msgid "Përgjigjet kërkesave të klientëve"
+msgstr "Απαντά στα αιτήματα των πελατών"
+
+msgid "Përgjigju"
+msgstr "Απάντηση"
+
+msgid "Përgjigju kërkesës"
+msgstr "Απάντηση στο αίτημα"
+
+msgid "Përgjigju me email"
+msgstr "Απάντηση με email"
+
+msgid "Përgjigjuni kërkesave në kohë reale"
+msgstr "Απαντήστε στα αιτήματα σε πραγματικό χρόνο"
+
+msgid "Përkushtim"
+msgstr "Αφοσίωση"
+
+msgid "Përmbajtja e faqes"
+msgstr "Περιεχόμενο ιστότοπου"
+
+msgid "Përmbajtja publike e faqes — jo të dhëna agjencie"
+msgstr "Δημόσιο περιεχόμενο ιστότοπου — όχι δεδομένα γραφείων"
+
+msgid "Përmbledhje"
+msgstr "Επισκόπηση"
+
+msgid "Përmbledhje agjencie"
+msgstr "Επισκόπηση γραφείου"
+
+msgid "Përmbledhje e agjencisë"
+msgstr "Επισκόπηση του γραφείου"
+
+msgid "Përpjekjet për akses të paautorizuar në panelet e agjencive."
+msgstr "Οι απόπειρες μη εξουσιοδοτημένης πρόσβασης στους πίνακες των γραφείων."
+
+msgid "Përshkrimi"
+msgstr "Περιγραφή"
+
+msgid "Përshkrimi i shkurtër shfaqet në listë"
+msgstr "Η σύντομη περιγραφή εμφανίζεται στη λίστα"
+
+msgid "Përshtypja juaj i ndihmon klientët e tjerë të zgjedhin agjentin e duhur."
+msgstr "Η μαρτυρία σας βοηθά άλλους πελάτες να επιλέξουν τον σωστό σύμβουλο."
+
+msgid "Përshtypja publikohet pas miratimit nga ekipi ynë."
+msgstr "Η μαρτυρία δημοσιεύεται μετά την έγκριση από την ομάδα μας."
+
+msgid "Përshtypje"
+msgstr "Μαρτυρίες"
+
+msgid "Përshtypjet"
+msgstr "Μαρτυρίες"
+
+msgid "Përshtypjet e fundit"
+msgstr "Πρόσφατες μαρτυρίες"
+
+msgid "Përshtypjet e klientëve"
+msgstr "Μαρτυρίες πελατών"
+
+msgid "Përvoja e tyre me ne"
+msgstr "Η εμπειρία τους μαζί μας"
+
+msgid "Qendra e moderimit"
+msgstr "Κέντρο ελέγχου περιεχομένου"
+
+msgid "Qira"
+msgstr "Ενοικίαση"
+
+msgid "Qytet, zonë ose ID listimi"
+msgstr "Πόλη, περιοχή ή κωδικός αγγελίας"
+
+msgid "Qytetet kryesore"
+msgstr "Κορυφαίες πόλεις"
+
+msgid "Qytetet renditen automatikisht sipas numrit të pronave aktive."
+msgstr "Οι πόλεις κατατάσσονται αυτόματα βάσει του αριθμού ενεργών ακινήτων."
+
+msgid "Qyteti"
+msgstr "Πόλη"
+
+msgid "Raport agjentësh"
+msgstr "Αναφορά συμβούλων"
+
+msgid "Raport financiar"
+msgstr "Οικονομική αναφορά"
+
+msgid "Raport kërkesash"
+msgstr "Αναφορά αιτημάτων"
+
+msgid "Raport pronash"
+msgstr "Αναφορά ακινήτων"
+
+msgid "Raport vlerësimesh"
+msgstr "Αναφορά εκτιμήσεων"
+
+msgid "Raporte dhe eksport CSV"
+msgstr "Αναφορές και εξαγωγή CSV"
+
+msgid "Raporte dhe eksporte CSV"
+msgstr "Αναφορές και εξαγωγές CSV"
+
+msgid "Raporte dhe eksporte të plota"
+msgstr "Πλήρεις αναφορές και εξαγωγές"
+
+msgid "Raporte për agjenci"
+msgstr "Αναφορές ανά γραφείο"
+
+msgid "Raportet"
+msgstr "Αναφορές"
+
+msgid "Raportet e agjencisë"
+msgstr "Αναφορές του γραφείου"
+
+msgid "Raportet e disponueshme"
+msgstr "Διαθέσιμες αναφορές"
+
+msgid "Raportet e platformës"
+msgstr "Αναφορές της πλατφόρμας"
+
+msgid "Rating"
+msgstr "Βαθμολογία"
+
+msgid "Read-only"
+msgstr "Μόνο ανάγνωση"
+
+msgid "Refuzo"
+msgstr "Απόρριψη"
+
+msgid "Refuzo vizitën"
+msgstr "Απόρριψη επίσκεψης"
+
+msgid "Regjistrim agjencie"
+msgstr "Καταχώριση γραφείου"
+
+msgid "Regjistrimet, listimet dhe kërkesat e reja do të shfaqen këtu në kohë reale."
+msgstr "Νέες εγγραφές, αγγελίες και αιτήματα θα εμφανίζονται εδώ σε πραγματικό χρόνο."
+
+msgid "Regjistro agjenci"
+msgstr "Καταχώριση γραφείου"
+
+msgid "Regjistro një agjenci të re"
+msgstr "Καταχωρίστε ένα νέο γραφείο"
+
+msgid "Regjistrohu"
+msgstr "Εγγραφή"
+
+msgid "Regjistrohuni falas"
+msgstr "Εγγραφείτε δωρεάν"
+
+msgid "Regjistroni agjencinë e parë për të filluar."
+msgstr "Καταχωρίστε το πρώτο γραφείο για να ξεκινήσετε."
+
+msgid "Regjistroni shitjet dhe qiratë për të ndjekur të ardhurat e agjencisë."
+msgstr "Καταγράψτε πωλήσεις και ενοικιάσεις για να παρακολουθείτε τα έσοδα του γραφείου."
+
+msgid "Regjistruar"
+msgstr "Εγγράφηκε"
+
+msgid "Renditja"
+msgstr "Ταξινόμηση"
+
+msgid "Renditja shfaqet sapo agjencitë të kenë prona ose marrëveshje."
+msgstr "Η κατάταξη εμφανίζεται μόλις τα γραφεία αποκτήσουν ακίνητα ή συμφωνίες."
+
+msgid "Rezervuar"
+msgstr "Δεσμευμένο"
+
+msgid "Ridrejtoheni automatikisht te paneli që i përket rolit tuaj."
+msgstr "Ανακατευθύνεστε αυτόματα στον πίνακα που αντιστοιχεί στον ρόλο σας."
+
+msgid "Roli"
+msgstr "Ρόλος"
+
+msgid "Rreth Nesh"
+msgstr "Σχετικά με εμάς"
+
+msgid "Rreth agjencisë"
+msgstr "Σχετικά με το γραφείο"
+
+msgid "Rreth nesh"
+msgstr "Σχετικά με εμάς"
+
+msgid "Rritja e përdoruesve"
+msgstr "Αύξηση χρηστών"
+
+msgid "Rrjetë"
+msgstr "Πλέγμα"
+
+msgid "Rruga Myslym Shyri, Nr. 24"
+msgstr "Οδός Myslym Shyri, αρ. 24"
+
+msgid "Ruaj"
+msgstr "Αποθήκευση"
+
+msgid "Ruaj ndryshimet"
+msgstr "Αποθήκευση αλλαγών"
+
+msgid "Ruaj profilin"
+msgstr "Αποθήκευση προφίλ"
+
+msgid "Ruaj pronën"
+msgstr "Αποθήκευση ακινήτου"
+
+msgid "Ruani pronat e preferuara"
+msgstr "Αποθηκεύστε τα αγαπημένα σας ακίνητα"
+
+msgid "Ruani pronat që ju pëlqejnë."
+msgstr "Αποθηκεύστε τα ακίνητα που σας αρέσουν."
+
+msgid "SUPERADMIN"
+msgstr "SUPERADMIN"
+
+msgid "Sa vlen prona juaj?"
+msgstr "Πόσο αξίζει το ακίνητό σας;"
+
+msgid "Sapo agjencitë të listojnë ose të mbyllin prona, trendi do të shfaqet këtu."
+msgstr "Μόλις τα γραφεία καταχωρήσουν ή κλείσουν ακίνητα, η τάση θα εμφανιστεί εδώ."
+
+msgid "Sapo agjencitë të shtojnë listimet e para, ato do të shfaqen këtu."
+msgstr "Μόλις τα γραφεία προσθέσουν τις πρώτες αγγελίες, θα εμφανιστούν εδώ."
+
+msgid "Shfaq te 'Rreth Nesh'"
+msgstr "Εμφάνιση στο «Σχετικά με εμάς»"
+
+msgid "Shfleto pronat"
+msgstr "Περιηγηθείτε στα ακίνητα"
+
+msgid "Shfletoni listimet aktive ose kërkoni një vlerësim falas për pronën tuaj."
+msgstr "Περιηγηθείτε στις ενεργές αγγελίες ή ζητήστε δωρεάν εκτίμηση για το ακίνητό σας."
+
+msgid "Shfletoni sipas llojit të pronës"
+msgstr "Περιηγηθείτε ανά τύπο ακινήτου"
+
+msgid "Shikim dhe eksport"
+msgstr "Προβολή και εξαγωγή"
+
+msgid "Shikime"
+msgstr "Προβολές"
+
+msgid "Shikime totale"
+msgstr "Σύνολο προβολών"
+
+msgid "Shiko"
+msgstr "Προβολή"
+
+msgid "Shiko agjencinë"
+msgstr "Προβολή γραφείου"
+
+msgid "Shiko më shumë"
+msgstr "Δείτε περισσότερα"
+
+msgid "Shiko profilin"
+msgstr "Προβολή προφίλ"
+
+msgid "Shiko profilin publik"
+msgstr "Προβολή δημόσιου προφίλ"
+
+msgid "Shiko si listë"
+msgstr "Προβολή ως λίστα"
+
+msgid "Shiko të gjitha"
+msgstr "Δείτε όλα"
+
+msgid "Shiko të plotë"
+msgstr "Προβολή σε πλήρες μέγεθος"
+
+msgid "Shikoni çdo agjenci, pronë dhe kërkesë në platformë. Të dhënat e agjencive janë gjithnjë vetëm për lexim."
+msgstr "Δείτε κάθε γραφείο, ακίνητο και αίτημα στην πλατφόρμα. Τα δεδομένα των γραφείων είναι πάντα μόνο για ανάγνωση."
+
+msgid "Shitje"
+msgstr "Πώληση"
+
+msgid "Shitje / Qira"
+msgstr "Πώληση / Ενοικίαση"
+
+msgid "Shitje dhe blerje pronash"
+msgstr "Πωλήσεις και αγορές ακινήτων"
+
+msgid "Shitje vs Qira"
+msgstr "Πώληση έναντι Ενοικίασης"
+
+msgid "Shitur"
+msgstr "Πωλήθηκε"
+
+msgid "Shkarko"
+msgstr "Λήψη"
+
+msgid "Shpejtësi"
+msgstr "Ταχύτητα"
+
+msgid "Shpërndarja e inventarit shfaqet sapo të publikohet prona e parë."
+msgstr "Η κατανομή του αποθέματος εμφανίζεται μόλις δημοσιευτεί το πρώτο ακίνητο."
+
+msgid "Shpërndarja sipas kategorive shfaqet pas listimit të parë."
+msgstr "Η κατανομή ανά κατηγορία εμφανίζεται μετά την πρώτη αγγελία."
+
+msgid "Shqyrto"
+msgstr "Έλεγχος"
+
+msgid "Shqyrto agjencitë"
+msgstr "Έλεγχος γραφείων"
+
+msgid "Shqyrtoni CV-të dhe përditësoni statuset."
+msgstr "Εξετάστε τα βιογραφικά και ενημερώστε τις καταστάσεις."
+
+msgid "Shtim / ndryshim / fshirje pronash"
+msgstr "Προσθήκη / επεξεργασία / διαγραφή ακινήτων"
+
+msgid "Shto agjent"
+msgstr "Προσθήκη συμβούλου"
+
+msgid "Shto agjent të ri"
+msgstr "Προσθήκη νέου συμβούλου"
+
+msgid "Shto klient"
+msgstr "Προσθήκη πελάτη"
+
+msgid "Shto klient të ri"
+msgstr "Προσθήκη νέου πελάτη"
+
+msgid "Shto marrëveshje"
+msgstr "Προσθήκη συμφωνίας"
+
+msgid "Shto marrëveshje të re"
+msgstr "Προσθήκη νέας συμφωνίας"
+
+msgid "Shto pronë"
+msgstr "Προσθήκη ακινήτου"
+
+msgid "Shto pronë të re"
+msgstr "Προσθήκη νέου ακινήτου"
+
+msgid "Shto takim"
+msgstr "Προσθήκη ραντεβού"
+
+msgid "Shto takim të ri"
+msgstr "Προσθήκη νέου ραντεβού"
+
+msgid "Shton dhe përditëson pronat e veta"
+msgstr "Προσθέτει και ενημερώνει τα δικά του ακίνητα"
+
+msgid "Shtoni agjentin e parë për të filluar publikimin e pronave."
+msgstr "Προσθέστε τον πρώτο σύμβουλο για να ξεκινήσετε τη δημοσίευση ακινήτων."
+
+msgid "Shtoni dhe përditësoni listimet tuaja"
+msgstr "Προσθέστε και ενημερώστε τις αγγελίες σας"
+
+msgid "Shtoni klientët tuaj për të ndjekur interesimet dhe marrëveshjet."
+msgstr "Προσθέστε τους πελάτες σας για να παρακολουθείτε ενδιαφέροντα και συμφωνίες."
+
+msgid "Shtoni listimin tuaj të parë dhe do të shfaqet menjëherë në faqen publike."
+msgstr "Προσθέστε την πρώτη σας αγγελία και θα εμφανιστεί αμέσως στον δημόσιο ιστότοπο."
+
+msgid "Shtëpi"
+msgstr "Μονοκατοικία"
+
+msgid "Shumë kërkesa"
+msgstr "Πάρα πολλά αιτήματα"
+
+msgid "Shëndeti i platformës në një pamje të vetme"
+msgstr "Η υγεία της πλατφόρμας με μια ματιά"
+
+msgid "Shëno si e re"
+msgstr "Σήμανση ως νέο"
+
+msgid "Shënoni fotot që doni të fshini dhe ruani ndryshimet."
+msgstr "Επιλέξτε τις φωτογραφίες που θέλετε να διαγράψετε και αποθηκεύστε τις αλλαγές."
+
+msgid "Shërbimet"
+msgstr "Υπηρεσίες"
+
+msgid "Si funksionon"
+msgstr "Πώς λειτουργεί"
+
+msgid "Si ishte përvoja juaj?"
+msgstr "Πώς ήταν η εμπειρία σας;"
+
+msgid "Sipas llojit"
+msgstr "Ανά τύπο"
+
+msgid "Sipas llojit të pronës"
+msgstr "Ανά τύπο ακινήτου"
+
+msgid "Sipas qytetit"
+msgstr "Ανά πόλη"
+
+msgid "Sipas statusit"
+msgstr "Ανά κατάσταση"
+
+msgid "Sipërfaqe"
+msgstr "Εμβαδόν"
+
+msgid "Sipërfaqja (m²)"
+msgstr "Εμβαδόν (m²)"
+
+msgid "Sipërfaqja mesatare"
+msgstr "Μέσο εμβαδόν"
+
+msgid "Slug"
+msgstr "Slug"
+
+msgid "Sot"
+msgstr "Σήμερα"
+
+msgid "Specializimi"
+msgstr "Ειδίκευση"
+
+msgid "Statistikat"
+msgstr "Στατιστικά"
+
+msgid "Statusi"
+msgstr "Κατάσταση"
+
+msgid "Statusi 'Draft' nuk publikohet"
+msgstr "Η κατάσταση «Πρόχειρο» δεν δημοσιεύεται"
+
+msgid "Statusi i pronave"
+msgstr "Κατάσταση ακινήτων"
+
+msgid "Subjekti"
+msgstr "Θέμα"
+
+msgid "Sugjerime"
+msgstr "Προτάσεις"
+
+msgid "SuperAdmin"
+msgstr "SuperAdmin"
+
+msgid "SuperAdmin nuk mund të modifikojë kurrë të dhënat e një agjencie."
+msgstr "Ο SuperAdmin δεν μπορεί ποτέ να τροποποιήσει τα δεδομένα ενός γραφείου."
+
+msgid "Ta heqim këtë pronë nga të preferuarat?"
+msgstr "Να αφαιρεθεί αυτό το ακίνητο από τα αγαπημένα;"
+
+msgid "Takimet"
+msgstr "Ραντεβού"
+
+msgid "Takimet e sotme"
+msgstr "Τα σημερινά ραντεβού"
+
+msgid "Takimi"
+msgstr "Ραντεβού"
+
+msgid "Telefon"
+msgstr "Τηλέφωνο"
+
+msgid "Telefono"
+msgstr "Καλέστε"
+
+msgid "Tiranë"
+msgstr "Τίρανα"
+
+msgid "Tiranë, Shqipëri"
+msgstr "Τίρανα, Αλβανία"
+
+msgid "Titull i qartë dhe konkret"
+msgstr "Σαφής και συγκεκριμένος τίτλος"
+
+msgid "Titull ose zonë"
+msgstr "Τίτλος ή περιοχή"
+
+msgid "Titull, zonë ose ID"
+msgstr "Τίτλος, περιοχή ή κωδικός"
+
+msgid "Tokë"
+msgstr "Οικόπεδο"
+
+msgid "Top 8 sipas metrikës së zgjedhur"
+msgstr "Top 8 βάσει της επιλεγμένης μέτρησης"
+
+msgid "Trajnime të vazhdueshme"
+msgstr "Συνεχής εκπαίδευση"
+
+msgid "Transaksione"
+msgstr "Συναλλαγές"
+
+msgid "Transaksionet"
+msgstr "Συναλλαγές"
+
+msgid "Transaksioni"
+msgstr "Συναλλαγή"
+
+msgid "Transparencë"
+msgstr "Διαφάνεια"
+
+msgid "Të ardhshme"
+msgstr "Επερχόμενα"
+
+msgid "Të dhëna të agreguara nga të gjitha agjencitë"
+msgstr "Συγκεντρωτικά δεδομένα από όλα τα γραφεία"
+
+msgid "Të dhënat bazë"
+msgstr "Βασικά στοιχεία"
+
+msgid "Të dhënat e agjencisë"
+msgstr "Στοιχεία του γραφείου"
+
+msgid "Të dhënat e agjentit"
+msgstr "Στοιχεία του συμβούλου"
+
+msgid "Të dhënat e profilit"
+msgstr "Στοιχεία προφίλ"
+
+msgid "Të dhënat e pronës"
+msgstr "Στοιχεία του ακινήτου"
+
+msgid "Të dhënat personale"
+msgstr "Προσωπικά στοιχεία"
+
+msgid "Të dhënat ruhen në serverë të mbrojtur. Aksesi kufizohet sipas rolit: çdo agjenci sheh vetëm të dhënat e veta."
+msgstr "Τα δεδομένα αποθηκεύονται σε προστατευμένους διακομιστές. Η πρόσβαση περιορίζεται ανά ρόλο: κάθε γραφείο βλέπει μόνο τα δικά του δεδομένα."
+
+msgid "Të dhënat tuaja i ndajmë vetëm me agjencinë ose agjentin që lidhet me kërkesën tuaj konkrete. Nuk i shesim dhe nuk i ndajmë të dhënat tuaja për qëllime marketingu me palë të treta."
+msgstr "Μοιραζόμαστε τα δεδομένα σας μόνο με το γραφείο ή τον σύμβουλο που σχετίζεται με το συγκεκριμένο αίτημά σας. Δεν πουλάμε ούτε μοιραζόμαστε τα δεδομένα σας με τρίτους για σκοπούς μάρκετινγκ."
+
+msgid "Të dhënat tuaja nuk ndahen me palë të treta."
+msgstr "Τα δεδομένα σας δεν κοινοποιούνται σε τρίτους."
+
+msgid "Të fshihet kjo kategori?"
+msgstr "Να διαγραφεί αυτή η κατηγορία;"
+
+msgid "Të fshihet kjo kërkesë?"
+msgstr "Να διαγραφεί αυτό το αίτημα;"
+
+msgid "Të fshihet kjo marrëveshje?"
+msgstr "Να διαγραφεί αυτή η συμφωνία;"
+
+msgid "Të fshihet kjo përshtypje?"
+msgstr "Να διαγραφεί αυτή η μαρτυρία;"
+
+msgid "Të fshihet ky artikull?"
+msgstr "Να διαγραφεί αυτό το άρθρο;"
+
+msgid "Të fshihet ky klient?"
+msgstr "Να διαγραφεί αυτός ο πελάτης;"
+
+msgid "Të fshihet ky koment?"
+msgstr "Να διαγραφεί αυτό το σχόλιο;"
+
+msgid "Të fshihet ky takim?"
+msgstr "Να διαγραφεί αυτό το ραντεβού;"
+
+msgid "Të fshihet përfundimisht kjo pronë?"
+msgstr "Να διαγραφεί οριστικά αυτό το ακίνητο;"
+
+msgid "Të fshihet përfundimisht ky agjent dhe llogaria e tij?"
+msgstr "Να διαγραφεί οριστικά αυτός ο σύμβουλος και ο λογαριασμός του;"
+
+msgid "Të fundit"
+msgstr "Πρόσφατα"
+
+msgid "Të gjitha"
+msgstr "Όλα"
+
+msgid "Të gjitha agjencitë"
+msgstr "Όλα τα γραφεία"
+
+msgid "Të gjitha artikujt"
+msgstr "Όλα τα άρθρα"
+
+msgid "Të gjitha eksportet kufizohen automatikisht te të dhënat e agjencisë suaj."
+msgstr "Όλες οι εξαγωγές περιορίζονται αυτόματα στα δεδομένα του γραφείου σας."
+
+msgid "Të gjitha pronat"
+msgstr "Όλα τα ακίνητα"
+
+msgid "Të gjitha pronat në platformë"
+msgstr "Όλα τα ακίνητα στην πλατφόρμα"
+
+msgid "Të gjitha raportet"
+msgstr "Όλες οι αναφορές"
+
+msgid "Të gjitha rolet"
+msgstr "Όλοι οι ρόλοι"
+
+msgid "Të gjitha shifrat"
+msgstr "Όλα τα νούμερα"
+
+msgid "Të gjitha statuset"
+msgstr "Όλες οι καταστάσεις"
+
+msgid "Të gjitha të drejtat e rezervuara."
+msgstr "Με επιφύλαξη παντός δικαιώματος."
+
+msgid "Të gjithë"
+msgstr "Όλοι"
+
+msgid "Të gjithë agjentët"
+msgstr "Όλοι οι σύμβουλοι"
+
+msgid "Të ndryshohet statusi i kësaj agjencie?"
+msgstr "Να αλλάξει η κατάσταση αυτού του γραφείου;"
+
+msgid "Të preferuarat"
+msgstr "Αγαπημένα"
+
+msgid "Të preferuarat e fundit"
+msgstr "Πρόσφατα αγαπημένα"
+
+msgid "Të reja"
+msgstr "Νέα"
+
+msgid "Të shitura"
+msgstr "Πωλήθηκαν"
+
+msgid "Të shtuara"
+msgstr "Προστέθηκαν"
+
+msgid "Të shtuara, të shitura dhe të dhëna me qira"
+msgstr "Προστέθηκαν, πωλήθηκαν και ενοικιάστηκαν"
+
+msgid "Të tjera nga agjenti"
+msgstr "Περισσότερα από τον σύμβουλο"
+
+msgid "Të zgjedhura"
+msgstr "Επιλεγμένα"
+
+msgid "ValorEstate lidh blerësit, qiramarrësit dhe pronarët me agjenci të verifikuara në të gjithë Shqipërinë."
+msgstr "Το ValorEstate συνδέει αγοραστές, ενοικιαστές και ιδιοκτήτες με πιστοποιημένα γραφεία σε όλη την Αλβανία."
+
+msgid "ValorEstate vepron si platformë ndërlidhëse. Kontratat e shitjes ose qirasë lidhen direkt midis palëve dhe agjencisë përkatëse."
+msgstr "Το ValorEstate λειτουργεί ως διαμεσολαβητική πλατφόρμα. Τα συμβόλαια πώλησης ή ενοικίασης συνάπτονται απευθείας μεταξύ των μερών και του αντίστοιχου γραφείου."
+
+msgid "ValorEstate — platforma premium e pronave në Shqipëri. Blini, shisni ose merrni me qira me agjentët tanë."
+msgstr "ValorEstate — η premium πλατφόρμα ακινήτων στην Αλβανία. Αγοράστε, πουλήστε ή ενοικιάστε με τους συμβούλους μας."
+
+msgid "Vendndodhja"
+msgstr "Τοποθεσία"
+
+msgid "Veprim"
+msgstr "Ενέργεια"
+
+msgid "Veprime të shpejta"
+msgstr "Γρήγορες ενέργειες"
+
+msgid "Vetëm lexim"
+msgstr "Μόνο ανάγνωση"
+
+msgid "Vetëm për administratorët e ValorEstate."
+msgstr "Μόνο για τους διαχειριστές του ValorEstate."
+
+msgid "Veçoritë"
+msgstr "Παροχές"
+
+msgid "Video"
+msgstr "Βίντεο"
+
+msgid "Vilë"
+msgstr "Βίλα"
+
+msgid "Vizita"
+msgstr "Επισκέψεις"
+
+msgid "Vizita në pritje"
+msgstr "Επισκέψεις σε αναμονή"
+
+msgid "Vizita totale"
+msgstr "Σύνολο επισκέψεων"
+
+msgid "Vizita të kërkuara"
+msgstr "Ζητούμενες επισκέψεις"
+
+msgid "Vizitat"
+msgstr "Επισκέψεις"
+
+msgid "Vizitat e fundit"
+msgstr "Πρόσφατες επισκέψεις"
+
+msgid "Vizitat menaxhohen nga agjenti përgjegjës i çdo prone."
+msgstr "Οι επισκέψεις διαχειρίζονται από τον υπεύθυνο σύμβουλο κάθε ακινήτου."
+
+msgid "Vlera dhe volumi i marrëveshjeve"
+msgstr "Αξία και όγκος συμφωνιών"
+
+msgid "Vlera e marrëveshjeve"
+msgstr "Αξία συμφωνιών"
+
+msgid "Vlera e transaksioneve"
+msgstr "Αξία συναλλαγών"
+
+msgid "Vlera mesatare"
+msgstr "Μέση αξία"
+
+msgid "Vlera totale"
+msgstr "Συνολική αξία"
+
+msgid "Vlera totale e portofolit"
+msgstr "Συνολική αξία χαρτοφυλακίου"
+
+msgid "Vlerat mesatare"
+msgstr "Μέσες τιμές"
+
+msgid "Vlerat tona"
+msgstr "Οι αξίες μας"
+
+msgid "Vlerësim Prone"
+msgstr "Εκτίμηση Ακινήτου"
+
+msgid "Vlerësim falas"
+msgstr "Δωρεάν εκτίμηση"
+
+msgid "Vlerësim prone"
+msgstr "Εκτίμηση ακινήτου"
+
+msgid "Vlerësime"
+msgstr "Εκτιμήσεις"
+
+msgid "Vlerësimet"
+msgstr "Εκτιμήσεις"
+
+msgid "Vlerësimi"
+msgstr "Αξιολόγηση"
+
+msgid "Vlerëso Pronën"
+msgstr "Εκτιμήστε το Ακίνητό σας"
+
+msgid "Vlerëso falas"
+msgstr "Δωρεάν εκτίμηση"
+
+msgid "Vlerëso pronën"
+msgstr "Εκτιμήστε το ακίνητό σας"
+
+msgid "Vlerëso tani"
+msgstr "Εκτιμήστε τώρα"
+
+msgid "Website"
+msgstr "Ιστότοπος"
+
+msgid "Zbuloni sa vlen prona juaj sot"
+msgstr "Ανακαλύψτε πόσο αξίζει το ακίνητό σας σήμερα"
+
+msgid "Zgjidhni një periudhë më të gjatë ose prisni regjistrimet e para."
+msgstr "Επιλέξτε μεγαλύτερη περίοδο ή περιμένετε τις πρώτες εγγραφές."
+
+msgid "Zgjidhni një pronë nga lista dhe dërgoni kërkesën direkt nga faqja e saj, ose kontaktoni agjentin drejtpërdrejt."
+msgstr "Επιλέξτε ένα ακίνητο από τη λίστα και στείλτε το αίτημα από τη σελίδα του ή επικοινωνήστε απευθείας με τον σύμβουλο."
+
+msgid "Zona"
+msgstr "Περιοχή"
+
+msgid "Zona / Lagjja"
+msgstr "Περιοχή / Γειτονιά"
+
+msgid "Zyrat tona"
+msgstr "Τα γραφεία μας"
+
+msgid "Zyrë"
+msgstr "Γραφείο"
+
+msgid "agjenci"
+msgstr "γραφεία"
+
+msgid "agjenci të pezulluara"
+msgstr "γραφεία σε αναστολή"
+
+msgid "agjenci të regjistruara"
+msgstr "εγγεγραμμένα γραφεία"
+
+msgid "agjentë"
+msgstr "σύμβουλοι"
+
+msgid "aplikime"
+msgstr "αιτήσεις"
+
+msgid "aplikime të reja"
+msgstr "νέες αιτήσεις"
+
+msgid "artikuj"
+msgstr "άρθρα"
+
+msgid "dhe"
+msgstr "και"
+
+msgid "filtra aktive"
+msgstr "ενεργά φίλτρα"
+
+msgid "i negociueshëm"
+msgstr "διαπραγματεύσιμη"
+
+msgid "klientë"
+msgstr "πελάτες"
+
+msgid "komente"
+msgstr "σχόλια"
+
+msgid "komente për miratim"
+msgstr "σχόλια προς έγκριση"
+
+msgid "kushtet"
+msgstr "τους όρους"
+
+msgid "kushtet e përdorimit"
+msgstr "τους όρους χρήσης"
+
+msgid "kërkesa"
+msgstr "αιτήματα"
+
+msgid "kërkesa të dërguara"
+msgstr "απεσταλμένα αιτήματα"
+
+msgid "kërkesa të reja"
+msgstr "νέα αιτήματα"
+
+msgid "lexime"
+msgstr "αναγνώσεις"
+
+msgid "listime"
+msgstr "αγγελίες"
+
+msgid "llogari"
+msgstr "λογαριασμοί"
+
+msgid "marrëveshje"
+msgstr "συμφωνίες"
+
+msgid "mesatarja"
+msgstr "μέσος όρος"
+
+msgid "mesazhe"
+msgstr "μηνύματα"
+
+msgid "mesazhe të palexuara"
+msgstr "μη αναγνωσμένα μηνύματα"
+
+msgid "muaj"
+msgstr "μήνα"
+
+msgid "më parë"
+msgstr "πριν"
+
+msgid "në muaj"
+msgstr "τον μήνα"
+
+msgid "në pritje"
+msgstr "σε αναμονή"
+
+msgid "politikën e privatësisë"
+msgstr "την πολιτική απορρήτου"
+
+msgid "privatësinë"
+msgstr "το απόρρητο"
+
+msgid "prona"
+msgstr "ακίνητα"
+
+msgid "prona aktive"
+msgstr "ενεργά ακίνητα"
+
+msgid "prona në zonën e dukshme"
+msgstr "ακίνητα στην ορατή περιοχή"
+
+msgid "prona të ruajtura"
+msgstr "αποθηκευμένα ακίνητα"
+
+msgid "përshtypje"
+msgstr "μαρτυρίες"
+
+msgid "përshtypje për miratim"
+msgstr "μαρτυρίες προς έγκριση"
+
+msgid "që ju përfaqëson"
+msgstr "που σας εκφράζει"
+
+msgid "rezultate"
+msgstr "αποτελέσματα"
+
+msgid "takime"
+msgstr "ραντεβού"
+
+msgid "takime sot"
+msgstr "ραντεβού σήμερα"
+
+msgid "të reja"
+msgstr "νέα"
+
+msgid "të shitura"
+msgstr "πωλήθηκαν"
+
+msgid "vetëm lexim"
+msgstr "μόνο ανάγνωση"
+
+msgid "vite eksperiencë"
+msgstr "χρόνια εμπειρίας"
+
+msgid "vizita në pritje"
+msgstr "επισκέψεις σε αναμονή"
+
+msgid "vlerësime në pritje"
+msgstr "εκτιμήσεις σε αναμονή"
+
+msgid "%(n)s të reja në këtë periudhë"
+msgstr "%(n)s νέα σε αυτή την περίοδο"
+
+msgid "%(n)s € në këtë periudhë"
+msgstr "%(n)s € σε αυτή την περίοδο"
+
+msgid "Çdo agjenci kalon nëpër verifikim përpara se të publikojë."
+msgstr "Κάθε γραφείο περνά από έλεγχο πριν δημοσιεύσει."
+
+msgid "Çdo agjenci verifikohet përpara se të publikojë. Çdo listim ka një ID unike, një agjent përgjegjës dhe të dhëna të plota — pa surpriza."
+msgstr "Κάθε γραφείο ελέγχεται πριν δημοσιεύσει. Κάθε αγγελία έχει μοναδικό κωδικό, υπεύθυνο σύμβουλο και πλήρη στοιχεία — χωρίς εκπλήξεις."
+
+msgid "Çdo kategori përditësohet automatikisht nga listimet aktive të agjencive tona."
+msgstr "Κάθε κατηγορία ενημερώνεται αυτόματα από τις ενεργές αγγελίες των γραφείων μας."
+
+msgid "Çdo llogari ka akses vetëm te të dhënat e veta."
+msgstr "Κάθε λογαριασμός έχει πρόσβαση μόνο στα δικά του δεδομένα."
+
+msgid "Çfarë mund të bëjë agjenti"
+msgstr "Τι μπορεί να κάνει ο σύμβουλος"
+
+msgid "Çfarë na bën ndryshe"
+msgstr "Τι μας κάνει διαφορετικούς"
+
+msgid "Çfarë ofrojmë"
+msgstr "Τι προσφέρουμε"
+
+msgid "Çfarë thonë klientët tanë"
+msgstr "Τι λένε οι πελάτες μας"
+
+msgid "Çmim i negociueshëm"
+msgstr "Διαπραγματεύσιμη τιμή"
+
+msgid "Çmimi"
+msgstr "Τιμή"
+
+msgid "Çmimi (€)"
+msgstr "Τιμή (€)"
+
+msgid "Çmimi i pritur"
+msgstr "Αναμενόμενη τιμή"
+
+msgid "Çmimi max (€)"
+msgstr "Μέγ. τιμή (€)"
+
+msgid "Çmimi mesatar"
+msgstr "Μέση τιμή"
+
+msgid "Çmimi, sipërfaqja dhe agjenti përgjegjës janë gjithnjë të dukshme. Asnjë kosto e fshehur."
+msgstr "Η τιμή, το εμβαδόν και ο υπεύθυνος σύμβουλος είναι πάντα ορατά. Χωρίς κρυφά κόστη."
+
+msgid "— Pa agjent —"
+msgstr "— Χωρίς σύμβουλο —"
+
+msgid "%(counter)s pronë përputhet me kërkimin tuaj."
+msgid_plural "%(counter)s prona përputhen me kërkimin tuaj."
+msgstr[0] "%(counter)s ακίνητο ταιριάζει με την αναζήτησή σας."
+msgstr[1] "%(counter)s ακίνητα ταιριάζουν με την αναζήτησή σας."
+

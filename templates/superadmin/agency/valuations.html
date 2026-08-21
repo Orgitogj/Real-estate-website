@@ -1,0 +1,77 @@
+{% extends "superadmin/agency/_base.html" %}
+{% load i18n %}
+
+{% block title %}{{ agency.name }} — {% trans "Vlerësimet" %}{% endblock %}
+{% block page_title %}{% trans "Kërkesat për vlerësim" %}{% endblock %}
+
+{% block workspace %}
+
+<form method="get" class="table-toolbar">
+  <div class="table-toolbar__filters">
+    <div class="table-toolbar__search">
+      <input type="search" name="q" class="input" value="{{ q }}" placeholder="{% trans 'Emër ose adresë…' %}" data-search-input>
+    </div>
+    <select name="status" class="input select" data-inline-select style="min-width:190px">
+      <option value="">{% trans "Të gjitha statuset" %}</option>
+      {% for value, label in statuses %}
+        <option value="{{ value }}" {% if active_status == value %}selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="table-toolbar__filters">
+    <span class="table-count"><strong>{{ total }}</strong> {% trans "kërkesa" %}</span>
+    <a href="{% url 'superadmin:agency_export' agency.pk 'valuations' %}" class="btn btn--outline btn--sm">
+      <i class="fas fa-file-csv"></i> {% trans "Eksporto" %}
+    </a>
+  </div>
+</form>
+
+{% if valuations %}
+  <div class="table-wrap">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>{% trans "Klienti" %}</th>
+          <th>{% trans "Prona" %}</th>
+          <th>{% trans "Adresa" %}</th>
+          <th>{% trans "Çmimi i pritur" %}</th>
+          <th>{% trans "Statusi" %}</th>
+          <th>{% trans "Data" %}</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in valuations %}
+          <tr>
+            <td>
+              <div class="table__primary">
+                <span class="avatar avatar--sm">{{ item.full_name|initials }}</span>
+                <div>
+                  <span class="table__name">{{ item.full_name }}</span>
+                  <span class="table__sub">{{ item.email }} · {{ item.phone }}</span>
+                </div>
+              </div>
+            </td>
+            <td>
+              <span class="badge badge--muted">{{ item.get_prop_type_display }}</span>
+              <span class="table__sub" style="display:block;margin-top:4px">{{ item.area }} m²</span>
+            </td>
+            <td class="table__sub">{{ item.address|truncatechars:38 }}</td>
+            <td style="font-weight:600">{% if item.expected_price %}{{ item.expected_price|money:"EUR" }}{% else %}—{% endif %}</td>
+            <td><span class="badge badge--{{ item.status|status_tone }}">{{ item.get_status_display }}</span></td>
+            <td class="table__sub">{{ item.created_at|date:"d/m/Y" }}</td>
+            <td class="table__actions">
+              <span class="icon-btn read-only-action" title="{% trans 'Vetëm lexim' %}" aria-disabled="true"><i class="fas fa-pen"></i></span>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  {% include "components/pagination.html" with page_obj=page_obj %}
+{% else %}
+  {% empty_state title=_("Asnjë kërkesë vlerësimi") icon="fa-scale-balanced" %}
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,75 @@
+{% extends "account/_base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Kërkesat e mia" %} — ValorEstate{% endblock %}
+{% block page_title %}{% trans "Kërkesat e mia" %}{% endblock %}
+{% block page_sub %}<p class="dash-header__sub">{{ total }} {% trans "kërkesa të dërguara" %}</p>{% endblock %}
+
+{% block content %}
+
+<form method="get" class="table-toolbar">
+  <div class="table-toolbar__filters">
+    <select name="status" class="input select" data-inline-select style="min-width:200px">
+      <option value="">{% trans "Të gjitha statuset" %}</option>
+      {% for value, label in statuses %}
+        <option value="{{ value }}" {% if active_status == value %}selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <span class="table-count"><strong>{{ total }}</strong> {% trans "rezultate" %}</span>
+</form>
+
+{% if inquiries %}
+  <div class="table-wrap">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>{% trans "Prona" %}</th>
+          <th>{% trans "Agjenti" %}</th>
+          <th>{% trans "Mesazhi" %}</th>
+          <th>{% trans "Statusi" %}</th>
+          <th>{% trans "Dërguar" %}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in inquiries %}
+          <tr>
+            <td>
+              {% if item.property %}
+                <a href="{{ item.property.get_absolute_url }}" class="table__name">{{ item.property.title }}</a>
+                <span class="table__sub">{{ item.property.listing_id }}</span>
+              {% else %}
+                <span class="text-muted">{% trans "Pronë e hequr" %}</span>
+              {% endif %}
+            </td>
+            <td>
+              {% if item.agent %}
+                <a href="{% url 'agent_detail' item.agent.pk %}">{{ item.agent.full_name }}</a>
+              {% else %}—{% endif %}
+            </td>
+            <td><span class="table__sub clamp-2" style="max-width:320px;display:block">{{ item.message }}</span></td>
+            <td><span class="badge badge--{{ item.status|status_tone }}">{{ item.get_status_display }}</span></td>
+            <td class="table__sub">{{ item.created_at|date:"d/m/Y H:i" }}</td>
+          </tr>
+          {% if item.reply %}
+            <tr>
+              <td colspan="5" style="background:var(--gold-soft)">
+                <strong style="font-size:var(--fs-xs);text-transform:uppercase;letter-spacing:.08em;color:var(--gold-dark)">
+                  <i class="fas fa-reply"></i> {% trans "Përgjigja" %}
+                </strong>
+                <p style="font-size:var(--fs-sm);margin-top:6px">{{ item.reply|linebreaksbr }}</p>
+              </td>
+            </tr>
+          {% endif %}
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  {% include "components/pagination.html" with page_obj=page_obj %}
+{% else %}
+  {% url 'property_list' as browse_url %}
+  {% empty_state title=_("Nuk keni dërguar ende asnjë kërkesë") message=_("Hapni një pronë dhe dërgoni një kërkesë agjentit përgjegjës.") icon="fa-inbox" action_url=browse_url action_label=_("Shfleto pronat") %}
+{% endif %}
+
+{% endblock %}

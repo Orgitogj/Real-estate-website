@@ -1,0 +1,93 @@
+{% extends "agency/_base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Takimet" %} — ValorEstate{% endblock %}
+{% block page_title %}{% trans "Takimet" %}{% endblock %}
+{% block page_sub %}<p class="dash-header__sub">{{ today_count }} {% trans "takime sot" %}</p>{% endblock %}
+
+{% block header_actions %}
+  {% if access.can_modify %}
+    <a href="{% url 'agency:meeting_add' %}" class="btn btn--primary btn--sm"><i class="fas fa-plus"></i> {% trans "Shto takim" %}</a>
+  {% else %}
+    <span class="btn btn--primary btn--sm read-only-action"><i class="fas fa-plus"></i> {% trans "Shto takim" %}</span>
+  {% endif %}
+{% endblock %}
+
+{% block content %}
+
+{% include "components/readonly_banner.html" %}
+
+<div class="table-toolbar">
+  <div class="segmented">
+    <a href="?view=today" class="segmented__item {% if view == 'today' %}is-active{% endif %}">{% trans "Sot" %}</a>
+    <a href="?view=upcoming" class="segmented__item {% if view == 'upcoming' %}is-active{% endif %}">{% trans "Të ardhshme" %}</a>
+    <a href="?view=month" class="segmented__item {% if view == 'month' %}is-active{% endif %}">{% trans "Ky muaj" %}</a>
+    <a href="?view=all" class="segmented__item {% if view == 'all' %}is-active{% endif %}">{% trans "Të gjitha" %}</a>
+  </div>
+  <span class="table-count"><strong>{{ total }}</strong> {% trans "takime" %}</span>
+</div>
+
+{% if meetings %}
+  <div class="table-wrap">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>{% trans "Takimi" %}</th>
+          <th>{% trans "Lloji" %}</th>
+          <th>{% trans "Data / Ora" %}</th>
+          <th>{% trans "Agjenti" %}</th>
+          <th>{% trans "Klienti" %}</th>
+          <th>{% trans "Statusi" %}</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for meeting in meetings %}
+          <tr>
+            <td>
+              <span class="table__name">{{ meeting.title }}</span>
+              {% if meeting.notes %}<span class="table__sub">{{ meeting.notes|truncatechars:50 }}</span>{% endif %}
+            </td>
+            <td><span class="badge badge--muted">{{ meeting.get_type_display }}</span></td>
+            <td>
+              <span style="font-weight:600">{{ meeting.date|date:"d/m/Y" }}</span>
+              <span class="table__sub" style="display:block">{{ meeting.time }}</span>
+            </td>
+            <td class="table__sub">{{ meeting.agent.full_name|default:"—" }}</td>
+            <td class="table__sub">{{ meeting.client.name|default:"—" }}</td>
+            <td>
+              <span class="badge badge--{% if meeting.completed %}success{% else %}warning{% endif %}">
+                {% if meeting.completed %}{% trans "Përfunduar" %}{% else %}{% trans "Në pritje" %}{% endif %}
+              </span>
+            </td>
+            <td class="table__actions">
+              {% if access.can_modify %}
+                <form method="post" action="{% url 'agency:meeting_toggle' meeting.pk %}" style="display:inline">
+                  {% csrf_token %}
+                  <button type="submit" class="icon-btn" title="{% trans 'Ndrysho statusin' %}"><i class="fas fa-check"></i></button>
+                </form>
+                <a href="{% url 'agency:meeting_edit' meeting.pk %}" class="icon-btn" title="{% trans 'Ndrysho' %}"><i class="fas fa-pen"></i></a>
+                <form method="post" action="{% url 'agency:meeting_delete' meeting.pk %}" style="display:inline"
+                      data-confirm="{% trans 'Të fshihet ky takim?' %}">
+                  {% csrf_token %}
+                  <button type="submit" class="icon-btn" title="{% trans 'Fshi' %}"><i class="fas fa-trash"></i></button>
+                </form>
+              {% else %}
+                <span class="icon-btn read-only-action" aria-disabled="true"><i class="fas fa-check"></i></span>
+                <span class="icon-btn read-only-action" aria-disabled="true"><i class="fas fa-pen"></i></span>
+                <span class="icon-btn read-only-action" aria-disabled="true"><i class="fas fa-trash"></i></span>
+              {% endif %}
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  {% include "components/pagination.html" with page_obj=page_obj %}
+{% else %}
+  {% url 'agency:meeting_add' as add_url %}
+  {% empty_state title=_("Asnjë takim") message=_("Planifikoni vizita, telefonata dhe nënshkrime kontratash.") icon="fa-calendar-days" action_url=add_url action_label=_("Shto takim") %}
+{% endif %}
+
+{% endblock %}

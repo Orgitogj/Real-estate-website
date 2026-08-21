@@ -1,0 +1,82 @@
+{% extends "superadmin/_base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Përshtypjet" %} — ValorEstate{% endblock %}
+{% block page_title %}{% trans "Përshtypjet e klientëve" %}{% endblock %}
+{% block page_sub %}<p class="dash-header__sub">{{ total }} {% trans "përshtypje" %}</p>{% endblock %}
+
+{% block content %}
+
+<form method="get" class="table-toolbar">
+  <div class="table-toolbar__filters">
+    <select name="status" class="input select" data-inline-select style="min-width:200px">
+      <option value="">{% trans "Të gjitha statuset" %}</option>
+      {% for value, label in statuses %}
+        <option value="{{ value }}" {% if active_status == value %}selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <span class="table-count"><strong>{{ total }}</strong> {% trans "rezultate" %}</span>
+</form>
+
+{% if page_obj.object_list %}
+  <div class="table-wrap">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>{% trans "Klienti" %}</th>
+          <th>{% trans "Agjenti" %}</th>
+          <th>{% trans "Vlerësimi" %}</th>
+          <th>{% trans "Mesazhi" %}</th>
+          <th>{% trans "Statusi" %}</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in page_obj.object_list %}
+          <tr>
+            <td>
+              <div class="table__primary">
+                <span class="avatar avatar--sm">{{ item.client_name|initials }}</span>
+                <div>
+                  <span class="table__name">{{ item.client_name }}</span>
+                  <span class="table__sub">{{ item.client_city|default:"—" }}</span>
+                </div>
+              </div>
+            </td>
+            <td class="table__sub">{{ item.agent_display }}</td>
+            <td>
+              <span class="rating">
+                {% for _ in item.stars_range %}<i class="fas fa-star"></i>{% endfor %}
+                {% for _ in item.empty_stars_range %}<i class="far fa-star rating__empty"></i>{% endfor %}
+              </span>
+            </td>
+            <td><span class="table__sub clamp-2" style="max-width:300px;display:block">{{ item.message }}</span></td>
+            <td><span class="badge badge--{{ item.status|status_tone }}">{{ item.get_status_display }}</span></td>
+            <td class="table__actions">
+              <form method="post" action="{% url 'superadmin:testimonial_action' item.pk 'approve' %}" style="display:inline">
+                {% csrf_token %}
+                <button type="submit" class="icon-btn" title="{% trans 'Aprovo' %}"><i class="fas fa-check"></i></button>
+              </form>
+              <form method="post" action="{% url 'superadmin:testimonial_action' item.pk 'reject' %}" style="display:inline">
+                {% csrf_token %}
+                <button type="submit" class="icon-btn" title="{% trans 'Refuzo' %}"><i class="fas fa-xmark"></i></button>
+              </form>
+              <form method="post" action="{% url 'superadmin:testimonial_action' item.pk 'delete' %}" style="display:inline"
+                    data-confirm="{% trans 'Të fshihet kjo përshtypje?' %}">
+                {% csrf_token %}
+                <button type="submit" class="icon-btn" title="{% trans 'Fshi' %}"><i class="fas fa-trash"></i></button>
+              </form>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  {% include "components/pagination.html" with page_obj=page_obj %}
+{% else %}
+  {% empty_state title=_("Asnjë përshtypje") icon="fa-star" %}
+{% endif %}
+
+{% endblock %}

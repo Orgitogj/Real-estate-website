@@ -1,0 +1,91 @@
+{% extends "agency/_base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Marrëveshjet" %} — ValorEstate{% endblock %}
+{% block page_title %}{% trans "Marrëveshjet" %}{% endblock %}
+{% block page_sub %}<p class="dash-header__sub">{{ total }} {% trans "marrëveshje" %}</p>{% endblock %}
+
+{% block header_actions %}
+  <a href="{% url 'agency:export' 'deals' %}" class="btn btn--outline btn--sm"><i class="fas fa-file-csv"></i> {% trans "Eksporto" %}</a>
+  {% if access.can_modify %}
+    <a href="{% url 'agency:deal_add' %}" class="btn btn--primary btn--sm"><i class="fas fa-plus"></i> {% trans "Shto marrëveshje" %}</a>
+  {% else %}
+    <span class="btn btn--primary btn--sm read-only-action"><i class="fas fa-plus"></i> {% trans "Shto marrëveshje" %}</span>
+  {% endif %}
+{% endblock %}
+
+{% block content %}
+
+{% include "components/readonly_banner.html" %}
+
+<form method="get" class="table-toolbar">
+  <div class="table-toolbar__filters">
+    <select name="status" class="input select" data-inline-select style="min-width:200px">
+      <option value="">{% trans "Të gjitha statuset" %}</option>
+      <option value="active" {% if active_status == 'active' %}selected{% endif %}>{% trans "Aktiv" %}</option>
+      <option value="closed" {% if active_status == 'closed' %}selected{% endif %}>{% trans "Mbyllur" %}</option>
+      <option value="cancelled" {% if active_status == 'cancelled' %}selected{% endif %}>{% trans "Anulluar" %}</option>
+    </select>
+  </div>
+  <span class="table-count"><strong>{{ total }}</strong> {% trans "rezultate" %}</span>
+</form>
+
+{% if deals %}
+  <div class="table-wrap">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>{% trans "Klienti" %}</th>
+          <th>{% trans "Prona" %}</th>
+          <th>{% trans "Agjenti" %}</th>
+          <th>{% trans "Lloji" %}</th>
+          <th>{% trans "Çmimi" %}</th>
+          <th>{% trans "Paguar" %}</th>
+          <th>{% trans "Mbetur" %}</th>
+          <th>{% trans "Pagesa" %}</th>
+          <th>{% trans "Statusi" %}</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for deal in deals %}
+          <tr>
+            <td><span class="table__name">{{ deal.client.name|default:"—" }}</span></td>
+            <td class="table__sub">
+              {% if deal.related_property %}{{ deal.related_property.title|truncatechars:26 }}{% else %}—{% endif %}
+            </td>
+            <td class="table__sub">{{ deal.agent.full_name|default:"—" }}</td>
+            <td><span class="badge badge--muted">{{ deal.get_type_display }}</span></td>
+            <td style="font-weight:600">{{ deal.price|money:"EUR" }}</td>
+            <td class="table__sub">{{ deal.paid|money:"EUR" }}</td>
+            <td style="font-weight:600;color:{% if deal.remaining > 0 %}var(--warning){% else %}var(--success){% endif %}">
+              {{ deal.remaining|money:"EUR" }}
+            </td>
+            <td><span class="badge badge--{{ deal.payment_status|status_tone }}">{{ deal.get_payment_status_display }}</span></td>
+            <td><span class="badge badge--{{ deal.status|status_tone }}">{{ deal.get_status_display }}</span></td>
+            <td class="table__actions">
+              {% if access.can_modify %}
+                <a href="{% url 'agency:deal_edit' deal.pk %}" class="icon-btn" title="{% trans 'Ndrysho' %}"><i class="fas fa-pen"></i></a>
+                <form method="post" action="{% url 'agency:deal_delete' deal.pk %}" style="display:inline"
+                      data-confirm="{% trans 'Të fshihet kjo marrëveshje?' %}">
+                  {% csrf_token %}
+                  <button type="submit" class="icon-btn" title="{% trans 'Fshi' %}"><i class="fas fa-trash"></i></button>
+                </form>
+              {% else %}
+                <span class="icon-btn read-only-action" aria-disabled="true"><i class="fas fa-pen"></i></span>
+                <span class="icon-btn read-only-action" aria-disabled="true"><i class="fas fa-trash"></i></span>
+              {% endif %}
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  {% include "components/pagination.html" with page_obj=page_obj %}
+{% else %}
+  {% url 'agency:deal_add' as add_url %}
+  {% empty_state title=_("Asnjë marrëveshje") message=_("Regjistroni shitjet dhe qiratë për të ndjekur të ardhurat e agjencisë.") icon="fa-file-signature" action_url=add_url action_label=_("Shto marrëveshje") %}
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,307 @@
+{% extends "base/public.html" %}
+{% load i18n %}
+
+{% block title %}{{ property.title }} — ValorEstate{% endblock %}
+{% block meta_description %}{{ property.description|striptags|truncatewords:28 }}{% endblock %}
+
+{% block content %}
+
+<section class="page-header" style="padding-block:var(--space-6)">
+  <div class="container page-header__inner">
+    <nav class="breadcrumbs">
+      <a href="{% url 'home' %}">{% trans "Kryefaqja" %}</a>
+      <span class="breadcrumbs__sep">/</span>
+      <a href="{% url 'property_list' %}">{% trans "Pronat" %}</a>
+      <span class="breadcrumbs__sep">/</span>
+      <a href="{% url 'property_list' %}?city={{ property.city|urlencode }}">{{ property.city }}</a>
+      <span class="breadcrumbs__sep">/</span>
+      <span>{{ property.listing_id }}</span>
+    </nav>
+  </div>
+</section>
+
+<section class="section section--sm" style="padding-top:var(--space-5)">
+  <div class="container">
+    <div class="split">
+
+      <div class="flex flex-col gap-5">
+
+        <div class="gallery" data-gallery>
+          <div class="gallery__main">
+            {% if property.cover_url %}
+              <img src="{{ property.cover_url }}" alt="{{ property.title }}" data-gallery-main>
+            {% else %}
+              <div class="gallery__placeholder"><i class="fas fa-building"></i></div>
+            {% endif %}
+
+            <div class="gallery__badges">
+              <span class="badge badge--gold">{{ property.get_transaction_display }}</span>
+              {% if property.is_featured %}<span class="badge badge--dark">{% trans "Premium" %}</span>{% endif %}
+              <span class="badge badge--light">{{ property.get_status_display }}</span>
+            </div>
+
+            {% if images|length > 1 %}
+              <button type="button" class="gallery__nav gallery__nav--prev" data-gallery-prev aria-label="{% trans 'Foto e mëparshme' %}">
+                <i class="fas fa-chevron-left"></i>
+              </button>
+              <button type="button" class="gallery__nav gallery__nav--next" data-gallery-next aria-label="{% trans 'Foto tjetër' %}">
+                <i class="fas fa-chevron-right"></i>
+              </button>
+              <span class="gallery__counter" data-gallery-counter>1 / {{ images|length }}</span>
+            {% endif %}
+
+            {% if images %}
+              <button type="button" class="gallery__expand" data-gallery-expand>
+                <i class="fas fa-expand"></i> {% trans "Shiko të plotë" %}
+              </button>
+            {% endif %}
+          </div>
+
+          {% if images|length > 1 %}
+            <div class="gallery__thumbs">
+              {% for image in images %}
+                <button type="button" class="gallery__thumb {% if forloop.first %}is-active{% endif %}"
+                        data-gallery-thumb data-full="{{ image.image.url }}">
+                  <img src="{{ image.image.url }}" alt="{{ image.caption|default:property.title }}" loading="lazy">
+                </button>
+              {% endfor %}
+            </div>
+          {% endif %}
+        </div>
+
+        <div class="detail-head">
+          <div>
+            <h1 class="detail-head__title">{{ property.title }}</h1>
+            <div class="detail-head__location">
+              <i class="fas fa-location-dot"></i>
+              {{ property.location }}, {{ property.city }}{% if property.neighborhood %} — {{ property.neighborhood }}{% endif %}
+            </div>
+            <div class="flex gap-2 flex-wrap mt-3">
+              <span class="badge badge--muted"><i class="fas fa-hashtag"></i> {{ property.listing_id }}</span>
+              <span class="badge badge--muted">{{ property.get_type_display }}</span>
+              <span class="badge badge--{{ property.status|status_tone }}">{{ property.get_status_display }}</span>
+              <span class="badge badge--muted"><i class="far fa-eye"></i> {{ property.views_count }}</span>
+            </div>
+          </div>
+
+          <div class="text-right">
+            <div class="detail-head__price">{{ property.price|money:property.currency }}</div>
+            <div class="detail-head__price-note">
+              {% if property.transaction == 'rent' %}{% trans "në muaj" %}{% endif %}
+              {% if property.price_per_m2 %} · {{ property.price_per_m2|money:property.currency }}/m²{% endif %}
+              {% if property.is_negotiable %} · {% trans "i negociueshëm" %}{% endif %}
+            </div>
+            <div class="btn-group mt-4" style="justify-content:flex-end">
+              {% if user.is_authenticated %}
+                <button type="button" class="btn btn--outline btn--sm {% if is_favorite %}is-active{% endif %}"
+                        data-favorite="{% url 'account:favorite_toggle' property.pk %}">
+                  <i class="{% if is_favorite %}fas{% else %}far{% endif %} fa-heart"></i> {% trans "Ruaj" %}
+                </button>
+              {% else %}
+                <a href="{% url 'account:login' %}?next={{ request.path }}" class="btn btn--outline btn--sm">
+                  <i class="far fa-heart"></i> {% trans "Ruaj" %}
+                </a>
+              {% endif %}
+              <a href="#contact-agent" class="btn btn--primary btn--sm"><i class="fas fa-paper-plane"></i> {% trans "Kontakto" %}</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="spec-grid">
+          <div class="spec-item">
+            <i class="fas fa-vector-square spec-item__icon"></i>
+            <span class="spec-item__value">{{ property.area_m2 }}</span>
+            <span class="spec-item__label">m²</span>
+          </div>
+          {% if property.bedrooms %}
+          <div class="spec-item">
+            <i class="fas fa-bed spec-item__icon"></i>
+            <span class="spec-item__value">{{ property.bedrooms }}</span>
+            <span class="spec-item__label">{% trans "Dhoma gjumi" %}</span>
+          </div>
+          {% endif %}
+          {% if property.bathrooms %}
+          <div class="spec-item">
+            <i class="fas fa-bath spec-item__icon"></i>
+            <span class="spec-item__value">{{ property.bathrooms }}</span>
+            <span class="spec-item__label">{% trans "Banjo" %}</span>
+          </div>
+          {% endif %}
+          {% if property.floor is not None %}
+          <div class="spec-item">
+            <i class="fas fa-stairs spec-item__icon"></i>
+            <span class="spec-item__value">{{ property.floor }}{% if property.total_floors %}/{{ property.total_floors }}{% endif %}</span>
+            <span class="spec-item__label">{% trans "Kati" %}</span>
+          </div>
+          {% endif %}
+          {% if property.year_built %}
+          <div class="spec-item">
+            <i class="far fa-calendar spec-item__icon"></i>
+            <span class="spec-item__value">{{ property.year_built }}</span>
+            <span class="spec-item__label">{% trans "Ndërtuar" %}</span>
+          </div>
+          {% endif %}
+        </div>
+
+        {% if property.description %}
+        <div class="card card--pad">
+          <h3 class="card__title mb-4"><i class="fas fa-align-left"></i> {% trans "Përshkrimi" %}</h3>
+          <div class="prose">{{ property.description|linebreaks }}</div>
+        </div>
+        {% endif %}
+
+        {% if features %}
+        <div class="card card--pad">
+          <h3 class="card__title mb-4"><i class="fas fa-list-check"></i> {% trans "Veçoritë" %}</h3>
+          <ul class="feature-list">
+            {% for label, icon in features %}
+              <li><i class="fas {{ icon }}"></i> {{ label }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+        {% endif %}
+
+        <div class="card card--pad">
+          <h3 class="card__title mb-4"><i class="fas fa-circle-info"></i> {% trans "Detajet e pronës" %}</h3>
+          <table class="info-table">
+            <tr><td>{% trans "ID e listimit" %}</td><td>{{ property.listing_id }}</td></tr>
+            <tr><td>{% trans "Lloji" %}</td><td>{{ property.get_type_display }}</td></tr>
+            <tr><td>{% trans "Transaksioni" %}</td><td>{{ property.get_transaction_display }}</td></tr>
+            <tr><td>{% trans "Statusi" %}</td><td>{{ property.get_status_display }}</td></tr>
+            {% if property.furnishing %}<tr><td>{% trans "Mobilimi" %}</td><td>{{ property.get_furnishing_display }}</td></tr>{% endif %}
+            <tr><td>{% trans "Qyteti" %}</td><td>{{ property.city }}</td></tr>
+            {% if property.neighborhood %}<tr><td>{% trans "Zona" %}</td><td>{{ property.neighborhood }}</td></tr>{% endif %}
+            {% if property.agency %}<tr><td>{% trans "Agjencia" %}</td><td>{{ property.agency.name }}</td></tr>{% endif %}
+            <tr><td>{% trans "Publikuar" %}</td><td>{{ property.created_at|date:"d/m/Y" }}</td></tr>
+            <tr><td>{% trans "Përditësuar" %}</td><td>{{ property.updated_at|date:"d/m/Y" }}</td></tr>
+          </table>
+        </div>
+
+        {% if property.has_coordinates %}
+        <div class="card card--pad">
+          <h3 class="card__title mb-4"><i class="fas fa-map-location-dot"></i> {% trans "Vendndodhja" %}</h3>
+          <iframe class="map-embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+                  src="https://www.openstreetmap.org/export/embed.html?bbox={{ property.map_bbox|urlencode }}&layer=mapnik&marker={{ property.latitude }},{{ property.longitude }}"
+                  title="{% trans 'Harta e pronës' %}"></iframe>
+        </div>
+        {% endif %}
+
+        {% if property.video_url %}
+        <div class="card card--pad">
+          <h3 class="card__title mb-4"><i class="fas fa-play"></i> {% trans "Video" %}</h3>
+          <a href="{{ property.video_url }}" target="_blank" rel="noopener" class="btn btn--outline">
+            <i class="fas fa-external-link"></i> {% trans "Hap videon" %}
+          </a>
+        </div>
+        {% endif %}
+      </div>
+
+      <aside class="flex flex-col gap-4 sticky-aside" id="contact-agent">
+
+        {% if property.agent %}
+        <div class="agent-box">
+          <div class="agent-box__head">
+            {% if property.agent.photo %}
+              <img src="{{ property.agent.photo.url }}" alt="{{ property.agent.full_name }}" class="avatar avatar--lg">
+            {% else %}
+              <span class="avatar avatar--lg">{{ property.agent.full_name|initials }}</span>
+            {% endif %}
+            <div>
+              <div class="agent-box__name">{{ property.agent.full_name }}</div>
+              <div class="agent-box__role">{{ property.agent.role }}</div>
+              {% if property.agency %}
+                <div style="font-size:var(--fs-xs);color:rgba(255,255,255,.55);margin-top:4px">{{ property.agency.name }}</div>
+              {% endif %}
+            </div>
+          </div>
+
+          <div class="agent-box__contact">
+            <a href="tel:{{ property.agent.phone }}"><i class="fas fa-phone"></i>{{ property.agent.phone }}</a>
+            <a href="mailto:{{ property.agent.email }}"><i class="fas fa-envelope"></i>{{ property.agent.email }}</a>
+            <a href="{% url 'agent_detail' property.agent.pk %}"><i class="fas fa-user"></i>{% trans "Shiko profilin" %}</a>
+          </div>
+        </div>
+        {% endif %}
+
+        <div class="card card--pad">
+          <h3 class="card__title mb-4"><i class="fas fa-paper-plane"></i> {% trans "Dërgo një kërkesë" %}</h3>
+          <form method="post" action="{% url 'property_inquiry' property.slug %}" class="flex flex-col gap-4">
+            {% csrf_token %}
+            {{ inquiry_form.website }}
+            {% for error in inquiry_form.non_field_errors %}
+              <div class="form-errors">{{ error }}</div>
+            {% endfor %}
+            {% field inquiry_form.name icon="fa-user" %}
+            {% field inquiry_form.email icon="fa-envelope" %}
+            {% field inquiry_form.phone icon="fa-phone" %}
+            {% field inquiry_form.message %}
+            <button type="submit" class="btn btn--primary btn--block">
+              <i class="fas fa-paper-plane"></i> {% trans "Dërgo kërkesën" %}
+            </button>
+          </form>
+        </div>
+
+        <div class="card card--pad">
+          <h3 class="card__title mb-4"><i class="fas fa-calendar-check"></i> {% trans "Cakto një vizitë" %}</h3>
+          <form method="post" action="{% url 'visit_request' property.slug %}" class="flex flex-col gap-4">
+            {% csrf_token %}
+            {{ visit_form.website }}
+            {% field visit_form.name icon="fa-user" %}
+            {% field visit_form.phone icon="fa-phone" %}
+            {% field visit_form.email icon="fa-envelope" %}
+            {% field visit_form.visit_date %}
+            <button type="submit" class="btn btn--dark btn--block">
+              <i class="fas fa-calendar-check"></i> {% trans "Kërko vizitë" %}
+            </button>
+          </form>
+        </div>
+
+        {% if agent_listings %}
+        <div class="card">
+          <div class="card__head"><span class="card__title"><i class="fas fa-building"></i> {% trans "Të tjera nga agjenti" %}</span></div>
+          <div class="mini-list">
+            {% for item in agent_listings %}
+              <a href="{{ item.get_absolute_url }}" class="mini-list__item">
+                <div class="mini-list__body">
+                  <div class="mini-list__title clamp-2">{{ item.title }}</div>
+                  <div class="mini-list__meta">{{ item.city }} · {{ item.area_m2 }} m²</div>
+                </div>
+                <div class="mini-list__aside text-gold" style="font-weight:600">{{ item.price|money:item.currency }}</div>
+              </a>
+            {% endfor %}
+          </div>
+        </div>
+        {% endif %}
+
+      </aside>
+    </div>
+  </div>
+</section>
+
+{% if similar %}
+<section class="section section--alt">
+  <div class="container">
+    <div class="section-head section-head--split">
+      <div>
+        <span class="eyebrow">{% trans "Sugjerime" %}</span>
+        <h2 class="section-head__title">{% trans "Prona të ngjashme" %}</h2>
+      </div>
+      <a href="{% url 'property_list' %}?city={{ property.city|urlencode }}&type={{ property.type }}" class="btn btn--outline btn--sm">
+        {% trans "Shiko më shumë" %} <i class="fas fa-arrow-right"></i>
+      </a>
+    </div>
+    <div class="grid grid--3">
+      {% for item in similar %}{% property_card item %}{% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<div class="lightbox" data-lightbox>
+  <button type="button" class="lightbox__close" data-lightbox-close aria-label="{% trans 'Mbyll' %}"><i class="fas fa-xmark"></i></button>
+  <button type="button" class="lightbox__nav lightbox__nav--prev" data-lightbox-prev aria-label="{% trans 'Prapa' %}"><i class="fas fa-chevron-left"></i></button>
+  <img src="" alt="{{ property.title }}">
+  <button type="button" class="lightbox__nav lightbox__nav--next" data-lightbox-next aria-label="{% trans 'Para' %}"><i class="fas fa-chevron-right"></i></button>
+</div>
+
+{% endblock %}

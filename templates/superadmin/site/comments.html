@@ -1,0 +1,79 @@
+{% extends "superadmin/_base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Komentet" %} — ValorEstate{% endblock %}
+{% block page_title %}{% trans "Komentet e blogut" %}{% endblock %}
+{% block page_sub %}<p class="dash-header__sub">{{ total }} {% trans "komente" %}</p>{% endblock %}
+
+{% block content %}
+
+<form method="get" class="table-toolbar">
+  <div class="table-toolbar__filters">
+    <select name="status" class="input select" data-inline-select style="min-width:200px">
+      <option value="">{% trans "Të gjitha" %}</option>
+      <option value="pending" {% if active_status == 'pending' %}selected{% endif %}>{% trans "Në pritje" %}</option>
+    </select>
+  </div>
+  <span class="table-count"><strong>{{ total }}</strong> {% trans "rezultate" %}</span>
+</form>
+
+{% if page_obj.object_list %}
+  <div class="table-wrap">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>{% trans "Autori" %}</th>
+          <th>{% trans "Artikulli" %}</th>
+          <th>{% trans "Komenti" %}</th>
+          <th>{% trans "Statusi" %}</th>
+          <th>{% trans "Data" %}</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in page_obj.object_list %}
+          <tr>
+            <td>
+              <div class="table__primary">
+                <span class="avatar avatar--sm">{{ item.name|initials }}</span>
+                <div>
+                  <span class="table__name">{{ item.name }}</span>
+                  <span class="table__sub">{{ item.email }}</span>
+                </div>
+              </div>
+            </td>
+            <td class="table__sub">
+              <a href="{{ item.post.get_absolute_url }}" target="_blank" rel="noopener">{{ item.post.title|truncatechars:34 }}</a>
+            </td>
+            <td><span class="table__sub clamp-2" style="max-width:300px;display:block">{{ item.body }}</span></td>
+            <td>
+              <span class="badge badge--{% if item.approved %}success{% else %}warning{% endif %}">
+                {% if item.approved %}{% trans "Aprovuar" %}{% else %}{% trans "Në pritje" %}{% endif %}
+              </span>
+            </td>
+            <td class="table__sub">{{ item.created_at|date:"d/m/Y H:i" }}</td>
+            <td class="table__actions">
+              {% if not item.approved %}
+                <form method="post" action="{% url 'superadmin:comment_action' item.pk 'approve' %}" style="display:inline">
+                  {% csrf_token %}
+                  <button type="submit" class="icon-btn" title="{% trans 'Aprovo' %}"><i class="fas fa-check"></i></button>
+                </form>
+              {% endif %}
+              <form method="post" action="{% url 'superadmin:comment_action' item.pk 'delete' %}" style="display:inline"
+                    data-confirm="{% trans 'Të fshihet ky koment?' %}">
+                {% csrf_token %}
+                <button type="submit" class="icon-btn" title="{% trans 'Fshi' %}"><i class="fas fa-trash"></i></button>
+              </form>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  {% include "components/pagination.html" with page_obj=page_obj %}
+{% else %}
+  {% empty_state title=_("Asnjë koment") icon="fa-comments" %}
+{% endif %}
+
+{% endblock %}

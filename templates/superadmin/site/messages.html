@@ -1,0 +1,75 @@
+{% extends "superadmin/_base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Mesazhet" %} — ValorEstate{% endblock %}
+{% block page_title %}{% trans "Mesazhet e kontaktit" %}{% endblock %}
+{% block page_sub %}<p class="dash-header__sub">{{ total }} {% trans "mesazhe" %}</p>{% endblock %}
+
+{% block content %}
+
+<form method="get" class="table-toolbar">
+  <div class="table-toolbar__filters">
+    <select name="status" class="input select" data-inline-select style="min-width:200px">
+      <option value="">{% trans "Të gjitha statuset" %}</option>
+      {% for value, label in statuses %}
+        <option value="{{ value }}" {% if active_status == value %}selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <span class="table-count"><strong>{{ total }}</strong> {% trans "rezultate" %}</span>
+</form>
+
+{% if page_obj.object_list %}
+  <div class="table-wrap">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>{% trans "Dërguesi" %}</th>
+          <th>{% trans "Subjekti" %}</th>
+          <th>{% trans "Mesazhi" %}</th>
+          <th>{% trans "Statusi" %}</th>
+          <th>{% trans "Data" %}</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in page_obj.object_list %}
+          <tr>
+            <td>
+              <div class="table__primary">
+                <span class="avatar avatar--sm">{{ item.name|initials }}</span>
+                <div>
+                  <span class="table__name">{{ item.name }}</span>
+                  <span class="table__sub">{{ item.email }}{% if item.phone %} · {{ item.phone }}{% endif %}</span>
+                </div>
+              </div>
+            </td>
+            <td class="table__sub">{{ item.subject|default:"—" }}</td>
+            <td><span class="table__sub clamp-2" style="max-width:300px;display:block">{{ item.message }}</span></td>
+            <td>
+              <form method="post" action="{% url 'superadmin:message_status' item.pk %}">
+                {% csrf_token %}
+                <select name="status" class="input select" data-inline-select
+                        style="min-width:150px;padding:6px 30px 6px 10px;font-size:var(--fs-xs)">
+                  {% for value, label in statuses %}
+                    <option value="{{ value }}" {% if item.status == value %}selected{% endif %}>{{ label }}</option>
+                  {% endfor %}
+                </select>
+              </form>
+            </td>
+            <td class="table__sub">{{ item.created_at|date:"d/m/Y H:i" }}</td>
+            <td class="table__actions">
+              <a href="mailto:{{ item.email }}" class="icon-btn" title="{% trans 'Përgjigju me email' %}"><i class="fas fa-reply"></i></a>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  {% include "components/pagination.html" with page_obj=page_obj %}
+{% else %}
+  {% empty_state title=_("Asnjë mesazh") icon="fa-envelope" %}
+{% endif %}
+
+{% endblock %}

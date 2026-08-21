@@ -1,0 +1,67 @@
+{% extends "account/_base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Profili" %} — ValorEstate{% endblock %}
+{% block page_title %}{% trans "Profili im" %}{% endblock %}
+
+{% block content %}
+<div class="panel-row">
+
+  <div class="card">
+    <div class="card__head"><span class="card__title"><i class="fas fa-user"></i> {% trans "Të dhënat personale" %}</span></div>
+    <div class="card__body">
+      <form method="post" enctype="multipart/form-data" novalidate class="flex flex-col gap-4">
+        {% csrf_token %}
+        <input type="hidden" name="form_type" value="profile">
+
+        {% for error in account_form.non_field_errors %}<div class="form-errors">{{ error }}</div>{% endfor %}
+
+        <div class="form-grid form-grid--2">
+          {% field account_form.first_name icon="fa-user" %}
+          {% field account_form.last_name icon="fa-user" %}
+          {% field account_form.email icon="fa-envelope" %}
+          {% field profile_form.phone icon="fa-phone" %}
+          {% field profile_form.city icon="fa-location-dot" %}
+          {% field profile_form.avatar %}
+        </div>
+
+        <label class="check-row">
+          {{ profile_form.newsletter }}
+          <span style="font-size:var(--fs-sm)">{{ profile_form.newsletter.label }}</span>
+        </label>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn--primary"><i class="fas fa-floppy-disk"></i> {% trans "Ruaj ndryshimet" %}</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="flex flex-col gap-5">
+    <div class="card">
+      <div class="card__head"><span class="card__title"><i class="fas fa-lock"></i> {% trans "Ndrysho fjalëkalimin" %}</span></div>
+      <div class="card__body">
+        <form method="post" novalidate class="flex flex-col gap-4">
+          {% csrf_token %}
+          <input type="hidden" name="form_type" value="password">
+          {% for error in password_form.non_field_errors %}<div class="form-errors">{{ error }}</div>{% endfor %}
+          {% field password_form.current_password icon="fa-lock" %}
+          {% field password_form.new_password icon="fa-key" %}
+          {% field password_form.confirm_password icon="fa-key" %}
+          <button type="submit" class="btn btn--dark btn--block"><i class="fas fa-shield-halved"></i> {% trans "Përditëso fjalëkalimin" %}</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="card card--pad">
+      <h3 class="card__title mb-4"><i class="fas fa-circle-info"></i> {% trans "Llogaria" %}</h3>
+      <div class="kv-list">
+        <div class="kv-list__row"><span class="kv-list__key">{% trans "Roli" %}</span><span class="kv-list__value">{% trans "Klient" %}</span></div>
+        <div class="kv-list__row"><span class="kv-list__key">{% trans "Regjistruar" %}</span><span class="kv-list__value">{{ user.date_joined|date:"d/m/Y" }}</span></div>
+        <div class="kv-list__row"><span class="kv-list__key">{% trans "Hyrja e fundit" %}</span><span class="kv-list__value">{{ user.last_login|date:"d/m/Y H:i"|default:"—" }}</span></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+{% endblock %}

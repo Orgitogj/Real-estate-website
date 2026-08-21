@@ -1,0 +1,46 @@
+{% load static i18n %}<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    {% block meta_title %}{% endblock %}
+    <title>{% block title %}ValorEstate{% endblock %}</title>
+
+    {% trans "ValorEstate — platforma premium e pronave në Shqipëri. Blini, shisni ose merrni me qira me agjentët tanë." as default_description %}
+    {% block meta_description_tag %}<meta name="description" content="{% block meta_description %}{{ default_description }}{% endblock %}">{% endblock %}
+
+    {% firstof og_title "ValorEstate" as og_title %}
+    {% firstof og_description default_description as og_description %}
+    {% absolute_static 'properties/img/logo.png' as default_og_image %}
+    {% firstof og_image default_og_image as og_image %}
+    {% include "components/_seo.html" %}
+
+    <link rel="icon" href="{% static 'properties/img/logo.png' %}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+          integrity="sha384-/o6I2CkkWC//PSjvWC/eYN7l3xM3tJm8ZzVkCOfp//W05QcE3mlGskpoHB6XqI+B"
+          crossorigin="anonymous" referrerpolicy="no-referrer">
+    {% include "components/_css_public.html" %}
+    {% block extra_css %}{% endblock %}
+</head>
+<body class="page-shell">
+
+<a href="#main-content" class="skip-link">{% trans "Kalo te përmbajtja" %}</a>
+
+{% include "components/navbar.html" %}
+
+<main id="main-content">
+    {% include "components/messages.html" %}
+    {% block content %}{% endblock %}
+</main>
+
+{% include "components/footer.html" %}
+
+<script type="module" src="{% static 'js/public.js' %}"></script>
+{% block extra_js %}{% endblock %}
+
+</body>
+</html>

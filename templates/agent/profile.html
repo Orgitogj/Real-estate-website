@@ -1,0 +1,80 @@
+{% extends "agent/_base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Profili" %} — ValorEstate{% endblock %}
+{% block page_title %}{% trans "Profili im" %}{% endblock %}
+{% block page_sub %}<p class="dash-header__sub">{% trans "Këto të dhëna shfaqen në faqen tuaj publike." %}</p>{% endblock %}
+
+{% block header_actions %}
+  <a href="{% url 'agent_detail' agent.pk %}" class="btn btn--outline btn--sm" target="_blank" rel="noopener">
+    <i class="fas fa-eye"></i> {% trans "Shiko profilin publik" %}
+  </a>
+{% endblock %}
+
+{% block content %}
+<div class="panel-row panel-row--2-1">
+
+  <div class="card">
+    <div class="card__head"><span class="card__title"><i class="fas fa-user"></i> {% trans "Të dhënat e profilit" %}</span></div>
+    <div class="card__body">
+      <form method="post" enctype="multipart/form-data" novalidate class="flex flex-col gap-4">
+        {% csrf_token %}
+        <input type="hidden" name="form_type" value="profile">
+
+        {% for error in profile_form.non_field_errors %}<div class="form-errors">{{ error }}</div>{% endfor %}
+
+        <div class="form-grid form-grid--2">
+          {% field profile_form.full_name icon="fa-user" %}
+          {% field profile_form.phone icon="fa-phone" %}
+          {% field profile_form.role icon="fa-briefcase" %}
+          {% field profile_form.specialization %}
+          {% field profile_form.experience_years %}
+          {% field profile_form.photo %}
+          {% field profile_form.linkedin icon="fa-linkedin" %}
+          {% field profile_form.instagram icon="fa-instagram" %}
+        </div>
+
+        {% field profile_form.bio %}
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn--primary"><i class="fas fa-floppy-disk"></i> {% trans "Ruaj profilin" %}</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="flex flex-col gap-5">
+    <div class="card card--pad text-center">
+      {% if agent.photo %}
+        <img src="{{ agent.photo.url }}" alt="{{ agent.full_name }}" class="avatar avatar--xl" style="margin:0 auto">
+      {% else %}
+        <span class="avatar avatar--xl" style="margin:0 auto">{{ agent.full_name|initials }}</span>
+      {% endif %}
+      <h3 class="mt-4" style="font-family:var(--font-body);font-size:var(--fs-md)">{{ agent.full_name }}</h3>
+      <p class="text-gold" style="font-size:var(--fs-xs);text-transform:uppercase;letter-spacing:.08em">{{ agent.role }}</p>
+      {% if agent.agency %}<p class="text-muted mt-2" style="font-size:var(--fs-sm)">{{ agent.agency.name }}</p>{% endif %}
+      <div class="kv-list mt-5" style="text-align:left">
+        <div class="kv-list__row"><span class="kv-list__key">{% trans "Email" %}</span><span class="kv-list__value">{{ agent.email }}</span></div>
+        <div class="kv-list__row"><span class="kv-list__key">{% trans "Rating" %}</span><span class="kv-list__value">{{ agent.rating_display }} ★</span></div>
+        <div class="kv-list__row"><span class="kv-list__key">{% trans "Prona aktive" %}</span><span class="kv-list__value">{{ agent.get_active_listings }}</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card__head"><span class="card__title"><i class="fas fa-lock"></i> {% trans "Fjalëkalimi" %}</span></div>
+      <div class="card__body">
+        <form method="post" novalidate class="flex flex-col gap-4">
+          {% csrf_token %}
+          <input type="hidden" name="form_type" value="password">
+          {% for error in password_form.non_field_errors %}<div class="form-errors">{{ error }}</div>{% endfor %}
+          {% field password_form.current_password icon="fa-lock" %}
+          {% field password_form.new_password icon="fa-key" %}
+          {% field password_form.confirm_password icon="fa-key" %}
+          <button type="submit" class="btn btn--dark btn--block"><i class="fas fa-shield-halved"></i> {% trans "Ndrysho fjalëkalimin" %}</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+</div>
+{% endblock %}

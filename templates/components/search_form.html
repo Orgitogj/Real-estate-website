@@ -1,0 +1,155 @@
+{% load i18n %}
+<form method="get" action="{% url 'property_list' %}" class="search-panel" data-transaction-tabs>
+
+  <div class="search-panel__tabs">
+    <button type="button" class="search-panel__tab {% if filters.transaction != 'rent' %}is-active{% endif %}" data-transaction="sale">
+      <i class="fas fa-key"></i> {% trans "Blej" %}
+    </button>
+    <button type="button" class="search-panel__tab {% if filters.transaction == 'rent' %}is-active{% endif %}" data-transaction="rent">
+      <i class="fas fa-calendar-days"></i> {% trans "Merr me qira" %}
+    </button>
+    <a href="{% url 'property_map' %}" class="search-panel__tab">
+      <i class="fas fa-map-location-dot"></i> {% trans "Në hartë" %}
+    </a>
+  </div>
+
+  <input type="hidden" name="transaction" value="{{ filters.transaction|default:'sale' }}">
+
+  <div class="search-panel__body">
+    <div class="search-row">
+      <div class="field">
+        <label class="field__label" for="s-q">{% trans "Kërko" %}</label>
+        <div class="field__control field__control--icon">
+          <i class="fas fa-magnifying-glass field__icon"></i>
+          <input type="search" id="s-q" name="q" class="input" value="{{ filters.q|default:'' }}"
+                 placeholder="{% trans 'Qytet, zonë ose ID listimi' %}">
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="field__label" for="s-city">{% trans "Qyteti" %}</label>
+        <select id="s-city" name="city" class="input select">
+          <option value="">{% trans "Të gjitha" %}</option>
+          {% for city in facets.cities %}
+            <option value="{{ city }}" {% if filters.city == city %}selected{% endif %}>{{ city }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="field">
+        <label class="field__label" for="s-type">{% trans "Lloji" %}</label>
+        <select id="s-type" name="type" class="input select">
+          <option value="">{% trans "Të gjitha" %}</option>
+          {% for value, label in facets.types %}
+            <option value="{{ value }}" {% if filters.type == value %}selected{% endif %}>{{ label }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="field">
+        <label class="field__label" for="s-max-price">{% trans "Çmimi max (€)" %}</label>
+        <input type="number" id="s-max-price" name="max_price" class="input" min="0" step="1000"
+               value="{{ filters.max_price|default_if_none:'' }}" placeholder="250000">
+      </div>
+
+      <button type="submit" class="btn btn--primary">
+        <i class="fas fa-magnifying-glass"></i> {% trans "Kërko" %}
+      </button>
+    </div>
+
+    <div class="search-panel__more">
+      <button type="button" class="search-toggle" data-search-toggle="#advanced-search" aria-expanded="false">
+        <i class="fas fa-sliders"></i> {% trans "Kërkim i avancuar" %}
+        <i class="fas fa-chevron-down"></i>
+      </button>
+      {% if filters.active_count %}
+        <span class="chip chip--active">{{ filters.active_count }} {% trans "filtra aktive" %}</span>
+      {% endif %}
+    </div>
+
+    <div class="search-advanced" id="advanced-search" data-open-on-load="{% if filters.active_count > 2 %}true{% else %}false{% endif %}">
+
+      <div class="form-grid">
+        <div class="field">
+          <label class="field__label" for="s-neighborhood">{% trans "Zona / Lagjja" %}</label>
+          <input type="text" id="s-neighborhood" name="neighborhood" class="input"
+                 value="{{ filters.neighborhood|default:'' }}" placeholder="{% trans 'P.sh. Blloku' %}"
+                 list="neighborhood-options">
+          <datalist id="neighborhood-options">
+            {% for zone in facets.neighborhoods %}<option value="{{ zone }}">{% endfor %}
+          </datalist>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="s-bedrooms">{% trans "Dhoma gjumi" %}</label>
+          <select id="s-bedrooms" name="bedrooms" class="input select">
+            <option value="">{% trans "Të gjitha" %}</option>
+            {% for n in "12345"|make_list %}
+              <option value="{{ n }}" {% if filters.bedrooms|stringformat:"s" == n %}selected{% endif %}>{{ n }}+</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="s-bathrooms">{% trans "Banjo" %}</label>
+          <select id="s-bathrooms" name="bathrooms" class="input select">
+            <option value="">{% trans "Të gjitha" %}</option>
+            {% for n in "123"|make_list %}
+              <option value="{{ n }}" {% if filters.bathrooms|stringformat:"s" == n %}selected{% endif %}>{{ n }}+</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="s-furnishing">{% trans "Mobilimi" %}</label>
+          <select id="s-furnishing" name="furnishing" class="input select">
+            <option value="">{% trans "Të gjitha" %}</option>
+            {% for value, label in facets.furnishings %}
+              <option value="{{ value }}" {% if filters.furnishing == value %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="field">
+          <label class="field__label">{% trans "Çmimi (€)" %}</label>
+          <div class="filter-range">
+            <input type="number" name="min_price" class="input" min="0" step="1000"
+                   value="{{ filters.min_price|default_if_none:'' }}" placeholder="{% trans 'Min' %}">
+            <span class="filter-range__sep">—</span>
+            <input type="number" name="max_price" class="input" min="0" step="1000"
+                   value="{{ filters.max_price|default_if_none:'' }}" placeholder="{% trans 'Max' %}">
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field__label">{% trans "Sipërfaqja (m²)" %}</label>
+          <div class="filter-range">
+            <input type="number" name="min_area" class="input" min="0"
+                   value="{{ filters.min_area|default_if_none:'' }}" placeholder="{% trans 'Min' %}">
+            <span class="filter-range__sep">—</span>
+            <input type="number" name="max_area" class="input" min="0"
+                   value="{{ filters.max_area|default_if_none:'' }}" placeholder="{% trans 'Max' %}">
+          </div>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <span class="filter-group__label">{% trans "Veçoritë" %}</span>
+        <div class="active-filters">
+          {% for key, label, icon in facets.features %}
+            <label class="check-chip">
+              <input type="checkbox" name="features" value="{{ key }}" class="checkbox"
+                     {% if key in filters.features %}checked{% endif %}>
+              <i class="fas {{ icon }}"></i> {{ label }}
+            </label>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="btn-group">
+        <button type="submit" class="btn btn--primary"><i class="fas fa-magnifying-glass"></i> {% trans "Apliko filtrat" %}</button>
+        <button type="button" class="btn btn--ghost" data-filter-reset><i class="fas fa-rotate-left"></i> {% trans "Pastro" %}</button>
+      </div>
+    </div>
+  </div>
+</form>

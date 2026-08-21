@@ -1,0 +1,55 @@
+{% extends "base/public.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Kushtet e Përdorimit" %} — ValorEstate{% endblock %}
+
+{% block content %}
+
+<section class="page-header">
+  <div class="container page-header__inner">
+    <nav class="breadcrumbs">
+      <a href="{% url 'home' %}">{% trans "Kryefaqja" %}</a>
+      <span class="breadcrumbs__sep">/</span>
+      <span>{% trans "Kushtet" %}</span>
+    </nav>
+    <h1>{% trans "Kushtet e Përdorimit" %}</h1>
+    <p class="page-header__lead">{% trans "Përditësuar së fundmi:" %} {% now "d/m/Y" %}</p>
+  </div>
+</section>
+
+<section class="section section--sm">
+  <div class="container container--narrow">
+    <div class="card card--pad prose">
+      <h2>{% trans "1. Pranimi i kushteve" %}</h2>
+      <p>{% trans "Duke përdorur ValorEstate ju pranoni këto kushte. Nëse nuk pajtoheni me to, ju lutemi mos e përdorni platformën." %}</p>
+
+      <h2>{% trans "2. Përmbajtja e listimeve" %}</h2>
+      <p>{% trans "Listimet publikohen nga agjencitë dhe agjentët e regjistruar. ValorEstate bën përpjekje për të verifikuar agjencitë, por përgjegjësia për saktësinë e të dhënave të një prone i takon agjencisë publikuese." %}</p>
+
+      <h2>{% trans "3. Llogaritë e përdoruesve" %}</h2>
+      <ul>
+        <li>{% trans "Jeni përgjegjës për ruajtjen e fjalëkalimit tuaj." %}</li>
+        <li>{% trans "Nuk lejohet krijimi i llogarive me të dhëna të rreme." %}</li>
+        <li>{% trans "Çdo llogari ka akses vetëm te të dhënat e veta." %}</li>
+      </ul>
+
+      <h2>{% trans "4. Përdorimi i ndaluar" %}</h2>
+      <ul>
+        <li>{% trans "Kopjimi automatik (scraping) i listimeve." %}</li>
+        <li>{% trans "Dërgimi i mesazheve spam përmes formularëve." %}</li>
+        <li>{% trans "Përpjekjet për akses të paautorizuar në panelet e agjencive." %}</li>
+      </ul>
+
+      <h2>{% trans "5. Kufizimi i përgjegjësisë" %}</h2>
+      <p>{% trans "ValorEstate vepron si platformë ndërlidhëse. Kontratat e shitjes ose qirasë lidhen direkt midis palëve dhe agjencisë përkatëse." %}</p>
+
+      <h2>{% trans "6. Ndryshimet" %}</h2>
+      <p>{% trans "Mund t'i përditësojmë këto kushte. Versioni në fuqi është gjithnjë ai i publikuar në këtë faqe." %}</p>
+
+      <h2>{% trans "7. Kontakti" %}</h2>
+      <p>{% trans "Për pyetje ligjore:" %} <a href="mailto:info@valorestate.com">info@valorestate.com</a></p>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

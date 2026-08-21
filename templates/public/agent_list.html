@@ -1,0 +1,63 @@
+{% extends "base/public.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Agjentët" %} — ValorEstate{% endblock %}
+
+{% block content %}
+
+<section class="page-header">
+  <div class="container page-header__inner">
+    <nav class="breadcrumbs">
+      <a href="{% url 'home' %}">{% trans "Kryefaqja" %}</a>
+      <span class="breadcrumbs__sep">/</span>
+      <span>{% trans "Agjentët" %}</span>
+    </nav>
+    <h1>{% trans "Ekipi ynë i agjentëve" %}</h1>
+    <p class="page-header__lead">{% trans "Profesionistë të licencuar që ju shoqërojnë nga kërkimi i parë deri te nënshkrimi i kontratës." %}</p>
+  </div>
+</section>
+
+<section class="section section--sm">
+  <div class="container">
+
+    <form method="get" class="card card--pad mb-6">
+      <div class="form-grid form-grid--3">
+        <div class="field">
+          <label class="field__label" for="a-q">{% trans "Kërko agjent" %}</label>
+          <div class="field__control field__control--icon">
+            <i class="fas fa-magnifying-glass field__icon"></i>
+            <input type="search" id="a-q" name="q" class="input" value="{{ q }}" placeholder="{% trans 'Emri ose roli' %}">
+          </div>
+        </div>
+        <div class="field">
+          <label class="field__label" for="a-spec">{% trans "Specializimi" %}</label>
+          <select id="a-spec" name="specialization" class="input select">
+            <option value="">{% trans "Të gjitha" %}</option>
+            {% for value, label in specializations %}
+              <option value="{{ value }}" {% if specialization == value %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="field">
+          <label class="field__label">&nbsp;</label>
+          <button type="submit" class="btn btn--primary"><i class="fas fa-magnifying-glass"></i> {% trans "Kërko" %}</button>
+        </div>
+      </div>
+    </form>
+
+    <div class="results-bar" style="padding-top:0">
+      <div class="results-bar__count"><strong>{{ total }}</strong> {% trans "agjentë" %}</div>
+    </div>
+
+    {% if agents %}
+      <div class="grid grid--4">
+        {% for agent in agents %}{% agent_card agent %}{% endfor %}
+      </div>
+    {% else %}
+      {% empty_state title=_("Asnjë agjent nuk u gjet") message=_("Provoni një emër tjetër ose hiqni filtrin e specializimit.") icon="fa-user-tie" %}
+    {% endif %}
+
+  </div>
+</section>
+
+{% endblock %}

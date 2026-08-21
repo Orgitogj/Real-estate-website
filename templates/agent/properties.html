@@ -1,0 +1,24 @@
+{% extends "agent/_base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Pronat e mia" %} — ValorEstate{% endblock %}
+{% block page_title %}{% trans "Pronat e mia" %}{% endblock %}
+{% block page_sub %}<p class="dash-header__sub">{{ total }} {% trans "listime" %}</p>{% endblock %}
+
+{% block header_actions %}
+  <a href="{% url 'agent:property_add' %}" class="btn btn--primary btn--sm"><i class="fas fa-plus"></i> {% trans "Shto pronë" %}</a>
+{% endblock %}
+
+{% block content %}
+
+{% include "components/dashboard_filters.html" %}
+
+{% if properties %}
+  {% include "components/property_table.html" with properties=properties edit_url_name='agent:property_edit' delete_url_name='agent:property_delete' %}
+  {% include "components/pagination.html" with page_obj=page_obj %}
+{% else %}
+  {% url 'agent:property_add' as add_url %}
+  {% empty_state title=_("Asnjë pronë nuk u gjet") message=_("Provoni filtra të tjerë ose shtoni listimin tuaj të parë.") icon="fa-building" action_url=add_url action_label=_("Shto pronë") %}
+{% endif %}
+
+{% endblock %}

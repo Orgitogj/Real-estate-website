@@ -1,0 +1,78 @@
+{% extends "superadmin/_base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Kërkesat" %} — ValorEstate{% endblock %}
+{% block page_title %}{% trans "Kërkesat në platformë" %}{% endblock %}
+{% block page_sub %}<p class="dash-header__sub">{{ total }} {% trans "kërkesa" %}</p>{% endblock %}
+
+{% block content %}
+
+<div class="alert alert--info">
+  <i class="fas fa-lock"></i>
+  <span>{% trans "Pamje globale vetëm për lexim. Përgjigjet dhe ndryshimet e statusit bëhen nga agjencia përgjegjëse." %}</span>
+</div>
+
+<form method="get" class="table-toolbar">
+  <div class="table-toolbar__filters">
+    <select name="status" class="input select" data-inline-select style="min-width:190px">
+      <option value="">{% trans "Të gjitha statuset" %}</option>
+      {% for value, label in statuses %}
+        <option value="{{ value }}" {% if active_status == value %}selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+    <select name="agency" class="input select" data-inline-select style="min-width:220px">
+      <option value="">{% trans "Të gjitha agjencitë" %}</option>
+      {% for agency in agencies %}
+        <option value="{{ agency.pk }}" {% if active_agency == agency.pk|stringformat:"s" %}selected{% endif %}>{{ agency.name }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <span class="table-count"><strong>{{ total }}</strong> {% trans "rezultate" %}</span>
+</form>
+
+{% if leads %}
+  <div class="table-wrap">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>{% trans "Klienti" %}</th>
+          <th>{% trans "Agjencia" %}</th>
+          <th>{% trans "Prona" %}</th>
+          <th>{% trans "Statusi" %}</th>
+          <th>{% trans "Data" %}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for lead in leads %}
+          <tr>
+            <td>
+              <div class="table__primary">
+                <span class="avatar avatar--sm">{{ lead.name|initials }}</span>
+                <div>
+                  <span class="table__name">{{ lead.name }}</span>
+                  <span class="table__sub">{{ lead.email }}</span>
+                </div>
+              </div>
+            </td>
+            <td class="table__sub">
+              {% if lead.agency %}
+                <a href="{% url 'superadmin:agency_leads' lead.agency.pk %}">{{ lead.agency.name }}</a>
+              {% else %}—{% endif %}
+            </td>
+            <td class="table__sub">
+              {% if lead.property %}{{ lead.property.title|truncatechars:30 }}{% else %}—{% endif %}
+            </td>
+            <td><span class="badge badge--{{ lead.status|status_tone }}">{{ lead.get_status_display }}</span></td>
+            <td class="table__sub">{{ lead.created_at|date:"d/m/Y H:i" }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  {% include "components/pagination.html" with page_obj=page_obj %}
+{% else %}
+  {% empty_state title=_("Asnjë kërkesë") icon="fa-inbox" %}
+{% endif %}
+
+{% endblock %}

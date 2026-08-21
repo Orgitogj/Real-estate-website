@@ -1,0 +1,87 @@
+{% extends "base/public.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Pronat" %} — ValorEstate{% endblock %}
+
+{% block content %}
+
+<section class="page-header">
+  <div class="container page-header__inner">
+    <nav class="breadcrumbs">
+      <a href="{% url 'home' %}">{% trans "Kryefaqja" %}</a>
+      <span class="breadcrumbs__sep">/</span>
+      <span>{% trans "Pronat" %}</span>
+    </nav>
+    <h1>
+      {% if filters.transaction == 'rent' %}{% trans "Prona me qira" %}
+      {% elif filters.transaction == 'sale' %}{% trans "Prona për shitje" %}
+      {% else %}{% trans "Të gjitha pronat" %}{% endif %}
+    </h1>
+    <p class="page-header__lead">
+      {% blocktrans count counter=total %}{{ counter }} pronë përputhet me kërkimin tuaj.{% plural %}{{ counter }} prona përputhen me kërkimin tuaj.{% endblocktrans %}
+    </p>
+  </div>
+</section>
+
+<div class="container" style="margin-top:calc(-1 * var(--space-6));position:relative;z-index:2">
+  {% include "components/search_form.html" %}
+</div>
+
+<section class="section section--sm">
+  <div class="container">
+
+    <div class="results-bar">
+      <div class="results-bar__count">
+        <strong>{{ total }}</strong> {% trans "rezultate" %}
+        {% if filters.active_count %}
+          · <a href="{% url 'property_list' %}" class="text-gold">{% trans "Pastro filtrat" %}</a>
+        {% endif %}
+      </div>
+
+      <div class="results-bar__tools">
+        <div class="field" style="min-width:220px">
+          <select class="input select" data-sort-select aria-label="{% trans 'Renditja' %}">
+            {% for value, label in facets.sorts %}
+              <option value="{{ value }}" {% if filters.sort == value %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="view-switch">
+          <a href="?{% if querystring %}{{ querystring }}&{% endif %}view=grid"
+             class="view-switch__item {% if view_mode == 'grid' %}is-active{% endif %}" aria-label="{% trans 'Rrjetë' %}">
+            <i class="fas fa-grip"></i>
+          </a>
+          <a href="?{% if querystring %}{{ querystring }}&{% endif %}view=list"
+             class="view-switch__item {% if view_mode == 'list' %}is-active{% endif %}" aria-label="{% trans 'Listë' %}">
+            <i class="fas fa-list"></i>
+          </a>
+        </div>
+
+        <a href="{% url 'property_map' %}{% if querystring %}?{{ querystring }}{% endif %}" class="btn btn--outline btn--sm">
+          <i class="fas fa-map-location-dot"></i> {% trans "Harta" %}
+        </a>
+      </div>
+    </div>
+
+    {% if properties %}
+      <div class="{% if view_mode == 'list' %}grid{% else %}grid grid--auto{% endif %}">
+        {% for property in properties %}
+          {% if view_mode == 'list' %}
+            {% property_card property favorite_ids True %}
+          {% else %}
+            {% property_card property favorite_ids %}
+          {% endif %}
+        {% endfor %}
+      </div>
+
+      {% include "components/pagination.html" with page_obj=page_obj querystring=querystring %}
+    {% else %}
+      {% url 'property_list' as reset_url %}
+      {% empty_state title=_("Asnjë pronë nuk u gjet") message=_("Provoni të ndryshoni filtrat, zgjeroni intervalin e çmimit ose kërkoni në një qytet tjetër.") icon="fa-magnifying-glass" action_url=reset_url action_label=_("Pastro filtrat") %}
+    {% endif %}
+
+  </div>
+</section>
+
+{% endblock %}

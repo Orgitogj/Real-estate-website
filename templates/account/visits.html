@@ -1,0 +1,52 @@
+{% extends "account/_base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Vizitat" %} — ValorEstate{% endblock %}
+{% block page_title %}{% trans "Kërkesat për vizitë" %}{% endblock %}
+{% block page_sub %}<p class="dash-header__sub">{{ total }} {% trans "kërkesa" %}</p>{% endblock %}
+
+{% block content %}
+
+{% if visits %}
+  <div class="table-wrap">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>{% trans "Prona" %}</th>
+          <th>{% trans "Agjenti" %}</th>
+          <th>{% trans "Data e kërkuar" %}</th>
+          <th>{% trans "Statusi" %}</th>
+          <th>{% trans "Dërguar" %}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in visits %}
+          <tr>
+            <td><a href="{{ item.property.get_absolute_url }}" class="table__name">{{ item.property.title }}</a></td>
+            <td>{% if item.agent %}{{ item.agent.full_name }}{% else %}—{% endif %}</td>
+            <td>{{ item.visit_date|default:"—" }}</td>
+            <td><span class="badge badge--{{ item.status|status_tone }}">{{ item.get_status_display }}</span></td>
+            <td class="table__sub">{{ item.created_at|date:"d/m/Y" }}</td>
+          </tr>
+          {% if item.reply %}
+            <tr>
+              <td colspan="5" style="background:var(--gold-soft)">
+                <strong style="font-size:var(--fs-xs);text-transform:uppercase;letter-spacing:.08em;color:var(--gold-dark)">
+                  <i class="fas fa-reply"></i> {% trans "Përgjigja e agjentit" %}
+                </strong>
+                <p style="font-size:var(--fs-sm);margin-top:6px">{{ item.reply|linebreaksbr }}</p>
+              </td>
+            </tr>
+          {% endif %}
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  {% include "components/pagination.html" with page_obj=page_obj %}
+{% else %}
+  {% url 'property_list' as browse_url %}
+  {% empty_state title=_("Asnjë kërkesë për vizitë") message=_("Kërkoni një vizitë direkt nga faqja e një prone.") icon="fa-calendar-check" action_url=browse_url action_label=_("Shfleto pronat") %}
+{% endif %}
+
+{% endblock %}

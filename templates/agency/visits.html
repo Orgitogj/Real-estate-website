@@ -1,0 +1,65 @@
+{% extends "agency/_base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Vizitat" %} — ValorEstate{% endblock %}
+{% block page_title %}{% trans "Kërkesat për vizitë" %}{% endblock %}
+{% block page_sub %}<p class="dash-header__sub">{{ total }} {% trans "kërkesa" %}</p>{% endblock %}
+
+{% block content %}
+
+{% include "components/readonly_banner.html" %}
+
+<form method="get" class="table-toolbar">
+  <div class="table-toolbar__filters">
+    <select name="status" class="input select" data-inline-select style="min-width:200px">
+      <option value="">{% trans "Të gjitha statuset" %}</option>
+      {% for value, label in statuses %}
+        <option value="{{ value }}" {% if active_status == value %}selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <span class="table-count"><strong>{{ total }}</strong> {% trans "rezultate" %}</span>
+</form>
+
+{% if visits %}
+  <div class="table-wrap">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>{% trans "Klienti" %}</th>
+          <th>{% trans "Prona" %}</th>
+          <th>{% trans "Agjenti" %}</th>
+          <th>{% trans "Data e kërkuar" %}</th>
+          <th>{% trans "Statusi" %}</th>
+          <th>{% trans "Dërguar" %}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for visit in visits %}
+          <tr>
+            <td>
+              <div class="table__primary">
+                <span class="avatar avatar--sm">{{ visit.name|initials }}</span>
+                <div>
+                  <span class="table__name">{{ visit.name }}</span>
+                  <span class="table__sub">{{ visit.phone }}</span>
+                </div>
+              </div>
+            </td>
+            <td><a href="{{ visit.property.get_absolute_url }}" class="table__sub">{{ visit.property.title|truncatechars:34 }}</a></td>
+            <td class="table__sub">{{ visit.agent.full_name|default:"—" }}</td>
+            <td>{{ visit.visit_date|default:"—" }}</td>
+            <td><span class="badge badge--{{ visit.status|status_tone }}">{{ visit.get_status_display }}</span></td>
+            <td class="table__sub">{{ visit.created_at|date:"d/m/Y" }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  {% include "components/pagination.html" with page_obj=page_obj %}
+{% else %}
+  {% empty_state title=_("Asnjë kërkesë për vizitë") message=_("Vizitat menaxhohen nga agjenti përgjegjës i çdo prone.") icon="fa-calendar-check" %}
+{% endif %}
+
+{% endblock %}

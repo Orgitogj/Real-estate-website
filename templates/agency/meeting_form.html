@@ -1,0 +1,15 @@
+{% extends "agency/_base.html" %}
+{% load i18n %}
+
+{% block title %}{% if action == 'edit' %}{% trans "Ndrysho takimin" %}{% else %}{% trans "Shto takim" %}{% endif %} — ValorEstate{% endblock %}
+{% block page_title %}{% if action == 'edit' %}{% trans "Ndrysho takimin" %}{% else %}{% trans "Shto takim të ri" %}{% endif %}{% endblock %}
+{% block page_sub %}{% if meeting %}<p class="dash-header__sub">{{ meeting.title }}</p>{% endif %}{% endblock %}
+
+{% block header_actions %}
+  <a href="{% url 'agency:meetings' %}" class="btn btn--outline btn--sm"><i class="fas fa-arrow-left"></i> {% trans "Kthehu" %}</a>
+{% endblock %}
+
+{% block content %}
+  {% url 'agency:meetings' as back_url %}
+  {% include "components/generic_form.html" with back_url=back_url %}
+{% endblock %}

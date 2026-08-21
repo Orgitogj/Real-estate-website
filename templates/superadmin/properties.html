@@ -1,0 +1,24 @@
+{% extends "superadmin/_base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Pronat" %} — ValorEstate{% endblock %}
+{% block page_title %}{% trans "Të gjitha pronat në platformë" %}{% endblock %}
+{% block page_sub %}<p class="dash-header__sub">{{ total }} {% trans "listime" %}</p>{% endblock %}
+
+{% block content %}
+
+<div class="alert alert--info">
+  <i class="fas fa-eye"></i>
+  <span>{% trans "Pamje globale vetëm për lexim. Për të vepruar mbi një pronë, agjencia përkatëse duhet ta bëjë vetë nga paneli i saj." %}</span>
+</div>
+
+{% include "components/dashboard_filters.html" %}
+
+{% if properties %}
+  {% include "components/property_table.html" with properties=properties show_agent=True %}
+  {% include "components/pagination.html" with page_obj=page_obj %}
+{% else %}
+  {% empty_state title=_("Asnjë pronë nuk u gjet") message=_("Provoni filtra të tjerë.") icon="fa-building" %}
+{% endif %}
+
+{% endblock %}

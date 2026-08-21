@@ -1,0 +1,21 @@
+{% load i18n %}
+<a href="{{ agency.get_absolute_url }}" class="agency-card">
+  {% if agency.logo %}
+    <img src="{{ agency.logo.url }}" alt="{{ agency.name }}" class="agency-card__logo">
+  {% else %}
+    <span class="agency-card__logo agency-card__logo--placeholder">{{ agency.name|initials }}</span>
+  {% endif %}
+
+  <div class="agency-card__body">
+    <span class="agency-card__name">{{ agency.name }}</span>
+    {% if agency.city %}
+      <span class="text-muted" style="font-size:var(--fs-sm)">
+        <i class="fas fa-location-dot" style="color:var(--gold)"></i> {{ agency.city }}
+      </span>
+    {% endif %}
+    <div class="agency-card__meta">
+      <span><i class="fas fa-building"></i> {{ agency.properties_total|default:0 }} {% trans "prona" %}</span>
+      <span><i class="fas fa-user-tie"></i> {{ agency.agents_total|default:0 }} {% trans "agjentë" %}</span>
+    </div>
+  </div>
+</a>

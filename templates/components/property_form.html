@@ -1,0 +1,129 @@
+{% load i18n %}
+<form method="post" enctype="multipart/form-data" novalidate class="card card--pad flex flex-col gap-2">
+  {% csrf_token %}
+
+  {% for error in form.non_field_errors %}
+    <div class="form-errors">{{ error }}</div>
+  {% endfor %}
+
+  <div class="form-section">
+    <span class="form-section__title"><i class="fas fa-circle-info"></i> {% trans "Informacioni bazë" %}</span>
+    {% field form.title icon="fa-heading" wrapper_class="field--full" %}
+    <div class="form-grid form-grid--3">
+      {% field form.transaction %}
+      {% field form.type %}
+      {% field form.status %}
+    </div>
+    {% if agents %}
+      <div class="field">
+        <label class="field__label" for="id_agent">{% trans "Agjenti përgjegjës" %}</label>
+        <select name="agent" id="id_agent" class="input select">
+          <option value="">{% trans "— Pa agjent —" %}</option>
+          {% for a in agents %}
+            <option value="{{ a.pk }}" {% if property.agent_id == a.pk %}selected{% endif %}>{{ a.full_name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+    {% endif %}
+    {% field form.description %}
+  </div>
+
+  <div class="form-section">
+    <span class="form-section__title"><i class="fas fa-tag"></i> {% trans "Çmimi" %}</span>
+    <div class="form-grid form-grid--3">
+      {% field form.price icon="fa-euro-sign" %}
+      {% field form.currency %}
+      <label class="check-row" style="align-self:end;padding-bottom:12px">
+        {{ form.is_negotiable }} <span>{% trans "Çmim i negociueshëm" %}</span>
+      </label>
+    </div>
+  </div>
+
+  <div class="form-section">
+    <span class="form-section__title"><i class="fas fa-location-dot"></i> {% trans "Vendndodhja" %}</span>
+    <div class="form-grid form-grid--3">
+      {% field form.city icon="fa-city" %}
+      {% field form.neighborhood icon="fa-map-pin" %}
+      {% field form.location icon="fa-road" %}
+      {% field form.latitude %}
+      {% field form.longitude %}
+    </div>
+    <span class="field__hint">
+      <i class="fas fa-circle-info"></i>
+      {% trans "Koordinatat janë opsionale, por prona shfaqet në kërkimin me hartë vetëm nëse i keni plotësuar të dyja." %}
+    </span>
+  </div>
+
+  <div class="form-section">
+    <span class="form-section__title"><i class="fas fa-ruler-combined"></i> {% trans "Karakteristikat" %}</span>
+    <div class="form-grid form-grid--3">
+      {% field form.area_m2 %}
+      {% field form.bedrooms %}
+      {% field form.bathrooms %}
+      {% field form.floor %}
+      {% field form.total_floors %}
+      {% field form.year_built %}
+      {% field form.furnishing %}
+    </div>
+  </div>
+
+  <div class="form-section">
+    <span class="form-section__title"><i class="fas fa-list-check"></i> {% trans "Veçoritë" %}</span>
+    <div class="check-grid">
+      <label class="check-row">{{ form.parking }} <span>{% trans "Parking" %}</span></label>
+      <label class="check-row">{{ form.balcony }} <span>{% trans "Ballkon" %}</span></label>
+      <label class="check-row">{{ form.elevator }} <span>{% trans "Ashensor" %}</span></label>
+      <label class="check-row">{{ form.pool }} <span>{% trans "Pishinë" %}</span></label>
+      <label class="check-row">{{ form.garden }} <span>{% trans "Kopsht" %}</span></label>
+      <label class="check-row">{{ form.storage }} <span>{% trans "Depo" %}</span></label>
+      <label class="check-row">{{ form.air_conditioning }} <span>{% trans "Kondicioner" %}</span></label>
+      <label class="check-row">{{ form.heating }} <span>{% trans "Ngrohje" %}</span></label>
+      <label class="check-row">{{ form.sea_view }} <span>{% trans "Pamje deti" %}</span></label>
+      <label class="check-row">{{ form.mountain_view }} <span>{% trans "Pamje mali" %}</span></label>
+    </div>
+  </div>
+
+  <div class="form-section">
+    <span class="form-section__title"><i class="fas fa-images"></i> {% trans "Media" %}</span>
+    <div class="form-grid form-grid--2">
+      {% field form.image %}
+      {% field form.video_url icon="fa-play" %}
+    </div>
+    {% field form.gallery %}
+
+    {% if property and property.images.all %}
+      <div class="filter-group">
+        <span class="filter-group__label">{% trans "Fotot ekzistuese" %}</span>
+        <div class="gallery__thumbs">
+          {% for image in property.images.all %}
+            <label class="gallery__thumb is-active" style="position:relative;cursor:pointer">
+              <img src="{{ image.image.url }}" alt="">
+              <span style="position:absolute;top:4px;right:4px;background:rgba(10,10,10,.75);border-radius:4px;padding:2px 5px">
+                <input type="checkbox" name="delete_image" value="{{ image.pk }}" class="checkbox" data-delete-image>
+              </span>
+            </label>
+          {% endfor %}
+        </div>
+        <span class="field__hint">{% trans "Shënoni fotot që doni të fshini dhe ruani ndryshimet." %}</span>
+      </div>
+    {% endif %}
+    {{ form.delete_images }}
+  </div>
+
+  <div class="form-section">
+    <span class="form-section__title"><i class="fas fa-toggle-on"></i> {% trans "Publikimi" %}</span>
+    <div class="check-grid">
+      <label class="check-row">{{ form.available }} <span>{% trans "E disponueshme (publike)" %}</span></label>
+      <label class="check-row">{{ form.is_featured }} <span>{% trans "Featured / Premium" %}</span></label>
+      <label class="check-row">{{ form.is_new }} <span>{% trans "Shëno si e re" %}</span></label>
+    </div>
+  </div>
+
+  <div class="form-actions">
+    <button type="submit" class="btn btn--primary btn--lg">
+      <i class="fas fa-floppy-disk"></i>
+      {% if action == 'edit' %}{% trans "Ruaj ndryshimet" %}{% else %}{% trans "Publiko pronën" %}{% endif %}
+    </button>
+    <a href="{{ back_url }}" class="btn btn--ghost">{% trans "Anulo" %}</a>
+  </div>
+</form>

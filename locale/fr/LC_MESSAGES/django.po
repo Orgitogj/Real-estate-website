@@ -1,0 +1,2796 @@
+# ValorEstate translation catalog.
+# Language: French (fr).
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: ValorEstate 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fr\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "1. Pranimi i kushteve"
+msgstr "1. Acceptation des conditions"
+
+msgid "1. Të dhënat që mbledhim"
+msgstr "1. Données que nous collectons"
+
+msgid "12 muaj"
+msgstr "12 mois"
+
+msgid "15 vjet eksperiencë"
+msgstr "15 ans d'expérience"
+
+msgid "2. Përmbajtja e listimeve"
+msgstr "2. Contenu des annonces"
+
+msgid "2. Si i përdorim"
+msgstr "2. Comment nous les utilisons"
+
+msgid "3 muaj"
+msgstr "3 mois"
+
+msgid "3. Llogaritë e përdoruesve"
+msgstr "3. Comptes utilisateurs"
+
+msgid "3. Ndarja me palë të treta"
+msgstr "3. Partage avec des tiers"
+
+msgid "30 ditë"
+msgstr "30 jours"
+
+msgid "4. Cookies"
+msgstr "4. Cookies"
+
+msgid "4. Përdorimi i ndaluar"
+msgstr "4. Utilisation interdite"
+
+msgid "5. Kufizimi i përgjegjësisë"
+msgstr "5. Limitation de responsabilité"
+
+msgid "5. Të drejtat tuaja"
+msgstr "5. Vos droits"
+
+msgid "6 muaj"
+msgstr "6 mois"
+
+msgid "6. Ndryshimet"
+msgstr "6. Modifications"
+
+msgid "6. Siguria"
+msgstr "6. Sécurité"
+
+msgid "7 ditë"
+msgstr "7 jours"
+
+msgid "7. Kontakti"
+msgstr "7. Contact"
+
+msgid "AGJENCI"
+msgstr "AGENCE"
+
+msgid "AGJENT"
+msgstr "AGENT"
+
+msgid "Adresa"
+msgstr "Adresse"
+
+msgid "Agjenci"
+msgstr "Agence"
+
+msgid "Agjenci imobiliare"
+msgstr "Agence immobilière"
+
+msgid "Agjenci partnere"
+msgstr "Agences partenaires"
+
+msgid "Agjenci të verifikuara"
+msgstr "Agences vérifiées"
+
+msgid "Agjencia"
+msgstr "Agence"
+
+msgid "Agjencia %(name)s u regjistrua"
+msgstr "L'agence %(name)s s'est inscrite"
+
+msgid "Agjencia e selektuar"
+msgstr "Agence sélectionnée"
+
+msgid "Agjencitë"
+msgstr "Agences"
+
+msgid "Agjencitë e platformës"
+msgstr "Agences de la plateforme"
+
+msgid "Agjencitë në platformë"
+msgstr "Agences sur la plateforme"
+
+msgid "Agjencitë partnere"
+msgstr "Agences partenaires"
+
+msgid "Agjent"
+msgstr "Agent"
+
+msgid "Agjenti"
+msgstr "Agent"
+
+msgid "Agjenti do të hyjë me këtë email dhe fjalëkalim te paneli i agjentit."
+msgstr "L'agent se connectera au panneau agent avec cet e-mail et ce mot de passe."
+
+msgid "Agjenti nuk sheh të dhënat e agjentëve të tjerë dhe as CRM-në e agjencisë."
+msgstr "L'agent ne voit ni les données des autres agents ni le CRM de l'agence."
+
+msgid "Agjenti përgjegjës"
+msgstr "Agent responsable"
+
+msgid "Agjentë"
+msgstr "Agents"
+
+msgid "Agjentë aktivë"
+msgstr "Agents actifs"
+
+msgid "Agjentë totalë"
+msgstr "Total des agents"
+
+msgid "Agjentët"
+msgstr "Agents"
+
+msgid "Agjentët aktivë"
+msgstr "Agents actifs"
+
+msgid "Agjentët e agjencisë"
+msgstr "Agents de l'agence"
+
+msgid "Agjentët e platformës"
+msgstr "Agents de la plateforme"
+
+msgid "Agjentët tanë janë të licencuar dhe trajnohen vazhdimisht për tregun lokal."
+msgstr "Nos agents sont agréés et formés en continu au marché local."
+
+msgid "Agjentët tanë kryesorë"
+msgstr "Nos agents principaux"
+
+msgid "Akses i ndaluar"
+msgstr "Accès refusé"
+
+msgid "Akses read-only mbi të dhënat e agjencive"
+msgstr "Accès en lecture seule aux données des agences"
+
+msgid "Aktiv"
+msgstr "Actif"
+
+msgid "Aktive"
+msgstr "Active"
+
+msgid "Aktiviteti i fundit"
+msgstr "Activité récente"
+
+msgid "Aktiviteti i pronave"
+msgstr "Activité des biens"
+
+msgid "Aktivizim / pezullim"
+msgstr "Activation / suspension"
+
+msgid "Aktivizo / Pezullo"
+msgstr "Activer / Suspendre"
+
+msgid "Aktivizo/Çaktivizo"
+msgstr "Activer/Désactiver"
+
+msgid "Aktivë"
+msgstr "Actifs"
+
+msgid "Analiza e tregut"
+msgstr "Analyse du marché"
+
+msgid "Analiza tregu, këshilla për blerës dhe risi nga bota e pronave."
+msgstr "Analyses de marché, conseils aux acheteurs et actualités de l'immobilier."
+
+msgid "Anulluar"
+msgstr "Annulé"
+
+msgid "Anulo"
+msgstr "Annuler"
+
+msgid "Apartament"
+msgstr "Appartement"
+
+msgid "Aplikanti"
+msgstr "Candidat"
+
+msgid "Aplikimet"
+msgstr "Candidatures"
+
+msgid "Aplikimet për punë"
+msgstr "Candidatures d'emploi"
+
+msgid "Apliko"
+msgstr "Postuler"
+
+msgid "Apliko filtrat"
+msgstr "Appliquer les filtres"
+
+msgid "Aplikoni tani"
+msgstr "Postulez maintenant"
+
+msgid "Aprovo"
+msgstr "Approuver"
+
+msgid "Aprovoni ose refuzoni përshtypjet e klientëve."
+msgstr "Approuvez ou rejetez les témoignages clients."
+
+msgid "Aprovuar"
+msgstr "Approuvé"
+
+msgid "Arkëtuar"
+msgstr "Encaissé"
+
+msgid "Artikuj"
+msgstr "Articles"
+
+msgid "Artikuj të ngjashëm"
+msgstr "Articles similaires"
+
+msgid "Artikujt"
+msgstr "Articles"
+
+msgid "Artikujt e blogut"
+msgstr "Articles du blog"
+
+msgid "Artikull i ri"
+msgstr "Nouvel article"
+
+msgid "Artikulli"
+msgstr "Article"
+
+msgid "Ashensor"
+msgstr "Ascenseur"
+
+msgid "Asnjë agjenci"
+msgstr "Aucune agence"
+
+msgid "Asnjë agjenci me aktivitet"
+msgstr "Aucune agence active"
+
+msgid "Asnjë agjenci nuk u gjet"
+msgstr "Aucune agence trouvée"
+
+msgid "Asnjë agjenci."
+msgstr "Aucune agence."
+
+msgid "Asnjë agjent"
+msgstr "Aucun agent"
+
+msgid "Asnjë agjent ende"
+msgstr "Pas encore d'agents"
+
+msgid "Asnjë agjent nuk u gjet"
+msgstr "Aucun agent trouvé"
+
+msgid "Asnjë agjent."
+msgstr "Aucun agent."
+
+msgid "Asnjë aplikim"
+msgstr "Aucune candidature"
+
+msgid "Asnjë artikull"
+msgstr "Aucun article"
+
+msgid "Asnjë artikull nuk u gjet"
+msgstr "Aucun article trouvé"
+
+msgid "Asnjë e dhënë."
+msgstr "Aucune donnée."
+
+msgid "Asnjë kategori"
+msgstr "Aucune catégorie"
+
+msgid "Asnjë klient në CRM"
+msgstr "Aucun client dans le CRM"
+
+msgid "Asnjë koment"
+msgstr "Aucun commentaire"
+
+msgid "Asnjë kërkesë"
+msgstr "Aucune demande"
+
+msgid "Asnjë kërkesë e re."
+msgstr "Aucune nouvelle demande."
+
+msgid "Asnjë kërkesë ende."
+msgstr "Pas encore de demandes."
+
+msgid "Asnjë kërkesë për vizitë"
+msgstr "Aucune demande de visite"
+
+msgid "Asnjë kërkesë vlerësimi"
+msgstr "Aucune demande d'estimation"
+
+msgid "Asnjë kërkesë."
+msgstr "Aucune demande."
+
+msgid "Asnjë lokacion"
+msgstr "Aucune localisation"
+
+msgid "Asnjë marrëveshje"
+msgstr "Aucune transaction"
+
+msgid "Asnjë marrëveshje në këtë periudhë."
+msgstr "Aucune transaction sur cette période."
+
+msgid "Asnjë mesazh"
+msgstr "Aucun message"
+
+msgid "Asnjë pronë e regjistruar"
+msgstr "Aucun bien enregistré"
+
+msgid "Asnjë pronë ende."
+msgstr "Pas encore de biens."
+
+msgid "Asnjë pronë nuk u gjet"
+msgstr "Aucun bien trouvé"
+
+msgid "Asnjë pronë."
+msgstr "Aucun bien."
+
+msgid "Asnjë përdorues"
+msgstr "Aucun utilisateur"
+
+msgid "Asnjë përshtypje"
+msgstr "Aucun témoignage"
+
+msgid "Asnjë regjistrim në këtë periudhë"
+msgstr "Aucune inscription sur cette période"
+
+msgid "Asnjë takim"
+msgstr "Aucun rendez-vous"
+
+msgid "Asnjë takim sot."
+msgstr "Aucun rendez-vous aujourd'hui."
+
+msgid "Asnjë vizitë ende."
+msgstr "Pas encore de visites."
+
+msgid "Autori"
+msgstr "Auteur"
+
+msgid "Ballkon"
+msgstr "Balcon"
+
+msgid "Banjo"
+msgstr "Salles de bain"
+
+msgid "Bashkohu me ne"
+msgstr "Rejoignez-nous"
+
+msgid "Blej"
+msgstr "Acheter"
+
+msgid "Blog"
+msgstr "Blog"
+
+msgid "Blog & Lajme"
+msgstr "Blog & Actualités"
+
+msgid "Blog & lajme"
+msgstr "Blog & actualités"
+
+msgid "Blogu"
+msgstr "Blog"
+
+msgid "Bonus performance"
+msgstr "Prime de performance"
+
+msgid "Burimi"
+msgstr "Source"
+
+msgid "Bëhuni i pari që komenton këtë artikull."
+msgstr "Soyez le premier à commenter cet article."
+
+msgid "CRM dhe mjete moderne"
+msgstr "CRM et outils modernes"
+
+msgid "CRM: klientë, takime, marrëveshje"
+msgstr "CRM : clients, rendez-vous, transactions"
+
+msgid "CV"
+msgstr "CV"
+
+msgid "Cakto një vizitë"
+msgstr "Planifier une visite"
+
+msgid "Cilësimet"
+msgstr "Paramètres"
+
+msgid "Cilësimet e agjencisë"
+msgstr "Paramètres de l'agence"
+
+msgid "Dashboard"
+msgstr "Tableau de bord"
+
+msgid "Dashboard i platformës"
+msgstr "Tableau de bord de la plateforme"
+
+msgid "Data"
+msgstr "Date"
+
+msgid "Data / Ora"
+msgstr "Date / Heure"
+
+msgid "Data e kërkuar"
+msgstr "Date demandée"
+
+msgid "Depo"
+msgstr "Débarras"
+
+msgid "Deri në datë"
+msgstr "Jusqu'au"
+
+msgid "Detajet e pronës"
+msgstr "Détails du bien"
+
+msgid "Dhoma gjumi"
+msgstr "Chambres"
+
+msgid "Dhënë me qira"
+msgstr "Loué"
+
+msgid "Dilni"
+msgstr "Déconnexion"
+
+msgid "Diçka shkoi keq"
+msgstr "Une erreur est survenue"
+
+msgid "Django Admin"
+msgstr "Django Admin"
+
+msgid "Draft"
+msgstr "Brouillon"
+
+msgid "Duke ngarkuar pronat…"
+msgstr "Chargement des biens…"
+
+msgid "Duke ngarkuar…"
+msgstr "Chargement…"
+
+msgid "Duke përdorur ValorEstate ju pranoni këto kushte. Nëse nuk pajtoheni me to, ju lutemi mos e përdorni platformën."
+msgstr "En utilisant ValorEstate, vous acceptez ces conditions. Si vous n'êtes pas d'accord, veuillez ne pas utiliser la plateforme."
+
+msgid "Dyqan"
+msgstr "Local commercial"
+
+msgid "Dërgimi i mesazheve spam përmes formularëve."
+msgstr "L'envoi de messages indésirables via les formulaires."
+
+msgid "Dërgo"
+msgstr "Envoyer"
+
+msgid "Dërgo aplikimin"
+msgstr "Envoyer la candidature"
+
+msgid "Dërgo email"
+msgstr "Envoyer un e-mail"
+
+msgid "Dërgo komentin"
+msgstr "Publier le commentaire"
+
+msgid "Dërgo kërkesën"
+msgstr "Envoyer la demande"
+
+msgid "Dërgo mesazhin"
+msgstr "Envoyer le message"
+
+msgid "Dërgo një kërkesë"
+msgstr "Envoyer une demande"
+
+msgid "Dërgo përgjigjen"
+msgstr "Envoyer la réponse"
+
+msgid "Dërgo përshtypjen"
+msgstr "Envoyer le témoignage"
+
+msgid "Dërgoni një mesazh"
+msgstr "Envoyez-nous un message"
+
+msgid "Dërguar"
+msgstr "Envoyé"
+
+msgid "Dërguesi"
+msgstr "Expéditeur"
+
+msgid "E disponueshme"
+msgstr "Disponible"
+
+msgid "E disponueshme (publike)"
+msgstr "Disponible (public)"
+
+msgid "E hënë – E premte, 09:00 – 18:00"
+msgstr "Lundi – Vendredi, 09h00 – 18h00"
+
+msgid "E hënë – E premte: 09:00 – 18:00"
+msgstr "Lundi – Vendredi : 09h00 – 18h00"
+
+msgid "E mobiluar"
+msgstr "Meublé"
+
+msgid "E shtunë: 10:00 – 14:00"
+msgstr "Samedi : 10h00 – 14h00"
+
+msgid "Ekip mbështetës"
+msgstr "Équipe solidaire"
+
+msgid "Ekipi"
+msgstr "Équipe"
+
+msgid "Ekipi ynë"
+msgstr "Notre équipe"
+
+msgid "Ekipi ynë i agjentëve"
+msgstr "Notre équipe d'agents"
+
+msgid "Ekipi ynë përgjigjet brenda 24 orëve në ditët e punës."
+msgstr "Notre équipe répond sous 24 heures les jours ouvrés."
+
+msgid "Eksporti është leximi i vetëm i lejuar për SuperAdmin dhe kufizohet te kjo agjenci."
+msgstr "L'export est la seule opération de lecture autorisée au SuperAdmin et se limite à cette agence."
+
+msgid "Eksporti është veprim leximi dhe kufizohet vetëm te kjo agjenci."
+msgstr "L'export est une opération de lecture limitée à cette seule agence."
+
+msgid "Eksporto"
+msgstr "Exporter"
+
+msgid "Eksporto CSV"
+msgstr "Exporter en CSV"
+
+msgid "Eksporto të dhënat"
+msgstr "Exporter les données"
+
+msgid "Eksporto të dhënat e kësaj agjencie"
+msgstr "Exporter les données de cette agence"
+
+msgid "Email"
+msgstr "E-mail"
+
+msgid "Emri"
+msgstr "Nom"
+
+msgid "Emri ose qyteti"
+msgstr "Nom ou ville"
+
+msgid "Emri ose roli"
+msgstr "Nom ou rôle"
+
+msgid "Emër ose adresë…"
+msgstr "Nom ou adresse…"
+
+msgid "Emër ose email…"
+msgstr "Nom ou e-mail…"
+
+msgid "Emër, email ose adresë…"
+msgstr "Nom, e-mail ou adresse…"
+
+msgid "Emër, email ose pronë…"
+msgstr "Nom, e-mail ou bien…"
+
+msgid "Emër, email ose përdorues…"
+msgstr "Nom, e-mail ou utilisateur…"
+
+msgid "Emër, email ose telefon…"
+msgstr "Nom, e-mail ou téléphone…"
+
+msgid "Emër, email, NIPT ose qytet…"
+msgstr "Nom, e-mail, n° TVA ou ville…"
+
+msgid "Ende asnjë aktivitet"
+msgstr "Pas encore d'activité"
+
+msgid "Ende asnjë aktivitet pronash"
+msgstr "Pas encore d'activité immobilière"
+
+msgid "Ende asnjë listim"
+msgstr "Pas encore d'annonces"
+
+msgid "Ende asnjë pronë e publikuar"
+msgstr "Aucun bien publié pour l'instant"
+
+msgid "Ende asnjë pronë e ruajtur"
+msgstr "Aucun bien enregistré pour l'instant"
+
+msgid "Ende asnjë përshtypje"
+msgstr "Pas encore de témoignages"
+
+msgid "Ende asnjë transaksion"
+msgstr "Pas encore de transactions"
+
+msgid "Fajlli \"%(name)s\" nuk është një imazh i vlefshëm."
+msgstr "Le fichier « %(name)s » n'est pas une image valide."
+
+msgid "Fajlli nuk mund të jetë më i madh se %(max)s."
+msgstr "Le fichier ne peut pas dépasser %(max)s."
+
+msgid "Falas, pa asnjë detyrim."
+msgstr "Gratuit, sans engagement."
+
+msgid "Faqet"
+msgstr "Pages"
+
+msgid "Faqja e mëparshme"
+msgstr "Page précédente"
+
+msgid "Faqja kryesore"
+msgstr "Page d'accueil"
+
+msgid "Faqja nuk u gjet"
+msgstr "Page introuvable"
+
+msgid "Faqja publike"
+msgstr "Page publique"
+
+msgid "Faqja publike e agjencisë"
+msgstr "Page publique de l'agence"
+
+msgid "Faqja tjetër"
+msgstr "Page suivante"
+
+msgid "Featured / Premium"
+msgstr "À la une / Premium"
+
+msgid "Filloni kërkimin tuaj sot."
+msgstr "Commencez votre recherche dès aujourd'hui."
+
+msgid "Filluam si një agjenci e vogël në Tiranë me një ide të thjeshtë: tregu i pronave meriton transparencë. Sot ValorEstate është platforma ku agjencitë menaxhojnë listimet e tyre dhe klientët gjejnë pronën e duhur pa humbur kohë."
+msgstr "Nous avons débuté comme une petite agence à Tirana avec une idée simple : le marché immobilier mérite de la transparence. Aujourd'hui, ValorEstate est la plateforme où les agences gèrent leurs annonces et les clients trouvent le bien qu'il leur faut sans perdre de temps."
+
+msgid "Filtrat kombinohen në bazën e të dhënave — rezultate reale, gjithnjë."
+msgstr "Les filtres sont combinés dans la base de données — des résultats réels, à chaque fois."
+
+msgid "Filtro"
+msgstr "Filtrer"
+
+msgid "Fjalë kyçe…"
+msgstr "Mots-clés…"
+
+msgid "Fjalëkalimi"
+msgstr "Mot de passe"
+
+msgid "Flisni me një agjent"
+msgstr "Parlez à un agent"
+
+msgid "Formati \"%(ext)s\" nuk pranohet. Përdorni JPG, PNG, WEBP ose GIF."
+msgstr "Le format « %(ext)s » n'est pas accepté. Utilisez JPG, PNG, WEBP ou GIF."
+
+msgid "Formati i fajllit nuk pranohet. Përdorni PDF, DOC ose imazh."
+msgstr "Le format du fichier n'est pas accepté. Utilisez PDF, DOC ou une image."
+
+msgid "Formati i imazhit \"%(format)s\" nuk pranohet."
+msgstr "Le format d'image « %(format)s » n'est pas accepté."
+
+msgid "Foto e mëparshme"
+msgstr "Photo précédente"
+
+msgid "Foto tjetër"
+msgstr "Photo suivante"
+
+msgid "Fotoja \"%(name)s\" është %(size)s. Maksimumi i lejuar është %(max)s."
+msgstr "La photo « %(name)s » fait %(size)s. Le maximum autorisé est %(max)s."
+
+msgid "Fotot ekzistuese"
+msgstr "Photos existantes"
+
+msgid "Fshi"
+msgstr "Supprimer"
+
+msgid "Garazh"
+msgstr "Garage"
+
+msgid "Gati për hapin tjetër?"
+msgstr "Prêt pour la prochaine étape ?"
+
+msgid "Gjeni pronën"
+msgstr "Trouvez le bien"
+
+msgid "Gjeni pronën tuaj"
+msgstr "Trouvez votre bien"
+
+msgid "Gjithçka në rregull"
+msgstr "Tout est en ordre"
+
+msgid "Gjuha"
+msgstr "Langue"
+
+msgid "Hap"
+msgstr "Ouvrir"
+
+msgid "Hap raportet"
+msgstr "Ouvrir les rapports"
+
+msgid "Hap raportin"
+msgstr "Ouvrir le rapport"
+
+msgid "Hap videon"
+msgstr "Ouvrir la vidéo"
+
+msgid "Hapni një agjenci për të parë raportet e saj të detajuara dhe për të eksportuar të dhënat — gjithnjë vetëm për lexim."
+msgstr "Ouvrez une agence pour consulter ses rapports détaillés et exporter les données — toujours en lecture seule."
+
+msgid "Hapni një pronë dhe dërgoni një kërkesë agjentit përgjegjës."
+msgstr "Ouvrez un bien et envoyez une demande à l'agent responsable."
+
+msgid "Harta"
+msgstr "Carte"
+
+msgid "Harta e pronës"
+msgstr "Carte du bien"
+
+msgid "Harta e zyrës"
+msgstr "Carte du bureau"
+
+msgid "Hiq nga të preferuarat"
+msgstr "Retirer des favoris"
+
+msgid "Historia jonë"
+msgstr "Notre histoire"
+
+msgid "Hyni këtu"
+msgstr "Connectez-vous ici"
+
+msgid "Hyni në llogarinë tuaj për të vazhduar."
+msgstr "Connectez-vous à votre compte pour continuer."
+
+msgid "Hyr"
+msgstr "Connexion"
+
+msgid "Hyr në panel"
+msgstr "Accéder au panneau"
+
+msgid "Hyrja e fundit"
+msgstr "Dernière connexion"
+
+msgid "Hyrje Agjencie"
+msgstr "Connexion agence"
+
+msgid "Hyrje Agjenti"
+msgstr "Connexion agent"
+
+msgid "Hyrje SuperAdmin"
+msgstr "Connexion SuperAdmin"
+
+msgid "Hyrje agjencie"
+msgstr "Connexion agence"
+
+msgid "Hyrje agjenti"
+msgstr "Connexion agent"
+
+msgid "Hyrje për agjenci"
+msgstr "Connexion pour agences"
+
+msgid "Hyrje për agjentë"
+msgstr "Connexion pour agents"
+
+msgid "I ri"
+msgstr "Nouveau"
+
+msgid "ID e listimit"
+msgstr "Réf. de l'annonce"
+
+msgid "Identiteti vizual"
+msgstr "Identité visuelle"
+
+msgid "Imazhi kryesor: 1200×750 px"
+msgstr "Image principale : 1200×750 px"
+
+msgid "Informacioni bazë"
+msgstr "Informations de base"
+
+msgid "Jeni i identifikuar si SuperAdmin dhe po shikoni të dhënat e agjencisë \"%(name)s\". Leximi, kërkimi, filtrimi dhe eksporti janë të lejuara — çdo ndryshim është i bllokuar nga serveri."
+msgstr "Vous êtes connecté en tant que SuperAdmin et consultez les données de l'agence \"%(name)s\". La lecture, la recherche, le filtrage et l'export sont autorisés — toute modification est bloquée par le serveur."
+
+msgid "Jeni përgjegjës për ruajtjen e fjalëkalimit tuaj."
+msgstr "Vous êtes responsable de la confidentialité de votre mot de passe."
+
+msgid "Jo aktive"
+msgstr "Inactif"
+
+msgid "Joaktiv"
+msgstr "Inactif"
+
+msgid "Ju mund të regjistroni agjenci të reja dhe t'i pezulloni ato, por nuk mund të prekni asnjëherë të dhënat e brendshme të tyre."
+msgstr "Vous pouvez enregistrer de nouvelles agences et les suspendre, mais vous ne pouvez jamais toucher à leurs données internes."
+
+msgid "Ju shoqërojmë nga vizita e parë deri te nënshkrimi i kontratës."
+msgstr "Nous vous accompagnons de la première visite à la signature du contrat."
+
+msgid "Kalo te përmbajtja"
+msgstr "Aller au contenu"
+
+msgid "Karakteristikat"
+msgstr "Caractéristiques"
+
+msgid "Karriera"
+msgstr "Carrières"
+
+msgid "Katalogu"
+msgstr "Catalogue"
+
+msgid "Kategori e re"
+msgstr "Nouvelle catégorie"
+
+msgid "Kategoria"
+msgstr "Catégorie"
+
+msgid "Kategoritë"
+msgstr "Catégories"
+
+msgid "Kategoritë e blogut"
+msgstr "Catégories du blog"
+
+msgid "Kategoritë ekzistuese"
+msgstr "Catégories existantes"
+
+msgid "Kati"
+msgstr "Étage"
+
+msgid "Keni bërë shumë kërkesa. Ju lutem prisni pak '\n                                'para se të provoni përsëri."
+msgstr "Vous avez effectué trop de requêtes. Veuillez patienter avant de réessayer."
+
+msgid "Keni bërë shumë kërkesa. Ju lutem prisni pak para se të provoni përsëri."
+msgstr "Vous avez effectué trop de requêtes. Veuillez patienter avant de réessayer."
+
+msgid "Keni një pronë për shitje?"
+msgstr "Vous avez un bien à vendre ?"
+
+msgid "Keni një pronë?"
+msgstr "Vous avez un bien ?"
+
+msgid "Keni një pyetje tjetër?"
+msgstr "Vous avez une autre question ?"
+
+msgid "Keni pyetje?"
+msgstr "Des questions ?"
+
+msgid "Keni tashmë llogari?"
+msgstr "Vous avez déjà un compte ?"
+
+msgid "Keni të drejtë të kërkoni akses, korrigjim ose fshirje të të dhënave tuaja. Na shkruani në info@valorestate.com dhe do t'ju përgjigjemi brenda 30 ditëve."
+msgstr "Vous avez le droit de demander l'accès, la rectification ou la suppression de vos données. Écrivez-nous à info@valorestate.com et nous vous répondrons sous 30 jours."
+
+msgid "Kjo agjenci nuk ka ende kërkesa nga klientët."
+msgstr "Cette agence n'a pas encore de demandes clients."
+
+msgid "Kjo agjenci nuk ka prona aktive"
+msgstr "Cette agence n'a aucun bien actif"
+
+msgid "Kjo agjenci nuk ka regjistruar ende agjentë."
+msgstr "Cette agence n'a pas encore enregistré d'agents."
+
+msgid "Kjo faqe nuk ekziston"
+msgstr "Cette page n'existe pas"
+
+msgid "Klient"
+msgstr "Client"
+
+msgid "Klienti"
+msgstr "Client"
+
+msgid "Klientë"
+msgstr "Clients"
+
+msgid "Klientë CRM"
+msgstr "Clients CRM"
+
+msgid "Klientë, agjentë dhe pronarë agjencie"
+msgstr "Clients, agents et propriétaires d'agence"
+
+msgid "Klientët"
+msgstr "Clients"
+
+msgid "Klientët (CRM)"
+msgstr "Clients (CRM)"
+
+msgid "Klientët (CRM) e agjencisë"
+msgstr "Clients (CRM) de l'agence"
+
+msgid "Klikoni ikonën e zemrës në çdo listim për ta gjetur shpejt këtu më vonë."
+msgstr "Cliquez sur l'icône cœur d'une annonce pour la retrouver ici rapidement."
+
+msgid "Klikoni një shenjë për detajet e pronës"
+msgstr "Cliquez sur un repère pour les détails du bien"
+
+msgid "Klikoni zemrën në çdo listim për ta ruajtur këtu."
+msgstr "Cliquez sur le cœur d'une annonce pour l'enregistrer ici."
+
+msgid "Klikoni «Shiko» për të hapur hapësirën e punës së një agjencie në modalitetin READ-ONLY."
+msgstr "Cliquez sur « Voir » pour ouvrir l'espace de travail d'une agence en mode LECTURE SEULE."
+
+msgid "Kohë e plotë"
+msgstr "Temps plein"
+
+msgid "Komentet"
+msgstr "Commentaires"
+
+msgid "Komentet e blogut"
+msgstr "Commentaires du blog"
+
+msgid "Komenti"
+msgstr "Commentaire"
+
+msgid "Komerciale"
+msgstr "Commercial"
+
+msgid "Komision konkurrues"
+msgstr "Commission compétitive"
+
+msgid "Kompani imobiliare të verifikuara që publikojnë listimet e tyre në ValorEstate."
+msgstr "Sociétés immobilières vérifiées qui publient leurs annonces sur ValorEstate."
+
+msgid "Kondicioner"
+msgstr "Climatisation"
+
+msgid "Konfirmo"
+msgstr "Confirmer"
+
+msgid "Konfirmo vizitën"
+msgstr "Confirmer la visite"
+
+msgid "Konfirmon ose refuzon vizita"
+msgstr "Confirme ou refuse les visites"
+
+msgid "Konfirmoni ose refuzoni vizita"
+msgstr "Confirmez ou refusez les visites"
+
+msgid "Kontakt"
+msgstr "Contact"
+
+msgid "Kontakti"
+msgstr "Contact"
+
+msgid "Kontakti juaj"
+msgstr "Vos coordonnées"
+
+msgid "Kontakto"
+msgstr "Contacter"
+
+msgid "Kontaktojeni direkt për të mësuar rreth listimeve të ardhshme."
+msgstr "Contactez-le directement pour connaître les prochaines annonces."
+
+msgid "Kontaktoni agjencinë tuaj"
+msgstr "Contactez votre agence"
+
+msgid "Kontaktoni agjentin"
+msgstr "Contacter l'agent"
+
+msgid "Kontaktoni agjentët direkt"
+msgstr "Contactez les agents directement"
+
+msgid "Kontrolli i plotë i platformës."
+msgstr "Contrôle total de la plateforme."
+
+msgid "Koordinatat janë opsionale, por prona shfaqet në kërkimin me hartë vetëm nëse i keni plotësuar të dyja."
+msgstr "Les coordonnées sont facultatives, mais le bien n'apparaît dans la recherche cartographique que si vous renseignez les deux."
+
+msgid "Kopjimi automatik (scraping) i listimeve."
+msgstr "La copie automatisée (scraping) des annonces."
+
+msgid "Kopsht"
+msgstr "Jardin"
+
+msgid "Krahasojmë pronën tuaj me shitjet reale në të njëjtën zonë."
+msgstr "Nous comparons votre bien aux ventes réelles du même secteur."
+
+msgid "Kredencialet ju jepen nga agjencia juaj."
+msgstr "Vos identifiants vous sont fournis par votre agence."
+
+msgid "Krijo"
+msgstr "Créer"
+
+msgid "Krijo agjencinë"
+msgstr "Créer l'agence"
+
+msgid "Krijo agjentin"
+msgstr "Créer l'agent"
+
+msgid "Krijo artikullin"
+msgstr "Créer l'article"
+
+msgid "Krijo kategorinë"
+msgstr "Créer la catégorie"
+
+msgid "Krijo llogarinë"
+msgstr "Créer le compte"
+
+msgid "Krijohet njëkohësisht llogaria e pronarit."
+msgstr "Le compte du propriétaire est créé en même temps."
+
+msgid "Krijoni dhe publikoni artikuj."
+msgstr "Créez et publiez des articles."
+
+msgid "Krijoni kategorinë e parë në formularin anash."
+msgstr "Créez la première catégorie dans le formulaire ci-contre."
+
+msgid "Krijoni llogarinë tuaj"
+msgstr "Créez votre compte"
+
+msgid "Krijoni një llogari falas për të ruajtur listimet, ndjekur kërkesat tuaja dhe marrë përgjigje më shpejt nga agjentët."
+msgstr "Créez un compte gratuit pour enregistrer des annonces, suivre vos demandes et obtenir des réponses plus rapides des agents."
+
+msgid "Krijuar"
+msgstr "Créé"
+
+msgid "Kryefaqja"
+msgstr "Accueil"
+
+msgid "Kthehu"
+msgstr "Retour"
+
+msgid "Kthehu në faqe"
+msgstr "Retour au site"
+
+msgid "Kthehu në kryefaqe"
+msgstr "Retour à l'accueil"
+
+msgid "Kufijtë e SuperAdmin-it"
+msgstr "Limites du SuperAdmin"
+
+msgid "Kur agjencitë të regjistrojnë marrëveshje, analitika financiare do të shfaqet këtu."
+msgstr "Dès que les agences enregistreront des transactions, les analyses financières apparaîtront ici."
+
+msgid "Kur një klient kërkon një vizitë, do të shfaqet këtu."
+msgstr "Lorsqu'un client demande une visite, elle apparaîtra ici."
+
+msgid "Kushtet"
+msgstr "Conditions"
+
+msgid "Kushtet e Përdorimit"
+msgstr "Conditions d'utilisation"
+
+msgid "Ky agjent nuk ka prona aktive"
+msgstr "Cet agent n'a aucun bien actif"
+
+msgid "Ky muaj"
+msgstr "Ce mois-ci"
+
+msgid "Ky veprim nuk lejohet"
+msgstr "Cette action n'est pas autorisée"
+
+msgid "Kërkesa"
+msgstr "Demandes"
+
+msgid "Kërkesa totale"
+msgstr "Total des demandes"
+
+msgid "Kërkesa të dërguara"
+msgstr "Demandes envoyées"
+
+msgid "Kërkesa të reja"
+msgstr "Nouvelles demandes"
+
+msgid "Kërkesat"
+msgstr "Demandes"
+
+msgid "Kërkesat e agjencisë"
+msgstr "Demandes de l'agence"
+
+msgid "Kërkesat e ardhura nga faqja publike."
+msgstr "Demandes reçues depuis le site public."
+
+msgid "Kërkesat e caktuara agjencisë suaj do të shfaqen këtu."
+msgstr "Les demandes attribuées à votre agence apparaîtront ici."
+
+msgid "Kërkesat e fundit"
+msgstr "Dernières demandes"
+
+msgid "Kërkesat e klientëve"
+msgstr "Demandes des clients"
+
+msgid "Kërkesat e mia"
+msgstr "Mes demandes"
+
+msgid "Kërkesat e reja"
+msgstr "Nouvelles demandes"
+
+msgid "Kërkesat e reja nga faqja publike do të shfaqen këtu."
+msgstr "Les nouvelles demandes du site public apparaîtront ici."
+
+msgid "Kërkesat në platformë"
+msgstr "Demandes sur la plateforme"
+
+msgid "Kërkesat për vizitë"
+msgstr "Demandes de visite"
+
+msgid "Kërkesat për vlerësim"
+msgstr "Demandes d'estimation"
+
+msgid "Kërkesë e përgjithshme"
+msgstr "Demande générale"
+
+msgid "Kërkesë e re nga %(name)s"
+msgstr "Nouvelle demande de %(name)s"
+
+msgid "Kërkesë vlerësimi nga %(name)s"
+msgstr "Demande d'estimation de %(name)s"
+
+msgid "Kërkim i avancuar"
+msgstr "Recherche avancée"
+
+msgid "Kërkim i saktë"
+msgstr "Recherche précise"
+
+msgid "Kërkim në hartë"
+msgstr "Recherche sur carte"
+
+msgid "Kërkimi filtron direkt në bazën e të dhënave — rezultate të sakta në sekonda."
+msgstr "La recherche filtre directement dans la base de données — des résultats précis en quelques secondes."
+
+msgid "Kërko"
+msgstr "Rechercher"
+
+msgid "Kërko agjenci"
+msgstr "Rechercher des agences"
+
+msgid "Kërko agjent"
+msgstr "Rechercher des agents"
+
+msgid "Kërko agjent…"
+msgstr "Rechercher un agent…"
+
+msgid "Kërko më shumë"
+msgstr "Rechercher plus"
+
+msgid "Kërko në hartë"
+msgstr "Rechercher sur la carte"
+
+msgid "Kërko prona"
+msgstr "Rechercher des biens"
+
+msgid "Kërko vizitë"
+msgstr "Demander une visite"
+
+msgid "Kërko vlerësim falas"
+msgstr "Demander une estimation gratuite"
+
+msgid "Kërkojmë njerëz që duan ta bëjnë tregun e pronave më transparent dhe më njerëzor."
+msgstr "Nous recherchons des personnes qui veulent rendre le marché immobilier plus transparent et plus humain."
+
+msgid "Kërkojnë vëmendje"
+msgstr "Nécessite votre attention"
+
+msgid "Kërkoni një vizitë direkt nga faqja e një prone."
+msgstr "Demandez une visite directement depuis la page d'un bien."
+
+msgid "Kërkoni pronat në hartë"
+msgstr "Recherchez des biens sur la carte"
+
+msgid "Kërkoni sipas qytetit"
+msgstr "Rechercher par ville"
+
+msgid "Këshilla"
+msgstr "Conseils"
+
+msgid "Këshilla dhe lajme nga tregu"
+msgstr "Conseils et actualités du marché"
+
+msgid "Këto të dhëna shfaqen në faqen tuaj publike."
+msgstr "Ces informations apparaissent sur votre page publique."
+
+msgid "Këtu menaxhoni përmbajtjen e platformës (blog, përshtypje, mesazhe, aplikime). Të dhënat operative të agjencive mbeten të paprekshme."
+msgstr "Ici, vous gérez le contenu de la plateforme (blog, témoignages, messages, candidatures). Les données opérationnelles des agences restent intouchables."
+
+msgid "Lexime"
+msgstr "Lectures"
+
+msgid "Lexo"
+msgstr "Lire"
+
+msgid "Lidhja"
+msgstr "Rattachement"
+
+msgid "Lidhje të shpejta"
+msgstr "Liens rapides"
+
+msgid "Lini një koment"
+msgstr "Laisser un commentaire"
+
+msgid "Lini përshtypjen tuaj"
+msgstr "Laissez votre témoignage"
+
+msgid "Listime dhe galeri të pakufizuara"
+msgstr "Annonces et galeries illimitées"
+
+msgid "Listime të pakufizuara"
+msgstr "Annonces illimitées"
+
+msgid "Listimet më të reja"
+msgstr "Annonces les plus récentes"
+
+msgid "Listimet publikohen nga agjencitë dhe agjentët e regjistruar. ValorEstate bën përpjekje për të verifikuar agjencitë, por përgjegjësia për saktësinë e të dhënave të një prone i takon agjencisë publikuese."
+msgstr "Les annonces sont publiées par des agences et des agents enregistrés. ValorEstate s'efforce de vérifier les agences, mais la responsabilité de l'exactitude des données d'un bien incombe à l'agence qui publie."
+
+msgid "Listë"
+msgstr "Liste"
+
+msgid "Llogaria"
+msgstr "Compte"
+
+msgid "Llogaria e agjentit"
+msgstr "Compte de l'agent"
+
+msgid "Llogaria e pronarit"
+msgstr "Compte du propriétaire"
+
+msgid "Llogaria ime"
+msgstr "Mon compte"
+
+msgid "Llogaria juaj nuk ka të drejtat e nevojshme për këtë faqe ose për këtë veprim."
+msgstr "Votre compte ne dispose pas des droits requis pour cette page ou cette action."
+
+msgid "Llojet e pronave"
+msgstr "Types de biens"
+
+msgid "Lloji"
+msgstr "Type"
+
+msgid "Lokacionet"
+msgstr "Localisations"
+
+msgid "Lokacioni"
+msgstr "Localisation"
+
+msgid "Lër përshtypjen"
+msgstr "Laisser un témoignage"
+
+msgid "Lëvizni hartën dhe shihni vetëm pronat në zonën që ju intereson."
+msgstr "Déplacez la carte et ne voyez que les biens de la zone qui vous intéresse."
+
+msgid "Lëvizni ose zmadhoni hartën — lista përditësohet automatikisht me pronat brenda zonës së dukshme."
+msgstr "Déplacez ou zoomez la carte — la liste se met à jour automatiquement avec les biens de la zone visible."
+
+msgid "Marrëveshje"
+msgstr "Transactions"
+
+msgid "Marrëveshje e re: %(price)s"
+msgstr "Nouvelle transaction : %(price)s"
+
+msgid "Marrëveshjet"
+msgstr "Transactions"
+
+msgid "Marrëveshjet e agjencisë"
+msgstr "Transactions de l'agence"
+
+msgid "Max"
+msgstr "Max"
+
+msgid "Mbetur"
+msgstr "Restant"
+
+msgid "Mbi mijëra listime nga agjenci të verifikuara në të gjithë Shqipërinë. Kërkim i saktë, agjentë profesionistë dhe transparencë e plotë."
+msgstr "Des milliers d'annonces d'agences vérifiées dans toute l'Albanie. Recherche précise, agents professionnels et transparence totale."
+
+msgid "Mbikëqyrje e të gjitha agjencive"
+msgstr "Supervision de toutes les agences"
+
+msgid "Mbledhim vetëm të dhënat që ju na jepni vullnetarisht: emri, email-i, numri i telefonit dhe mesazhet që dërgoni përmes formularëve tanë. Ruajmë gjithashtu adresën IP për mbrojtje nga spam-i."
+msgstr "Nous ne collectons que les données que vous nous fournissez volontairement : nom, e-mail, numéro de téléphone et les messages envoyés via nos formulaires. Nous conservons aussi l'adresse IP pour la protection anti-spam."
+
+msgid "Mbyll"
+msgstr "Fermer"
+
+msgid "Mbyllur"
+msgstr "Clôturé"
+
+msgid "Me qira"
+msgstr "Loués"
+
+msgid "Media"
+msgstr "Médias"
+
+msgid "Menaxhim agjentësh dhe kërkesash"
+msgstr "Gestion des agents et des demandes"
+
+msgid "Menaxhim i pronave me qera"
+msgstr "Gestion de biens locatifs"
+
+msgid "Menaxhimi"
+msgstr "Gestion"
+
+msgid "Menaxhon profilin e vet publik"
+msgstr "Gère son propre profil public"
+
+msgid "Menaxhoni listimet, agjentët dhe klientët tuaj nga një panel i vetëm, i sigurt dhe i shpejtë."
+msgstr "Gérez vos annonces, agents et clients depuis un panneau unique, sûr et rapide."
+
+msgid "Menaxhoni listimet, agjentët, kërkesat dhe marrëveshjet nga një vend i vetëm."
+msgstr "Gérez annonces, agents, demandes et transactions depuis un seul endroit."
+
+msgid "Menu"
+msgstr "Menu"
+
+msgid "Merr me qira"
+msgstr "Louer"
+
+msgid "Merrni një vlerësim falas brenda 48 orëve."
+msgstr "Recevez une estimation gratuite sous 48 heures."
+
+msgid "Merrni një vlerësim profesional të pronës suaj brenda 48 orëve."
+msgstr "Obtenez une estimation professionnelle de votre bien sous 48 heures."
+
+msgid "Merrni vlerësimin"
+msgstr "Recevez l'estimation"
+
+msgid "Mesazhet"
+msgstr "Messages"
+
+msgid "Mesazhet e kontaktit"
+msgstr "Messages de contact"
+
+msgid "Mesazhet nga forma publike e kontaktit."
+msgstr "Messages issus du formulaire de contact public."
+
+msgid "Mesazhi"
+msgstr "Message"
+
+msgid "Mesazhi (opsional)"
+msgstr "Message (facultatif)"
+
+msgid "Mesazhi origjinal"
+msgstr "Message d'origine"
+
+msgid "Mijëra listime nga agjenci të verifikuara."
+msgstr "Des milliers d'annonces d'agences vérifiées."
+
+msgid "Min"
+msgstr "Min"
+
+msgid "Mirë se erdhët"
+msgstr "Bienvenue"
+
+msgid "Mobilimi"
+msgstr "Ameublement"
+
+msgid "Modaliteti Read-Only"
+msgstr "Mode lecture seule"
+
+msgid "Modero"
+msgstr "Modérer"
+
+msgid "Moderoni komentet përpara publikimit."
+msgstr "Modérez les commentaires avant publication."
+
+msgid "Mund t'i përditësojmë këto kushte. Versioni në fuqi është gjithnjë ai i publikuar në këtë faqe."
+msgstr "Nous pouvons mettre à jour ces conditions. La version en vigueur est toujours celle publiée sur cette page."
+
+msgid "Na jepni të dhënat bazë të pronës dhe kontaktin tuaj."
+msgstr "Donnez-nous les informations de base du bien et vos coordonnées."
+
+msgid "Na kontaktoni"
+msgstr "Contactez-nous"
+
+msgid "Na shkruani"
+msgstr "Écrivez-nous"
+
+msgid "Ndiqni kërkesat dhe vizitat"
+msgstr "Suivez les demandes et les visites"
+
+msgid "Ndodhi një gabim i papritur në server. Ekipi ynë është njoftuar. Ju lutem provoni sërish pas pak."
+msgstr "Une erreur serveur inattendue s'est produite. Notre équipe a été prévenue. Veuillez réessayer sous peu."
+
+msgid "Ndryshim i agjentëve dhe kërkesave"
+msgstr "Modification des agents et des demandes"
+
+msgid "Ndryshim i profilit të agjencisë"
+msgstr "Modification du profil de l'agence"
+
+msgid "Ndrysho"
+msgstr "Modifier"
+
+msgid "Ndrysho agjencinë"
+msgstr "Changer d'agence"
+
+msgid "Ndrysho agjentin"
+msgstr "Modifier l'agent"
+
+msgid "Ndrysho artikullin"
+msgstr "Modifier l'article"
+
+msgid "Ndrysho fjalëkalimin"
+msgstr "Changer le mot de passe"
+
+msgid "Ndrysho klientin"
+msgstr "Modifier le client"
+
+msgid "Ndrysho marrëveshjen"
+msgstr "Modifier la transaction"
+
+msgid "Ndrysho pronën"
+msgstr "Modifier le bien"
+
+msgid "Ndrysho statusin"
+msgstr "Changer le statut"
+
+msgid "Ndrysho takimin"
+msgstr "Modifier le rendez-vous"
+
+msgid "Ndërtojmë besim në tregun e pronave"
+msgstr "Nous bâtissons la confiance sur le marché immobilier"
+
+msgid "Ndërtoni karrierën tuaj me ne"
+msgstr "Construisez votre carrière avec nous"
+
+msgid "Ndërtuar"
+msgstr "Construit"
+
+msgid "Nga data"
+msgstr "Du"
+
+msgid "Nga një zyrë e vetme te platforma kombëtare"
+msgstr "D'un seul bureau à une plateforme nationale"
+
+msgid "Ngrohje"
+msgstr "Chauffage"
+
+msgid "Njihuni me agjentët tanë"
+msgstr "Rencontrez nos agents"
+
+msgid "Një agjent ju kontakton brenda 48 orëve me raportin e plotë."
+msgstr "Un agent vous contactera sous 48 heures avec le rapport complet."
+
+msgid "Një llogari falas ju jep akses te të preferuarat, historiku i kërkesave dhe njoftime për prona të reja."
+msgstr "Un compte gratuit vous donne accès aux favoris, à l'historique des demandes et aux alertes de nouveaux biens."
+
+msgid "Nuk ka asgjë në pritje për miratim ose shqyrtim."
+msgstr "Rien n'est en attente d'approbation ou d'examen."
+
+msgid "Nuk keni dërguar ende asnjë kërkesë"
+msgstr "Vous n'avez encore envoyé aucune demande"
+
+msgid "Nuk keni ende asnjë pronë"
+msgstr "Vous n'avez encore aucun bien"
+
+msgid "Nuk keni ende llogari agjencie?"
+msgstr "Vous n'avez pas encore de compte agence ?"
+
+msgid "Nuk keni llogari?"
+msgstr "Vous n'avez pas de compte ?"
+
+msgid "Nuk keni ruajtur asnjë pronë"
+msgstr "Vous n'avez enregistré aucun bien"
+
+msgid "Nuk lejohet krijimi i llogarive me të dhëna të rreme."
+msgstr "La création de comptes avec de fausses informations est interdite."
+
+msgid "Në hartë"
+msgstr "Sur la carte"
+
+msgid "Në platformë që nga"
+msgstr "Sur la plateforme depuis"
+
+msgid "Në pritje"
+msgstr "En attente"
+
+msgid "Në shifra"
+msgstr "En chiffres"
+
+msgid "Nëse e lini bosh, dërgohet një mesazh standard."
+msgstr "Si vous le laissez vide, un message standard est envoyé."
+
+msgid "Operacionet"
+msgstr "Opérations"
+
+msgid "Orar fleksibël"
+msgstr "Horaires flexibles"
+
+msgid "Orari"
+msgstr "Horaires"
+
+msgid "Organizoni artikujt sipas temave."
+msgstr "Organisez les articles par thème."
+
+msgid "P.sh. Blloku"
+msgstr "Ex. Blloku"
+
+msgid "Pa agjent"
+msgstr "Sans agent"
+
+msgid "Pa mobilje"
+msgstr "Non meublé"
+
+msgid "Pa qytet"
+msgstr "Sans ville"
+
+msgid "Pagesa"
+msgstr "Paiement"
+
+msgid "Paguar"
+msgstr "Payé"
+
+msgid "Pamje deti"
+msgstr "Vue mer"
+
+msgid "Pamje globale vetëm për lexim. Për të vepruar mbi një pronë, agjencia përkatëse duhet ta bëjë vetë nga paneli i saj."
+msgstr "Vue globale en lecture seule. Pour agir sur un bien, l'agence concernée doit le faire depuis son propre panneau."
+
+msgid "Pamje globale vetëm për lexim. Përgjigjet dhe ndryshimet e statusit bëhen nga agjencia përgjegjëse."
+msgstr "Vue globale en lecture seule. Les réponses et les changements de statut sont effectués par l'agence responsable."
+
+msgid "Pamje mali"
+msgstr "Vue montagne"
+
+msgid "Paneli SuperAdmin"
+msgstr "Panneau SuperAdmin"
+
+msgid "Paneli i agjencisë"
+msgstr "Panneau de l'agence"
+
+msgid "Paneli i agjencisë suaj."
+msgstr "Le panneau de votre agence."
+
+msgid "Paneli i agjentit"
+msgstr "Panneau de l'agent"
+
+msgid "Paneli i platformës"
+msgstr "Panneau de la plateforme"
+
+msgid "Paneli im"
+msgstr "Mon panneau"
+
+msgid "Paneli juaj si agjent."
+msgstr "Votre panneau en tant qu'agent."
+
+msgid "Para"
+msgstr "Suivant"
+
+msgid "Parking"
+msgstr "Parking"
+
+msgid "Partnerët tanë"
+msgstr "Nos partenaires"
+
+msgid "Pastro"
+msgstr "Effacer"
+
+msgid "Pastro filtrat"
+msgstr "Effacer les filtres"
+
+msgid "Performanca"
+msgstr "Performance"
+
+msgid "Performanca e agjencive"
+msgstr "Performance des agences"
+
+msgid "Performanca e agjentëve"
+msgstr "Performance des agents"
+
+msgid "Performanca sipas agjentit"
+msgstr "Performance par agent"
+
+msgid "Periudha"
+msgstr "Période"
+
+msgid "Pezulluar"
+msgstr "Suspendue"
+
+msgid "Pishinë"
+msgstr "Piscine"
+
+msgid "Pjesërisht e mobiluar"
+msgstr "Partiellement meublé"
+
+msgid "Planifikoni vizita, telefonata dhe nënshkrime kontratash."
+msgstr "Planifiez visites, appels et signatures de contrats."
+
+msgid "Platforma"
+msgstr "Plateforme"
+
+msgid "Platforma premium e pronave në Shqipëri. Agjenci të verifikuara, agjentë profesionistë dhe listime të përditësuara çdo ditë."
+msgstr "La plateforme immobilière premium en Albanie. Agences vérifiées, agents professionnels et annonces mises à jour chaque jour."
+
+msgid "Platforma premium imobiliare"
+msgstr "La plateforme immobilière premium"
+
+msgid "Plotësoni formularin"
+msgstr "Remplissez le formulaire"
+
+msgid "Plotësoni formularin dhe një agjent i licencuar do t'ju kthejë një vlerësim profesional brenda 48 orëve — pa asnjë kosto."
+msgstr "Remplissez le formulaire et un agent agréé vous transmettra une estimation professionnelle sous 48 heures — sans aucun frais."
+
+msgid "Plotësoni formularin dhe një nga agjentët tanë do t'ju kthejë një vlerësim profesional brenda 48 orëve — pa asnjë kosto."
+msgstr "Remplissez le formulaire et l'un de nos agents vous transmettra une estimation professionnelle sous 48 heures — sans aucun frais."
+
+msgid "Politika e Privatësisë"
+msgstr "Politique de confidentialité"
+
+msgid "Portofoli"
+msgstr "Portefeuille"
+
+msgid "Pozicionet"
+msgstr "Postes"
+
+msgid "Pozicionet e hapura"
+msgstr "Postes ouverts"
+
+msgid "Pozicioni"
+msgstr "Poste"
+
+msgid "Prania online"
+msgstr "Présence en ligne"
+
+msgid "Pranoj"
+msgstr "J'accepte"
+
+msgid "Prapa"
+msgstr "Précédent"
+
+msgid "Premium"
+msgstr "Premium"
+
+msgid "Privatësia"
+msgstr "Confidentialité"
+
+msgid "Probleme me hyrjen?"
+msgstr "Problème de connexion ?"
+
+msgid "Profesionalizëm"
+msgstr "Professionnalisme"
+
+msgid "Profesionistë të licencuar që ju shoqërojnë nga kërkimi i parë deri te nënshkrimi i kontratës."
+msgstr "Des professionnels agréés qui vous accompagnent de la première recherche à la signature du contrat."
+
+msgid "Profili"
+msgstr "Profil"
+
+msgid "Profili i agjencisë"
+msgstr "Profil de l'agence"
+
+msgid "Profili im"
+msgstr "Mon profil"
+
+msgid "Profili publik"
+msgstr "Profil public"
+
+msgid "Prona"
+msgstr "Biens"
+
+msgid "Prona %(title)s u listua"
+msgstr "Le bien %(title)s a été publié"
+
+msgid "Prona aktive"
+msgstr "Biens actifs"
+
+msgid "Prona me interes"
+msgstr "Bien concerné"
+
+msgid "Prona me qira"
+msgstr "Biens à louer"
+
+msgid "Prona mund të jetë hequr nga listimi ose linku është i gabuar."
+msgstr "Le bien a peut-être été retiré des annonces ou le lien est incorrect."
+
+msgid "Prona premium"
+msgstr "Biens premium"
+
+msgid "Prona premium në Shqipëri"
+msgstr "Biens premium en Albanie"
+
+msgid "Prona për shitje"
+msgstr "Biens à vendre"
+
+msgid "Prona totale"
+msgstr "Total des biens"
+
+msgid "Prona të listuara"
+msgstr "Biens répertoriés"
+
+msgid "Prona të ngjashme"
+msgstr "Biens similaires"
+
+msgid "Prona të ruajtura"
+msgstr "Biens enregistrés"
+
+msgid "Pronari do të hyjë me email-in e mësipërm te paneli i agjencisë."
+msgstr "Le propriétaire se connectera au panneau de l'agence avec l'e-mail ci-dessus."
+
+msgid "Pronarë agjencie"
+msgstr "Propriétaires d'agence"
+
+msgid "Pronat"
+msgstr "Biens"
+
+msgid "Pronat aktive"
+msgstr "Biens actifs"
+
+msgid "Pronat e agjencisë"
+msgstr "Biens de l'agence"
+
+msgid "Pronat e fundit"
+msgstr "Derniers biens"
+
+msgid "Pronat e këtij agjenti"
+msgstr "Les biens de cet agent"
+
+msgid "Pronat e mia"
+msgstr "Mes biens"
+
+msgid "Pronat e mia të fundit"
+msgstr "Mes derniers biens"
+
+msgid "Pronat premium në një platformë të vetme."
+msgstr "Des biens premium sur une seule plateforme."
+
+msgid "Pronat premium të javës"
+msgstr "Biens premium de la semaine"
+
+msgid "Pronat sipas llojit"
+msgstr "Biens par type"
+
+msgid "Pronat sipas qytetit"
+msgstr "Biens par ville"
+
+msgid "Pronë e hequr"
+msgstr "Bien supprimé"
+
+msgid "Provoni filtra të tjerë ose shtoni listimin e parë të agjencisë."
+msgstr "Essayez d'autres filtres ou ajoutez la première annonce de l'agence."
+
+msgid "Provoni filtra të tjerë ose shtoni listimin tuaj të parë."
+msgstr "Essayez d'autres filtres ou ajoutez votre première annonce."
+
+msgid "Provoni filtra të tjerë për këtë agjenci."
+msgstr "Essayez d'autres filtres pour cette agence."
+
+msgid "Provoni filtra të tjerë."
+msgstr "Essayez d'autres filtres."
+
+msgid "Provoni një emër ose qytet tjetër."
+msgstr "Essayez un autre nom ou une autre ville."
+
+msgid "Provoni një emër tjetër ose hiqni filtrin e specializimit."
+msgstr "Essayez un autre nom ou retirez le filtre de spécialisation."
+
+msgid "Provoni një kategori tjetër ose pastroni kërkimin."
+msgstr "Essayez une autre catégorie ou effacez la recherche."
+
+msgid "Provoni të ndryshoni filtrat, zgjeroni intervalin e çmimit ose kërkoni në një qytet tjetër."
+msgstr "Essayez de modifier les filtres, d'élargir la fourchette de prix ou de chercher dans une autre ville."
+
+msgid "Publikimi"
+msgstr "Publication"
+
+msgid "Publiko"
+msgstr "Publier"
+
+msgid "Publiko pronën"
+msgstr "Publier le bien"
+
+msgid "Publikoni artikullin e parë për blogun e platformës."
+msgstr "Publiez le premier article du blog de la plateforme."
+
+msgid "Publikoni prona, ndiqni kërkesat e klientëve dhe menaxhoni vizitat tuaja."
+msgstr "Publiez des biens, suivez les demandes des clients et gérez vos visites."
+
+msgid "Publikuar"
+msgstr "Publié"
+
+msgid "Puna ime"
+msgstr "Mon travail"
+
+msgid "Punësim"
+msgstr "Emploi"
+
+msgid "Për Qira"
+msgstr "À louer"
+
+msgid "Për agjencitë"
+msgstr "Pour les agences"
+
+msgid "Për pyetje ligjore:"
+msgstr "Pour les questions juridiques :"
+
+msgid "Për t'ju lidhur me agjentin ose agjencinë përgjegjëse për një pronë."
+msgstr "Pour vous mettre en relation avec l'agent ou l'agence responsable d'un bien."
+
+msgid "Për t'ju përgjigjur kërkesave dhe pyetjeve tuaja."
+msgstr "Pour répondre à vos demandes et questions."
+
+msgid "Për t'u arkëtuar"
+msgstr "À encaisser"
+
+msgid "Për të përmirësuar shërbimin dhe përvojën në platformë."
+msgstr "Pour améliorer le service et l'expérience sur la plateforme."
+
+msgid "Për të ruajtur pronat tuaja të preferuara nëse keni një llogari."
+msgstr "Pour enregistrer vos biens favoris si vous avez un compte."
+
+msgid "Për çdo pyetje rreth privatësisë:"
+msgstr "Pour toute question relative à la confidentialité :"
+
+msgid "Përditëso fjalëkalimin"
+msgstr "Mettre à jour le mot de passe"
+
+msgid "Përditësuar"
+msgstr "Mis à jour"
+
+msgid "Përditësuar së fundmi:"
+msgstr "Dernière mise à jour :"
+
+msgid "Përdorim cookies teknike për sesionin, gjuhën e zgjedhur dhe sigurinë (CSRF). Këto janë të domosdoshme për funksionimin e faqes."
+msgstr "Nous utilisons des cookies techniques pour la session, la langue choisie et la sécurité (CSRF). Ils sont indispensables au fonctionnement du site."
+
+msgid "Përdorni email-in e regjistruar të agjencisë suaj."
+msgstr "Utilisez l'e-mail enregistré de votre agence."
+
+msgid "Përdorues"
+msgstr "Utilisateurs"
+
+msgid "Përdoruesi"
+msgstr "Utilisateur"
+
+msgid "Përdoruesit"
+msgstr "Utilisateurs"
+
+msgid "Përdoruesit e platformës"
+msgstr "Utilisateurs de la plateforme"
+
+msgid "Përfunduar"
+msgstr "Terminé"
+
+msgid "Përgjigja"
+msgstr "Réponse"
+
+msgid "Përgjigja e agjentit"
+msgstr "Réponse de l'agent"
+
+msgid "Përgjigja juaj"
+msgstr "Votre réponse"
+
+msgid "Përgjigjet kërkesave të klientëve"
+msgstr "Répond aux demandes des clients"
+
+msgid "Përgjigju"
+msgstr "Répondre"
+
+msgid "Përgjigju kërkesës"
+msgstr "Répondre à la demande"
+
+msgid "Përgjigju me email"
+msgstr "Répondre par e-mail"
+
+msgid "Përgjigjuni kërkesave në kohë reale"
+msgstr "Répondez aux demandes en temps réel"
+
+msgid "Përkushtim"
+msgstr "Engagement"
+
+msgid "Përmbajtja e faqes"
+msgstr "Contenu du site"
+
+msgid "Përmbajtja publike e faqes — jo të dhëna agjencie"
+msgstr "Contenu public du site — pas de données d'agence"
+
+msgid "Përmbledhje"
+msgstr "Aperçu"
+
+msgid "Përmbledhje agjencie"
+msgstr "Aperçu de l'agence"
+
+msgid "Përmbledhje e agjencisë"
+msgstr "Aperçu de l'agence"
+
+msgid "Përpjekjet për akses të paautorizuar në panelet e agjencive."
+msgstr "Les tentatives d'accès non autorisé aux panneaux des agences."
+
+msgid "Përshkrimi"
+msgstr "Description"
+
+msgid "Përshkrimi i shkurtër shfaqet në listë"
+msgstr "La description courte apparaît dans la liste"
+
+msgid "Përshtypja juaj i ndihmon klientët e tjerë të zgjedhin agjentin e duhur."
+msgstr "Votre témoignage aide d'autres clients à choisir le bon agent."
+
+msgid "Përshtypja publikohet pas miratimit nga ekipi ynë."
+msgstr "Le témoignage est publié après validation par notre équipe."
+
+msgid "Përshtypje"
+msgstr "Témoignages"
+
+msgid "Përshtypjet"
+msgstr "Témoignages"
+
+msgid "Përshtypjet e fundit"
+msgstr "Derniers témoignages"
+
+msgid "Përshtypjet e klientëve"
+msgstr "Témoignages des clients"
+
+msgid "Përvoja e tyre me ne"
+msgstr "Leur expérience avec nous"
+
+msgid "Qendra e moderimit"
+msgstr "Centre de modération"
+
+msgid "Qira"
+msgstr "Location"
+
+msgid "Qytet, zonë ose ID listimi"
+msgstr "Ville, quartier ou réf. d'annonce"
+
+msgid "Qytetet kryesore"
+msgstr "Villes principales"
+
+msgid "Qytetet renditen automatikisht sipas numrit të pronave aktive."
+msgstr "Les villes sont classées automatiquement selon le nombre de biens actifs."
+
+msgid "Qyteti"
+msgstr "Ville"
+
+msgid "Raport agjentësh"
+msgstr "Rapport agents"
+
+msgid "Raport financiar"
+msgstr "Rapport financier"
+
+msgid "Raport kërkesash"
+msgstr "Rapport demandes"
+
+msgid "Raport pronash"
+msgstr "Rapport biens"
+
+msgid "Raport vlerësimesh"
+msgstr "Rapport estimations"
+
+msgid "Raporte dhe eksport CSV"
+msgstr "Rapports et export CSV"
+
+msgid "Raporte dhe eksporte CSV"
+msgstr "Rapports et exports CSV"
+
+msgid "Raporte dhe eksporte të plota"
+msgstr "Rapports et exports complets"
+
+msgid "Raporte për agjenci"
+msgstr "Rapports par agence"
+
+msgid "Raportet"
+msgstr "Rapports"
+
+msgid "Raportet e agjencisë"
+msgstr "Rapports de l'agence"
+
+msgid "Raportet e disponueshme"
+msgstr "Rapports disponibles"
+
+msgid "Raportet e platformës"
+msgstr "Rapports de la plateforme"
+
+msgid "Rating"
+msgstr "Note"
+
+msgid "Read-only"
+msgstr "Lecture seule"
+
+msgid "Refuzo"
+msgstr "Refuser"
+
+msgid "Refuzo vizitën"
+msgstr "Refuser la visite"
+
+msgid "Regjistrim agjencie"
+msgstr "Enregistrement d'agence"
+
+msgid "Regjistrimet, listimet dhe kërkesat e reja do të shfaqen këtu në kohë reale."
+msgstr "Les nouvelles inscriptions, annonces et demandes apparaîtront ici en temps réel."
+
+msgid "Regjistro agjenci"
+msgstr "Enregistrer une agence"
+
+msgid "Regjistro një agjenci të re"
+msgstr "Enregistrer une nouvelle agence"
+
+msgid "Regjistrohu"
+msgstr "S'inscrire"
+
+msgid "Regjistrohuni falas"
+msgstr "Inscrivez-vous gratuitement"
+
+msgid "Regjistroni agjencinë e parë për të filluar."
+msgstr "Enregistrez la première agence pour commencer."
+
+msgid "Regjistroni shitjet dhe qiratë për të ndjekur të ardhurat e agjencisë."
+msgstr "Enregistrez les ventes et les locations pour suivre les revenus de l'agence."
+
+msgid "Regjistruar"
+msgstr "Inscrit"
+
+msgid "Renditja"
+msgstr "Trier par"
+
+msgid "Renditja shfaqet sapo agjencitë të kenë prona ose marrëveshje."
+msgstr "Le classement apparaît dès que les agences ont des biens ou des transactions."
+
+msgid "Rezervuar"
+msgstr "Réservé"
+
+msgid "Ridrejtoheni automatikisht te paneli që i përket rolit tuaj."
+msgstr "Vous êtes automatiquement redirigé vers le panneau correspondant à votre rôle."
+
+msgid "Roli"
+msgstr "Rôle"
+
+msgid "Rreth Nesh"
+msgstr "À propos"
+
+msgid "Rreth agjencisë"
+msgstr "À propos de l'agence"
+
+msgid "Rreth nesh"
+msgstr "À propos"
+
+msgid "Rritja e përdoruesve"
+msgstr "Croissance des utilisateurs"
+
+msgid "Rrjetë"
+msgstr "Grille"
+
+msgid "Rruga Myslym Shyri, Nr. 24"
+msgstr "Rue Myslym Shyri, n° 24"
+
+msgid "Ruaj"
+msgstr "Enregistrer"
+
+msgid "Ruaj ndryshimet"
+msgstr "Enregistrer les modifications"
+
+msgid "Ruaj profilin"
+msgstr "Enregistrer le profil"
+
+msgid "Ruaj pronën"
+msgstr "Enregistrer le bien"
+
+msgid "Ruani pronat e preferuara"
+msgstr "Enregistrez vos biens favoris"
+
+msgid "Ruani pronat që ju pëlqejnë."
+msgstr "Enregistrez les biens qui vous plaisent."
+
+msgid "SUPERADMIN"
+msgstr "SUPERADMIN"
+
+msgid "Sa vlen prona juaj?"
+msgstr "Combien vaut votre bien ?"
+
+msgid "Sapo agjencitë të listojnë ose të mbyllin prona, trendi do të shfaqet këtu."
+msgstr "Dès que les agences publieront ou clôtureront des biens, la tendance apparaîtra ici."
+
+msgid "Sapo agjencitë të shtojnë listimet e para, ato do të shfaqen këtu."
+msgstr "Dès que les agences ajouteront leurs premières annonces, elles apparaîtront ici."
+
+msgid "Shfaq te 'Rreth Nesh'"
+msgstr "Afficher sur « À propos »"
+
+msgid "Shfleto pronat"
+msgstr "Parcourir les biens"
+
+msgid "Shfletoni listimet aktive ose kërkoni një vlerësim falas për pronën tuaj."
+msgstr "Parcourez les annonces actives ou demandez une estimation gratuite pour votre bien."
+
+msgid "Shfletoni sipas llojit të pronës"
+msgstr "Parcourir par type de bien"
+
+msgid "Shikim dhe eksport"
+msgstr "Consultation et export"
+
+msgid "Shikime"
+msgstr "Vues"
+
+msgid "Shikime totale"
+msgstr "Total des vues"
+
+msgid "Shiko"
+msgstr "Voir"
+
+msgid "Shiko agjencinë"
+msgstr "Voir l'agence"
+
+msgid "Shiko më shumë"
+msgstr "Voir plus"
+
+msgid "Shiko profilin"
+msgstr "Voir le profil"
+
+msgid "Shiko profilin publik"
+msgstr "Voir le profil public"
+
+msgid "Shiko si listë"
+msgstr "Voir en liste"
+
+msgid "Shiko të gjitha"
+msgstr "Voir tout"
+
+msgid "Shiko të plotë"
+msgstr "Voir en grand"
+
+msgid "Shikoni çdo agjenci, pronë dhe kërkesë në platformë. Të dhënat e agjencive janë gjithnjë vetëm për lexim."
+msgstr "Consultez chaque agence, bien et demande sur la plateforme. Les données des agences sont toujours en lecture seule."
+
+msgid "Shitje"
+msgstr "Vente"
+
+msgid "Shitje / Qira"
+msgstr "Vente / Location"
+
+msgid "Shitje dhe blerje pronash"
+msgstr "Vente et achat de biens"
+
+msgid "Shitje vs Qira"
+msgstr "Vente vs Location"
+
+msgid "Shitur"
+msgstr "Vendu"
+
+msgid "Shkarko"
+msgstr "Télécharger"
+
+msgid "Shpejtësi"
+msgstr "Rapidité"
+
+msgid "Shpërndarja e inventarit shfaqet sapo të publikohet prona e parë."
+msgstr "La répartition du portefeuille apparaît dès la publication du premier bien."
+
+msgid "Shpërndarja sipas kategorive shfaqet pas listimit të parë."
+msgstr "La répartition par catégorie apparaît après la première annonce."
+
+msgid "Shqyrto"
+msgstr "Examiner"
+
+msgid "Shqyrto agjencitë"
+msgstr "Examiner les agences"
+
+msgid "Shqyrtoni CV-të dhe përditësoni statuset."
+msgstr "Examinez les CV et mettez à jour les statuts."
+
+msgid "Shtim / ndryshim / fshirje pronash"
+msgstr "Ajout / modification / suppression de biens"
+
+msgid "Shto agjent"
+msgstr "Ajouter un agent"
+
+msgid "Shto agjent të ri"
+msgstr "Ajouter un nouvel agent"
+
+msgid "Shto klient"
+msgstr "Ajouter un client"
+
+msgid "Shto klient të ri"
+msgstr "Ajouter un nouveau client"
+
+msgid "Shto marrëveshje"
+msgstr "Ajouter une transaction"
+
+msgid "Shto marrëveshje të re"
+msgstr "Ajouter une nouvelle transaction"
+
+msgid "Shto pronë"
+msgstr "Ajouter un bien"
+
+msgid "Shto pronë të re"
+msgstr "Ajouter un nouveau bien"
+
+msgid "Shto takim"
+msgstr "Ajouter un rendez-vous"
+
+msgid "Shto takim të ri"
+msgstr "Ajouter un nouveau rendez-vous"
+
+msgid "Shton dhe përditëson pronat e veta"
+msgstr "Ajoute et met à jour ses propres biens"
+
+msgid "Shtoni agjentin e parë për të filluar publikimin e pronave."
+msgstr "Ajoutez le premier agent pour commencer à publier des biens."
+
+msgid "Shtoni dhe përditësoni listimet tuaja"
+msgstr "Ajoutez et mettez à jour vos annonces"
+
+msgid "Shtoni klientët tuaj për të ndjekur interesimet dhe marrëveshjet."
+msgstr "Ajoutez vos clients pour suivre les intérêts et les transactions."
+
+msgid "Shtoni listimin tuaj të parë dhe do të shfaqet menjëherë në faqen publike."
+msgstr "Ajoutez votre première annonce et elle apparaîtra immédiatement sur le site public."
+
+msgid "Shtëpi"
+msgstr "Maison"
+
+msgid "Shumë kërkesa"
+msgstr "Trop de requêtes"
+
+msgid "Shëndeti i platformës në një pamje të vetme"
+msgstr "L'état de la plateforme en un coup d'œil"
+
+msgid "Shëno si e re"
+msgstr "Marquer comme nouveau"
+
+msgid "Shënoni fotot që doni të fshini dhe ruani ndryshimet."
+msgstr "Cochez les photos à supprimer puis enregistrez les modifications."
+
+msgid "Shërbimet"
+msgstr "Services"
+
+msgid "Si funksionon"
+msgstr "Comment ça marche"
+
+msgid "Si ishte përvoja juaj?"
+msgstr "Comment s'est passée votre expérience ?"
+
+msgid "Sipas llojit"
+msgstr "Par type"
+
+msgid "Sipas llojit të pronës"
+msgstr "Par type de bien"
+
+msgid "Sipas qytetit"
+msgstr "Par ville"
+
+msgid "Sipas statusit"
+msgstr "Par statut"
+
+msgid "Sipërfaqe"
+msgstr "Surface"
+
+msgid "Sipërfaqja (m²)"
+msgstr "Surface (m²)"
+
+msgid "Sipërfaqja mesatare"
+msgstr "Surface moyenne"
+
+msgid "Slug"
+msgstr "Slug"
+
+msgid "Sot"
+msgstr "Aujourd'hui"
+
+msgid "Specializimi"
+msgstr "Spécialisation"
+
+msgid "Statistikat"
+msgstr "Statistiques"
+
+msgid "Statusi"
+msgstr "Statut"
+
+msgid "Statusi 'Draft' nuk publikohet"
+msgstr "Le statut « Brouillon » n'est pas publié"
+
+msgid "Statusi i pronave"
+msgstr "Statut des biens"
+
+msgid "Subjekti"
+msgstr "Objet"
+
+msgid "Sugjerime"
+msgstr "Suggestions"
+
+msgid "SuperAdmin"
+msgstr "SuperAdmin"
+
+msgid "SuperAdmin nuk mund të modifikojë kurrë të dhënat e një agjencie."
+msgstr "Le SuperAdmin ne peut jamais modifier les données d'une agence."
+
+msgid "Ta heqim këtë pronë nga të preferuarat?"
+msgstr "Retirer ce bien des favoris ?"
+
+msgid "Takimet"
+msgstr "Rendez-vous"
+
+msgid "Takimet e sotme"
+msgstr "Rendez-vous du jour"
+
+msgid "Takimi"
+msgstr "Rendez-vous"
+
+msgid "Telefon"
+msgstr "Téléphone"
+
+msgid "Telefono"
+msgstr "Appeler"
+
+msgid "Tiranë"
+msgstr "Tirana"
+
+msgid "Tiranë, Shqipëri"
+msgstr "Tirana, Albanie"
+
+msgid "Titull i qartë dhe konkret"
+msgstr "Un titre clair et concret"
+
+msgid "Titull ose zonë"
+msgstr "Titre ou quartier"
+
+msgid "Titull, zonë ose ID"
+msgstr "Titre, quartier ou réf."
+
+msgid "Tokë"
+msgstr "Terrain"
+
+msgid "Top 8 sipas metrikës së zgjedhur"
+msgstr "Top 8 selon la métrique choisie"
+
+msgid "Trajnime të vazhdueshme"
+msgstr "Formation continue"
+
+msgid "Transaksione"
+msgstr "Transactions"
+
+msgid "Transaksionet"
+msgstr "Transactions"
+
+msgid "Transaksioni"
+msgstr "Transaction"
+
+msgid "Transparencë"
+msgstr "Transparence"
+
+msgid "Të ardhshme"
+msgstr "À venir"
+
+msgid "Të dhëna të agreguara nga të gjitha agjencitë"
+msgstr "Données agrégées de toutes les agences"
+
+msgid "Të dhënat bazë"
+msgstr "Informations de base"
+
+msgid "Të dhënat e agjencisë"
+msgstr "Informations de l'agence"
+
+msgid "Të dhënat e agjentit"
+msgstr "Informations de l'agent"
+
+msgid "Të dhënat e profilit"
+msgstr "Informations du profil"
+
+msgid "Të dhënat e pronës"
+msgstr "Informations du bien"
+
+msgid "Të dhënat personale"
+msgstr "Données personnelles"
+
+msgid "Të dhënat ruhen në serverë të mbrojtur. Aksesi kufizohet sipas rolit: çdo agjenci sheh vetëm të dhënat e veta."
+msgstr "Les données sont stockées sur des serveurs protégés. L'accès est restreint par rôle : chaque agence ne voit que ses propres données."
+
+msgid "Të dhënat tuaja i ndajmë vetëm me agjencinë ose agjentin që lidhet me kërkesën tuaj konkrete. Nuk i shesim dhe nuk i ndajmë të dhënat tuaja për qëllime marketingu me palë të treta."
+msgstr "Nous ne partageons vos données qu'avec l'agence ou l'agent lié à votre demande précise. Nous ne vendons ni ne partageons vos données avec des tiers à des fins marketing."
+
+msgid "Të dhënat tuaja nuk ndahen me palë të treta."
+msgstr "Vos données ne sont pas partagées avec des tiers."
+
+msgid "Të fshihet kjo kategori?"
+msgstr "Supprimer cette catégorie ?"
+
+msgid "Të fshihet kjo kërkesë?"
+msgstr "Supprimer cette demande ?"
+
+msgid "Të fshihet kjo marrëveshje?"
+msgstr "Supprimer cette transaction ?"
+
+msgid "Të fshihet kjo përshtypje?"
+msgstr "Supprimer ce témoignage ?"
+
+msgid "Të fshihet ky artikull?"
+msgstr "Supprimer cet article ?"
+
+msgid "Të fshihet ky klient?"
+msgstr "Supprimer ce client ?"
+
+msgid "Të fshihet ky koment?"
+msgstr "Supprimer ce commentaire ?"
+
+msgid "Të fshihet ky takim?"
+msgstr "Supprimer ce rendez-vous ?"
+
+msgid "Të fshihet përfundimisht kjo pronë?"
+msgstr "Supprimer définitivement ce bien ?"
+
+msgid "Të fshihet përfundimisht ky agjent dhe llogaria e tij?"
+msgstr "Supprimer définitivement cet agent et son compte ?"
+
+msgid "Të fundit"
+msgstr "Derniers"
+
+msgid "Të gjitha"
+msgstr "Tous"
+
+msgid "Të gjitha agjencitë"
+msgstr "Toutes les agences"
+
+msgid "Të gjitha artikujt"
+msgstr "Tous les articles"
+
+msgid "Të gjitha eksportet kufizohen automatikisht te të dhënat e agjencisë suaj."
+msgstr "Tous les exports sont automatiquement limités aux données de votre agence."
+
+msgid "Të gjitha pronat"
+msgstr "Tous les biens"
+
+msgid "Të gjitha pronat në platformë"
+msgstr "Tous les biens de la plateforme"
+
+msgid "Të gjitha raportet"
+msgstr "Tous les rapports"
+
+msgid "Të gjitha rolet"
+msgstr "Tous les rôles"
+
+msgid "Të gjitha shifrat"
+msgstr "Tous les chiffres"
+
+msgid "Të gjitha statuset"
+msgstr "Tous les statuts"
+
+msgid "Të gjitha të drejtat e rezervuara."
+msgstr "Tous droits réservés."
+
+msgid "Të gjithë"
+msgstr "Tous"
+
+msgid "Të gjithë agjentët"
+msgstr "Tous les agents"
+
+msgid "Të ndryshohet statusi i kësaj agjencie?"
+msgstr "Modifier le statut de cette agence ?"
+
+msgid "Të preferuarat"
+msgstr "Favoris"
+
+msgid "Të preferuarat e fundit"
+msgstr "Derniers favoris"
+
+msgid "Të reja"
+msgstr "Nouvelles"
+
+msgid "Të shitura"
+msgstr "Vendus"
+
+msgid "Të shtuara"
+msgstr "Ajoutés"
+
+msgid "Të shtuara, të shitura dhe të dhëna me qira"
+msgstr "Ajoutés, vendus et loués"
+
+msgid "Të tjera nga agjenti"
+msgstr "Autres biens de cet agent"
+
+msgid "Të zgjedhura"
+msgstr "Sélection"
+
+msgid "ValorEstate lidh blerësit, qiramarrësit dhe pronarët me agjenci të verifikuara në të gjithë Shqipërinë."
+msgstr "ValorEstate met en relation acheteurs, locataires et propriétaires avec des agences vérifiées dans toute l'Albanie."
+
+msgid "ValorEstate vepron si platformë ndërlidhëse. Kontratat e shitjes ose qirasë lidhen direkt midis palëve dhe agjencisë përkatëse."
+msgstr "ValorEstate agit comme plateforme d'intermédiation. Les contrats de vente ou de location sont conclus directement entre les parties et l'agence concernée."
+
+msgid "ValorEstate — platforma premium e pronave në Shqipëri. Blini, shisni ose merrni me qira me agjentët tanë."
+msgstr "ValorEstate — la plateforme immobilière premium en Albanie. Achetez, vendez ou louez avec nos agents."
+
+msgid "Vendndodhja"
+msgstr "Emplacement"
+
+msgid "Veprim"
+msgstr "Action"
+
+msgid "Veprime të shpejta"
+msgstr "Actions rapides"
+
+msgid "Vetëm lexim"
+msgstr "Lecture seule"
+
+msgid "Vetëm për administratorët e ValorEstate."
+msgstr "Réservé aux administrateurs de ValorEstate."
+
+msgid "Veçoritë"
+msgstr "Équipements"
+
+msgid "Video"
+msgstr "Vidéo"
+
+msgid "Vilë"
+msgstr "Villa"
+
+msgid "Vizita"
+msgstr "Visites"
+
+msgid "Vizita në pritje"
+msgstr "Visites en attente"
+
+msgid "Vizita totale"
+msgstr "Total des visites"
+
+msgid "Vizita të kërkuara"
+msgstr "Visites demandées"
+
+msgid "Vizitat"
+msgstr "Visites"
+
+msgid "Vizitat e fundit"
+msgstr "Dernières visites"
+
+msgid "Vizitat menaxhohen nga agjenti përgjegjës i çdo prone."
+msgstr "Les visites sont gérées par l'agent responsable de chaque bien."
+
+msgid "Vlera dhe volumi i marrëveshjeve"
+msgstr "Valeur et volume des transactions"
+
+msgid "Vlera e marrëveshjeve"
+msgstr "Valeur des transactions"
+
+msgid "Vlera e transaksioneve"
+msgstr "Valeur des transactions"
+
+msgid "Vlera mesatare"
+msgstr "Valeur moyenne"
+
+msgid "Vlera totale"
+msgstr "Valeur totale"
+
+msgid "Vlera totale e portofolit"
+msgstr "Valeur totale du portefeuille"
+
+msgid "Vlerat mesatare"
+msgstr "Valeurs moyennes"
+
+msgid "Vlerat tona"
+msgstr "Nos valeurs"
+
+msgid "Vlerësim Prone"
+msgstr "Estimation immobilière"
+
+msgid "Vlerësim falas"
+msgstr "Estimation gratuite"
+
+msgid "Vlerësim prone"
+msgstr "Estimation immobilière"
+
+msgid "Vlerësime"
+msgstr "Estimations"
+
+msgid "Vlerësimet"
+msgstr "Estimations"
+
+msgid "Vlerësimi"
+msgstr "Évaluation"
+
+msgid "Vlerëso Pronën"
+msgstr "Estimez votre bien"
+
+msgid "Vlerëso falas"
+msgstr "Estimer gratuitement"
+
+msgid "Vlerëso pronën"
+msgstr "Estimer votre bien"
+
+msgid "Vlerëso tani"
+msgstr "Estimer maintenant"
+
+msgid "Website"
+msgstr "Site web"
+
+msgid "Zbuloni sa vlen prona juaj sot"
+msgstr "Découvrez ce que vaut votre bien aujourd'hui"
+
+msgid "Zgjidhni një periudhë më të gjatë ose prisni regjistrimet e para."
+msgstr "Choisissez une période plus longue ou attendez les premières inscriptions."
+
+msgid "Zgjidhni një pronë nga lista dhe dërgoni kërkesën direkt nga faqja e saj, ose kontaktoni agjentin drejtpërdrejt."
+msgstr "Choisissez un bien dans la liste et envoyez la demande depuis sa page, ou contactez directement l'agent."
+
+msgid "Zona"
+msgstr "Quartier"
+
+msgid "Zona / Lagjja"
+msgstr "Quartier / Voisinage"
+
+msgid "Zyrat tona"
+msgstr "Nos bureaux"
+
+msgid "Zyrë"
+msgstr "Bureau"
+
+msgid "agjenci"
+msgstr "agences"
+
+msgid "agjenci të pezulluara"
+msgstr "agences suspendues"
+
+msgid "agjenci të regjistruara"
+msgstr "agences enregistrées"
+
+msgid "agjentë"
+msgstr "agents"
+
+msgid "aplikime"
+msgstr "candidatures"
+
+msgid "aplikime të reja"
+msgstr "nouvelles candidatures"
+
+msgid "artikuj"
+msgstr "articles"
+
+msgid "dhe"
+msgstr "et"
+
+msgid "filtra aktive"
+msgstr "filtres actifs"
+
+msgid "i negociueshëm"
+msgstr "négociable"
+
+msgid "klientë"
+msgstr "clients"
+
+msgid "komente"
+msgstr "commentaires"
+
+msgid "komente për miratim"
+msgstr "commentaires à approuver"
+
+msgid "kushtet"
+msgstr "les conditions"
+
+msgid "kushtet e përdorimit"
+msgstr "les conditions d'utilisation"
+
+msgid "kërkesa"
+msgstr "demandes"
+
+msgid "kërkesa të dërguara"
+msgstr "demandes envoyées"
+
+msgid "kërkesa të reja"
+msgstr "nouvelles demandes"
+
+msgid "lexime"
+msgstr "lectures"
+
+msgid "listime"
+msgstr "annonces"
+
+msgid "llogari"
+msgstr "comptes"
+
+msgid "marrëveshje"
+msgstr "transactions"
+
+msgid "mesatarja"
+msgstr "moyenne"
+
+msgid "mesazhe"
+msgstr "messages"
+
+msgid "mesazhe të palexuara"
+msgstr "messages non lus"
+
+msgid "muaj"
+msgstr "mois"
+
+msgid "më parë"
+msgstr "auparavant"
+
+msgid "në muaj"
+msgstr "par mois"
+
+msgid "në pritje"
+msgstr "en attente"
+
+msgid "politikën e privatësisë"
+msgstr "la politique de confidentialité"
+
+msgid "privatësinë"
+msgstr "la confidentialité"
+
+msgid "prona"
+msgstr "biens"
+
+msgid "prona aktive"
+msgstr "biens actifs"
+
+msgid "prona në zonën e dukshme"
+msgstr "biens dans la zone visible"
+
+msgid "prona të ruajtura"
+msgstr "biens enregistrés"
+
+msgid "përshtypje"
+msgstr "témoignages"
+
+msgid "përshtypje për miratim"
+msgstr "témoignages à approuver"
+
+msgid "që ju përfaqëson"
+msgstr "qui vous ressemble"
+
+msgid "rezultate"
+msgstr "résultats"
+
+msgid "takime"
+msgstr "rendez-vous"
+
+msgid "takime sot"
+msgstr "rendez-vous aujourd'hui"
+
+msgid "të reja"
+msgstr "nouvelles"
+
+msgid "të shitura"
+msgstr "vendus"
+
+msgid "vetëm lexim"
+msgstr "lecture seule"
+
+msgid "vite eksperiencë"
+msgstr "ans d'expérience"
+
+msgid "vizita në pritje"
+msgstr "visites en attente"
+
+msgid "vlerësime në pritje"
+msgstr "estimations en attente"
+
+msgid "%(n)s të reja në këtë periudhë"
+msgstr "%(n)s nouveaux sur cette période"
+
+msgid "%(n)s € në këtë periudhë"
+msgstr "%(n)s € sur cette période"
+
+msgid "Çdo agjenci kalon nëpër verifikim përpara se të publikojë."
+msgstr "Chaque agence est vérifiée avant de publier."
+
+msgid "Çdo agjenci verifikohet përpara se të publikojë. Çdo listim ka një ID unike, një agjent përgjegjës dhe të dhëna të plota — pa surpriza."
+msgstr "Chaque agence est vérifiée avant de publier. Chaque annonce a une référence unique, un agent responsable et des données complètes — sans surprises."
+
+msgid "Çdo kategori përditësohet automatikisht nga listimet aktive të agjencive tona."
+msgstr "Chaque catégorie est mise à jour automatiquement à partir des annonces actives de nos agences."
+
+msgid "Çdo llogari ka akses vetëm te të dhënat e veta."
+msgstr "Chaque compte n'a accès qu'à ses propres données."
+
+msgid "Çfarë mund të bëjë agjenti"
+msgstr "Ce que l'agent peut faire"
+
+msgid "Çfarë na bën ndryshe"
+msgstr "Ce qui nous distingue"
+
+msgid "Çfarë ofrojmë"
+msgstr "Ce que nous offrons"
+
+msgid "Çfarë thonë klientët tanë"
+msgstr "Ce que disent nos clients"
+
+msgid "Çmim i negociueshëm"
+msgstr "Prix négociable"
+
+msgid "Çmimi"
+msgstr "Prix"
+
+msgid "Çmimi (€)"
+msgstr "Prix (€)"
+
+msgid "Çmimi i pritur"
+msgstr "Prix attendu"
+
+msgid "Çmimi max (€)"
+msgstr "Prix max (€)"
+
+msgid "Çmimi mesatar"
+msgstr "Prix moyen"
+
+msgid "Çmimi, sipërfaqja dhe agjenti përgjegjës janë gjithnjë të dukshme. Asnjë kosto e fshehur."
+msgstr "Le prix, la surface et l'agent responsable sont toujours visibles. Aucun frais caché."
+
+msgid "— Pa agjent —"
+msgstr "— Aucun agent —"
+
+msgid "%(counter)s pronë përputhet me kërkimin tuaj."
+msgid_plural "%(counter)s prona përputhen me kërkimin tuaj."
+msgstr[0] "%(counter)s bien correspond à votre recherche."
+msgstr[1] "%(counter)s biens correspondent à votre recherche."
+

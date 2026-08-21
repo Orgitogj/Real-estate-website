@@ -1,0 +1,66 @@
+{% extends "base/dashboard.html" %}
+{% load i18n %}
+
+{% block sidebar_role %}{% trans "SuperAdmin" %}{% endblock %}
+{% block role_label %}{% trans "SuperAdmin" %}{% endblock %}
+{% block logout_url %}{% url 'superadmin:logout' %}{% endblock %}
+
+{% block user_menu %}
+  <a href="/admin/" class="dropdown__item"><i class="fas fa-database"></i>{% trans "Django Admin" %}</a>
+  <a href="{% url 'home' %}" class="dropdown__item"><i class="fas fa-house"></i>{% trans "Faqja publike" %}</a>
+{% endblock %}
+
+{% block sidebar_nav %}
+  <span class="dash-sidebar__group">{% trans "Platforma" %}</span>
+  <a href="{% url 'superadmin:dashboard' %}" class="dash-nav-link {% if section == 'dashboard' %}is-active{% endif %}">
+    <i class="fas fa-gauge-high"></i>{% trans "Dashboard" %}
+  </a>
+  <a href="{% url 'superadmin:agencies' %}" class="dash-nav-link {% if section == 'agencies' %}is-active{% endif %}">
+    <i class="fas fa-building-user"></i>{% trans "Agjencitë" %}
+  </a>
+  <a href="{% url 'superadmin:properties' %}" class="dash-nav-link {% if section == 'properties' %}is-active{% endif %}">
+    <i class="fas fa-building"></i>{% trans "Pronat" %}
+  </a>
+  <a href="{% url 'superadmin:agents' %}" class="dash-nav-link {% if section == 'agents' %}is-active{% endif %}">
+    <i class="fas fa-user-tie"></i>{% trans "Agjentët" %}
+  </a>
+  <a href="{% url 'superadmin:leads' %}" class="dash-nav-link {% if section == 'leads' %}is-active{% endif %}">
+    <i class="fas fa-inbox"></i>{% trans "Kërkesat" %}
+  </a>
+  <a href="{% url 'superadmin:users' %}" class="dash-nav-link {% if section == 'users' %}is-active{% endif %}">
+    <i class="fas fa-users"></i>{% trans "Përdoruesit" %}
+  </a>
+  <a href="{% url 'superadmin:reports' %}" class="dash-nav-link {% if section == 'reports' %}is-active{% endif %}">
+    <i class="fas fa-chart-column"></i>{% trans "Raportet" %}
+  </a>
+
+  <details class="dash-nav-details" id="nav-content"
+           {% if section|in_csv:"site,messages,testimonials,comments,applications,site_valuations,blog" %}open{% endif %}
+           data-nav-group="content">
+    <summary class="dash-nav-group">
+      <span>{% trans "Përmbajtja e faqes" %}</span>
+      <i class="fas fa-chevron-down dash-nav-group__caret" aria-hidden="true"></i>
+    </summary>
+
+    <div class="dash-nav-sub">
+      <a href="{% url 'superadmin:messages' %}" class="dash-nav-link {% if section == 'messages' %}is-active{% endif %}">
+        <i class="fas fa-envelope"></i>{% trans "Mesazhet" %}
+      </a>
+      <a href="{% url 'superadmin:testimonials' %}" class="dash-nav-link {% if section == 'testimonials' %}is-active{% endif %}">
+        <i class="fas fa-star"></i>{% trans "Përshtypjet" %}
+      </a>
+      <a href="{% url 'superadmin:comments' %}" class="dash-nav-link {% if section == 'comments' %}is-active{% endif %}">
+        <i class="fas fa-comments"></i>{% trans "Komentet" %}
+      </a>
+      <a href="{% url 'superadmin:applications' %}" class="dash-nav-link {% if section == 'applications' %}is-active{% endif %}">
+        <i class="fas fa-briefcase"></i>{% trans "Aplikimet" %}
+      </a>
+      <a href="{% url 'superadmin:valuations' %}" class="dash-nav-link {% if section == 'site_valuations' %}is-active{% endif %}">
+        <i class="fas fa-scale-balanced"></i>{% trans "Vlerësimet" %}
+      </a>
+      <a href="{% url 'superadmin:blog_posts' %}" class="dash-nav-link {% if section == 'blog' %}is-active{% endif %}">
+        <i class="fas fa-newspaper"></i>{% trans "Blogu" %}
+      </a>
+    </div>
+  </details>
+{% endblock %}

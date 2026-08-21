@@ -1,0 +1,67 @@
+{% load i18n %}
+<form method="get" class="card card--pad mb-4">
+  <div class="form-grid">
+    <div class="field">
+      <label class="field__label" for="df-q">{% trans "Kërko" %}</label>
+      <div class="field__control field__control--icon">
+        <i class="fas fa-magnifying-glass field__icon"></i>
+        <input type="search" id="df-q" name="q" class="input" value="{{ filters.q|default:'' }}"
+               placeholder="{% trans 'Titull, zonë ose ID' %}">
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field__label" for="df-type">{% trans "Lloji" %}</label>
+      <select id="df-type" name="type" class="input select">
+        <option value="">{% trans "Të gjitha" %}</option>
+        {% for value, label in facets.types %}
+          <option value="{{ value }}" {% if filters.type == value %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="field">
+      <label class="field__label" for="df-transaction">{% trans "Shitje / Qira" %}</label>
+      <select id="df-transaction" name="transaction" class="input select">
+        <option value="">{% trans "Të gjitha" %}</option>
+        {% for value, label in facets.transactions %}
+          <option value="{{ value }}" {% if filters.transaction == value %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="field">
+      <label class="field__label" for="df-status">{% trans "Statusi" %}</label>
+      <select id="df-status" name="status" class="input select">
+        <option value="">{% trans "Të gjitha" %}</option>
+        {% for value, label in facets.statuses %}
+          <option value="{{ value }}" {% if filters.status == value %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="field">
+      <label class="field__label" for="df-city">{% trans "Qyteti" %}</label>
+      <select id="df-city" name="city" class="input select">
+        <option value="">{% trans "Të gjitha" %}</option>
+        {% for city in facets.cities %}
+          <option value="{{ city }}" {% if filters.city == city %}selected{% endif %}>{{ city }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="field">
+      <label class="field__label" for="df-sort">{% trans "Renditja" %}</label>
+      <select id="df-sort" name="sort" class="input select">
+        {% for value, label in facets.sorts %}
+          <option value="{{ value }}" {% if filters.sort == value %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+    </div>
+  </div>
+
+  <div class="btn-group mt-4">
+    <button type="submit" class="btn btn--primary btn--sm"><i class="fas fa-filter"></i> {% trans "Filtro" %}</button>
+    <button type="button" class="btn btn--ghost btn--sm" data-filter-reset><i class="fas fa-rotate-left"></i> {% trans "Pastro" %}</button>
+  </div>
+</form>

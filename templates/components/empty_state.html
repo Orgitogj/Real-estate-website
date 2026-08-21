@@ -1,0 +1,8 @@
+<div class="empty-state">
+  <span class="empty-state__icon"><i class="fas {{ icon }}"></i></span>
+  <p class="empty-state__title">{{ title }}</p>
+  {% if message %}<p class="empty-state__text">{{ message }}</p>{% endif %}
+  {% if action_url and action_label %}
+    <a href="{{ action_url }}" class="btn btn--primary btn--sm mt-2">{{ action_label }}</a>
+  {% endif %}
+</div>

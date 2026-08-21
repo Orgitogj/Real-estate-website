@@ -1,0 +1,13 @@
+{% load i18n %}
+{% if is_readonly %}
+<div class="readonly-banner">
+  <span class="readonly-banner__icon"><i class="fas fa-lock"></i></span>
+  <div>
+    <div class="readonly-banner__title">{% trans "Modaliteti Read-Only" %}</div>
+    <p class="readonly-banner__text">
+      {% blocktrans with name=agency.name %}Jeni i identifikuar si SuperAdmin dhe po shikoni të dhënat e agjencisë "{{ name }}". Leximi, kërkimi, filtrimi dhe eksporti janë të lejuara — çdo ndryshim është i bllokuar nga serveri.{% endblocktrans %}
+    </p>
+  </div>
+  <span class="readonly-badge" style="margin-left:auto"><i class="fas fa-eye"></i>{% trans "Vetëm lexim" %}</span>
+</div>
+{% endif %}

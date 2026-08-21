@@ -1,0 +1,25 @@
+{% extends "superadmin/agency/_base.html" %}
+{% load i18n %}
+
+{% block title %}{{ agency.name }} — {% trans "Pronat" %}{% endblock %}
+{% block page_title %}{% trans "Pronat e agjencisë" %}{% endblock %}
+
+{% block workspace %}
+
+<div class="table-toolbar">
+  <span class="table-count"><strong>{{ total }}</strong> {% trans "prona" %}</span>
+  <a href="{% url 'superadmin:agency_export' agency.pk 'properties' %}" class="btn btn--outline btn--sm">
+    <i class="fas fa-file-csv"></i> {% trans "Eksporto CSV" %}
+  </a>
+</div>
+
+{% include "components/dashboard_filters.html" %}
+
+{% if properties %}
+  {% include "components/property_table.html" with properties=properties show_agent=True edit_url_name='agency:property_edit' delete_url_name='agency:property_delete' access=access %}
+  {% include "components/pagination.html" with page_obj=page_obj %}
+{% else %}
+  {% empty_state title=_("Asnjë pronë nuk u gjet") message=_("Provoni filtra të tjerë për këtë agjenci.") icon="fa-building" %}
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,78 @@
+{% extends "superadmin/agency/_base.html" %}
+{% load i18n %}
+
+{% block title %}{{ agency.name }} — {% trans "Agjentët" %}{% endblock %}
+{% block page_title %}{% trans "Agjentët e agjencisë" %}{% endblock %}
+
+{% block workspace %}
+
+<form method="get" class="table-toolbar">
+  <div class="table-toolbar__search">
+    <input type="search" name="q" class="input" value="{{ q }}" placeholder="{% trans 'Kërko agjent…' %}" data-search-input>
+  </div>
+  <div class="table-toolbar__filters">
+    <span class="table-count"><strong>{{ total }}</strong> {% trans "agjentë" %}</span>
+    <a href="{% url 'superadmin:agency_export' agency.pk 'agents' %}" class="btn btn--outline btn--sm">
+      <i class="fas fa-file-csv"></i> {% trans "Eksporto" %}
+    </a>
+  </div>
+</form>
+
+{% if agents %}
+  <div class="table-wrap">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>{% trans "Agjenti" %}</th>
+          <th>{% trans "Kontakti" %}</th>
+          <th>{% trans "Prona aktive" %}</th>
+          <th>{% trans "Kërkesa" %}</th>
+          <th>{% trans "Marrëveshje" %}</th>
+          <th>{% trans "Statusi" %}</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for agent in agents %}
+          <tr>
+            <td>
+              <div class="table__primary">
+                {% if agent.photo %}
+                  <img src="{{ agent.photo.url }}" alt="" class="avatar avatar--sm">
+                {% else %}
+                  <span class="avatar avatar--sm">{{ agent.full_name|initials }}</span>
+                {% endif %}
+                <div>
+                  <a href="{% url 'agent_detail' agent.pk %}" class="table__name" target="_blank" rel="noopener">{{ agent.full_name }}</a>
+                  <span class="table__sub">{{ agent.role }}</span>
+                </div>
+              </div>
+            </td>
+            <td>
+              <span class="table__sub" style="display:block">{{ agent.email }}</span>
+              <span class="table__sub">{{ agent.phone }}</span>
+            </td>
+            <td style="font-weight:600">{{ agent.active_props }}</td>
+            <td class="table__sub">{{ agent.total_leads }}</td>
+            <td class="table__sub">{{ agent.total_deals }}</td>
+            <td>
+              <span class="badge badge--{% if agent.is_active %}success{% else %}muted{% endif %}">
+                {% if agent.is_active %}{% trans "Aktiv" %}{% else %}{% trans "Joaktiv" %}{% endif %}
+              </span>
+            </td>
+            <td class="table__actions">
+              <span class="icon-btn read-only-action" title="{% trans 'Vetëm lexim' %}" aria-disabled="true"><i class="fas fa-pen"></i></span>
+              <span class="icon-btn read-only-action" title="{% trans 'Vetëm lexim' %}" aria-disabled="true"><i class="fas fa-trash"></i></span>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  {% include "components/pagination.html" with page_obj=page_obj %}
+{% else %}
+  {% empty_state title=_("Asnjë agjent") message=_("Kjo agjenci nuk ka regjistruar ende agjentë.") icon="fa-user-tie" %}
+{% endif %}
+
+{% endblock %}

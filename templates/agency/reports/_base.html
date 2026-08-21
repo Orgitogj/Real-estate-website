@@ -1,0 +1,20 @@
+{% extends "agency/_base.html" %}
+{% load i18n %}
+
+{% block page_sub %}<p class="dash-header__sub">{{ agency.name }}</p>{% endblock %}
+
+{% block header_actions %}
+  <a href="{% url 'agency:reports' %}" class="btn btn--outline btn--sm"><i class="fas fa-arrow-left"></i> {% trans "Të gjitha raportet" %}</a>
+{% endblock %}
+
+{% block content %}
+  {% include "components/readonly_banner.html" %}
+
+  <div class="dash-tabs">
+    {% for key, label in reports %}
+      <a href="{% url 'agency:report_detail' key %}" class="dash-tab {% if report_key == key %}is-active{% endif %}">{{ label }}</a>
+    {% endfor %}
+  </div>
+
+  {% block report %}{% endblock %}
+{% endblock %}

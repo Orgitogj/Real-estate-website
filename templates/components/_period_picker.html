@@ -1,0 +1,13 @@
+{% load i18n %}
+<div class="dash-toolbar">
+  <nav class="period-picker" aria-label="{% trans 'Periudha' %}">
+    {% for key, label, days in periods %}
+      <a href="?period={{ key }}"
+         class="period-picker__item {% if period.key == key %}is-active{% endif %}">{{ label }}</a>
+    {% endfor %}
+  </nav>
+  <span class="text-muted" style="font-size:var(--fs-xs)">
+    <i class="far fa-calendar"></i>
+    {{ period.start|date:"d/m/Y" }} — {{ period.end|date:"d/m/Y" }}
+  </span>
+</div>

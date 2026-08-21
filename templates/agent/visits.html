@@ -1,0 +1,117 @@
+{% extends "agent/_base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Vizitat" %} — ValorEstate{% endblock %}
+{% block page_title %}{% trans "Kërkesat për vizitë" %}{% endblock %}
+{% block page_sub %}<p class="dash-header__sub">{{ total }} {% trans "kërkesa" %}</p>{% endblock %}
+
+{% block content %}
+
+<form method="get" class="table-toolbar">
+  <div class="table-toolbar__filters">
+    <select name="status" class="input select" data-inline-select style="min-width:200px">
+      <option value="">{% trans "Të gjitha statuset" %}</option>
+      {% for value, label in statuses %}
+        <option value="{{ value }}" {% if active_status == value %}selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <span class="table-count"><strong>{{ total }}</strong> {% trans "rezultate" %}</span>
+</form>
+
+{% if visits %}
+  <div class="table-wrap">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>{% trans "Klienti" %}</th>
+          <th>{% trans "Prona" %}</th>
+          <th>{% trans "Data e kërkuar" %}</th>
+          <th>{% trans "Statusi" %}</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for visit in visits %}
+          <tr>
+            <td>
+              <div class="table__primary">
+                <span class="avatar avatar--sm">{{ visit.name|initials }}</span>
+                <div>
+                  <span class="table__name">{{ visit.name }}</span>
+                  <span class="table__sub">{{ visit.phone }}{% if visit.email %} · {{ visit.email }}{% endif %}</span>
+                </div>
+              </div>
+            </td>
+            <td><a href="{{ visit.property.get_absolute_url }}" class="table__sub">{{ visit.property.title|truncatechars:36 }}</a></td>
+            <td>{{ visit.visit_date|default:"—" }}</td>
+            <td><span class="badge badge--{{ visit.status|status_tone }}">{{ visit.get_status_display }}</span></td>
+            <td class="table__actions">
+              {% if visit.status == 'pending' %}
+                <button type="button" class="btn btn--primary btn--xs"
+                        data-modal-open="visit-modal"
+                        data-action="{% url 'agent:visit_action' visit.pk 'confirm' %}"
+                        data-fillclient="{{ visit.name }}"
+                        data-filltitle="{% trans 'Konfirmo vizitën' %}">
+                  <i class="fas fa-check"></i> {% trans "Konfirmo" %}
+                </button>
+                <button type="button" class="btn btn--danger btn--xs"
+                        data-modal-open="visit-modal"
+                        data-action="{% url 'agent:visit_action' visit.pk 'reject' %}"
+                        data-fillclient="{{ visit.name }}"
+                        data-filltitle="{% trans 'Refuzo vizitën' %}">
+                  <i class="fas fa-xmark"></i> {% trans "Refuzo" %}
+                </button>
+              {% else %}
+                <span class="text-muted" style="font-size:var(--fs-xs)">{{ visit.replied_at|date:"d/m/Y H:i" }}</span>
+              {% endif %}
+            </td>
+          </tr>
+          {% if visit.reply %}
+            <tr>
+              <td colspan="5" style="background:var(--gold-soft)">
+                <strong style="font-size:var(--fs-xs);text-transform:uppercase;letter-spacing:.08em;color:var(--gold-dark)">
+                  <i class="fas fa-reply"></i> {% trans "Përgjigja juaj" %}
+                </strong>
+                <p style="font-size:var(--fs-sm);margin-top:6px">{{ visit.reply|linebreaksbr }}</p>
+              </td>
+            </tr>
+          {% endif %}
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  {% include "components/pagination.html" with page_obj=page_obj %}
+{% else %}
+  {% empty_state title=_("Asnjë kërkesë për vizitë") message=_("Kur një klient kërkon një vizitë, do të shfaqet këtu.") icon="fa-calendar-check" %}
+{% endif %}
+
+<div class="modal-overlay" id="visit-modal">
+  <div class="modal">
+    <div class="modal__head">
+      <span class="modal__title" data-slot="title">{% trans "Përgjigju kërkesës" %}</span>
+      <button type="button" class="modal__close" data-modal-close><i class="fas fa-xmark"></i></button>
+    </div>
+    <form method="post" action="">
+      {% csrf_token %}
+      <div class="modal__body">
+        <div class="field">
+          <span class="field__label">{% trans "Klienti" %}</span>
+          <p data-slot="client" style="font-weight:600"></p>
+        </div>
+        <div class="field">
+          <label class="field__label" for="visit-reply">{% trans "Mesazhi (opsional)" %}</label>
+          <textarea name="reply" id="visit-reply" rows="5" class="input textarea"
+                    placeholder="{% trans 'Nëse e lini bosh, dërgohet një mesazh standard.' %}"></textarea>
+        </div>
+      </div>
+      <div class="modal__foot">
+        <button type="button" class="btn btn--ghost" data-modal-close>{% trans "Anulo" %}</button>
+        <button type="submit" class="btn btn--primary"><i class="fas fa-paper-plane"></i> {% trans "Dërgo" %}</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,156 @@
+{% extends "base/public.html" %}
+{% load static i18n %}
+
+{% block title %}{% trans "Rreth Nesh" %} — ValorEstate{% endblock %}
+
+{% block content %}
+
+<section class="page-header">
+  <div class="container page-header__inner">
+    <nav class="breadcrumbs">
+      <a href="{% url 'home' %}">{% trans "Kryefaqja" %}</a>
+      <span class="breadcrumbs__sep">/</span>
+      <span>{% trans "Rreth Nesh" %}</span>
+    </nav>
+    <h1>{% trans "Ndërtojmë besim në tregun e pronave" %}</h1>
+    <p class="page-header__lead">{% trans "ValorEstate lidh blerësit, qiramarrësit dhe pronarët me agjenci të verifikuara në të gjithë Shqipërinë." %}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="about-hero">
+      <div>
+        <span class="eyebrow">{% trans "Historia jonë" %}</span>
+        <h2 class="mb-4">{% trans "Nga një zyrë e vetme te platforma kombëtare" %}</h2>
+        <div class="prose text-muted">
+          <p>{% trans "Filluam si një agjenci e vogël në Tiranë me një ide të thjeshtë: tregu i pronave meriton transparencë. Sot ValorEstate është platforma ku agjencitë menaxhojnë listimet e tyre dhe klientët gjejnë pronën e duhur pa humbur kohë." %}</p>
+          <p>{% trans "Çdo agjenci verifikohet përpara se të publikojë. Çdo listim ka një ID unike, një agjent përgjegjës dhe të dhëna të plota — pa surpriza." %}</p>
+        </div>
+        <div class="btn-group mt-5">
+          <a href="{% url 'property_list' %}" class="btn btn--primary"><i class="fas fa-building"></i> {% trans "Shfleto pronat" %}</a>
+          <a href="{% url 'contact' %}" class="btn btn--outline">{% trans "Na kontaktoni" %}</a>
+        </div>
+      </div>
+      <div class="about-hero__media">
+        <img src="{% static 'properties/img/about-office.jpg' %}" alt="{% trans 'Zyrat tona' %}">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--dark">
+  <div class="container">
+    <div class="grid grid--4 text-center">
+      <div>
+        <div class="hero__stat-value">{{ stats.properties_total }}</div>
+        <div class="hero__stat-label">{% trans "Prona të listuara" %}</div>
+      </div>
+      <div>
+        <div class="hero__stat-value">{{ stats.agencies_active }}</div>
+        <div class="hero__stat-label">{% trans "Agjenci partnere" %}</div>
+      </div>
+      <div>
+        <div class="hero__stat-value">{{ stats.agents_active }}</div>
+        <div class="hero__stat-label">{% trans "Agjentë aktivë" %}</div>
+      </div>
+      <div>
+        <div class="hero__stat-value">{{ stats.users_total }}</div>
+        <div class="hero__stat-label">{% trans "Përdorues" %}</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt">
+  <div class="container">
+    <div class="section-head section-head--center">
+      <span class="eyebrow">{% trans "Vlerat tona" %}</span>
+      <h2 class="section-head__title">{% trans "Çfarë na bën ndryshe" %}</h2>
+    </div>
+
+    <div class="value-grid">
+      <div class="value-item">
+        <span class="value-item__icon"><i class="fas fa-shield-halved"></i></span>
+        <span class="value-item__title">{% trans "Transparencë" %}</span>
+        <p class="value-item__text">{% trans "Çmimi, sipërfaqja dhe agjenti përgjegjës janë gjithnjë të dukshme. Asnjë kosto e fshehur." %}</p>
+      </div>
+      <div class="value-item">
+        <span class="value-item__icon"><i class="fas fa-user-check"></i></span>
+        <span class="value-item__title">{% trans "Profesionalizëm" %}</span>
+        <p class="value-item__text">{% trans "Agjentët tanë janë të licencuar dhe trajnohen vazhdimisht për tregun lokal." %}</p>
+      </div>
+      <div class="value-item">
+        <span class="value-item__icon"><i class="fas fa-bolt"></i></span>
+        <span class="value-item__title">{% trans "Shpejtësi" %}</span>
+        <p class="value-item__text">{% trans "Kërkimi filtron direkt në bazën e të dhënave — rezultate të sakta në sekonda." %}</p>
+      </div>
+      <div class="value-item">
+        <span class="value-item__icon"><i class="fas fa-handshake"></i></span>
+        <span class="value-item__title">{% trans "Përkushtim" %}</span>
+        <p class="value-item__text">{% trans "Ju shoqërojmë nga vizita e parë deri te nënshkrimi i kontratës." %}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% if team %}
+<section class="section">
+  <div class="container">
+    <div class="section-head section-head--split">
+      <div>
+        <span class="eyebrow">{% trans "Ekipi" %}</span>
+        <h2 class="section-head__title">{% trans "Njihuni me agjentët tanë" %}</h2>
+      </div>
+      <a href="{% url 'agent_list' %}" class="btn btn--outline btn--sm">{% trans "Të gjithë" %} <i class="fas fa-arrow-right"></i></a>
+    </div>
+    <div class="grid grid--4">
+      {% for agent in team %}{% agent_card agent %}{% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if testimonials %}
+<section class="section section--alt">
+  <div class="container">
+    <div class="section-head section-head--center">
+      <span class="eyebrow">{% trans "Klientët" %}</span>
+      <h2 class="section-head__title">{% trans "Përvoja e tyre me ne" %}</h2>
+    </div>
+    <div class="grid grid--2">
+      {% for item in testimonials %}
+        <article class="testimonial-card">
+          <div class="rating">
+            {% for _ in item.stars_range %}<i class="fas fa-star"></i>{% endfor %}
+            {% for _ in item.empty_stars_range %}<i class="far fa-star rating__empty"></i>{% endfor %}
+          </div>
+          <p class="testimonial-card__quote">“{{ item.preview }}”</p>
+          <div class="testimonial-card__author">
+            <span class="avatar avatar--sm">{{ item.client_name|initials }}</span>
+            <div>
+              <div class="testimonial-card__name">{{ item.client_name }}</div>
+              <div class="testimonial-card__meta">{{ item.client_city|default:"—" }}</div>
+            </div>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="cta-band">
+  <div class="container cta-band__inner">
+    <div>
+      <h2 class="cta-band__title">{% trans "Gati për hapin tjetër?" %}</h2>
+      <p class="cta-band__text">{% trans "Shfletoni listimet aktive ose kërkoni një vlerësim falas për pronën tuaj." %}</p>
+    </div>
+    <div class="btn-group">
+      <a href="{% url 'property_list' %}" class="btn btn--primary btn--lg">{% trans "Shfleto pronat" %}</a>
+      <a href="{% url 'careers' %}" class="btn btn--outline" style="color:#fff;border-color:rgba(255,255,255,.3)">{% trans "Bashkohu me ne" %}</a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

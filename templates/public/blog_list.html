@@ -1,0 +1,102 @@
+{% extends "base/public.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Blog & Lajme" %} — ValorEstate{% endblock %}
+
+{% block content %}
+
+<section class="page-header">
+  <div class="container page-header__inner">
+    <nav class="breadcrumbs">
+      <a href="{% url 'home' %}">{% trans "Kryefaqja" %}</a>
+      <span class="breadcrumbs__sep">/</span>
+      <span>{% trans "Blog" %}</span>
+      {% if category %}<span class="breadcrumbs__sep">/</span><span>{{ category.name }}</span>{% endif %}
+    </nav>
+    <h1>{% if category %}{{ category.name }}{% else %}{% trans "Blog & Lajme" %}{% endif %}</h1>
+    <p class="page-header__lead">{% trans "Analiza tregu, këshilla për blerës dhe risi nga bota e pronave." %}</p>
+  </div>
+</section>
+
+<section class="section section--sm">
+  <div class="container">
+    <div class="split">
+
+      <div class="flex flex-col gap-5">
+        <div class="results-bar" style="padding-top:0">
+          <div class="results-bar__count"><strong>{{ total }}</strong> {% trans "artikuj" %}</div>
+        </div>
+
+        {% if page_obj.object_list %}
+          <div class="grid grid--2">
+            {% for post in page_obj.object_list %}
+              <a href="{{ post.get_absolute_url }}" class="post-card">
+                <div class="post-card__media">
+                  {% if post.image %}
+                    <img src="{{ post.image.url }}" alt="{{ post.title }}" loading="lazy">
+                  {% else %}
+                    <div class="property-card__placeholder" style="background:var(--primary-light)"><i class="fas fa-newspaper"></i></div>
+                  {% endif %}
+                </div>
+                <div class="post-card__body">
+                  {% if post.category %}<span class="badge badge--muted">{{ post.category.name }}</span>{% endif %}
+                  <span class="post-card__title clamp-2">{{ post.title }}</span>
+                  <p class="text-muted clamp-3" style="font-size:var(--fs-sm)">{{ post.excerpt }}</p>
+                  <div class="post-card__meta">
+                    <span><i class="far fa-calendar"></i> {{ post.created_at|date:"d/m/Y" }}</span>
+                    {% if post.author %}<span><i class="far fa-user"></i> {{ post.author.full_name }}</span>{% endif %}
+                    <span><i class="far fa-eye"></i> {{ post.views }}</span>
+                  </div>
+                </div>
+              </a>
+            {% endfor %}
+          </div>
+
+          {% include "components/pagination.html" with page_obj=page_obj %}
+        {% else %}
+          {% empty_state title=_("Asnjë artikull nuk u gjet") message=_("Provoni një kategori tjetër ose pastroni kërkimin.") icon="fa-newspaper" %}
+        {% endif %}
+      </div>
+
+      <aside class="flex flex-col gap-4 sticky-aside">
+        <div class="card card--pad">
+          <h3 class="card__title mb-4"><i class="fas fa-magnifying-glass"></i> {% trans "Kërko" %}</h3>
+          <form method="get" action="{% url 'blog' %}" class="flex gap-2">
+            <input type="search" name="q" class="input" value="{{ q }}" placeholder="{% trans 'Fjalë kyçe…' %}">
+            <button type="submit" class="btn btn--primary btn--icon"><i class="fas fa-magnifying-glass"></i></button>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card__head"><span class="card__title"><i class="fas fa-folder"></i> {% trans "Kategoritë" %}</span></div>
+          <div class="mini-list">
+            <a href="{% url 'blog' %}" class="mini-list__item">
+              <div class="mini-list__body"><div class="mini-list__title">{% trans "Të gjitha" %}</div></div>
+            </a>
+            {% for cat in categories %}
+              <a href="{% url 'blog_category' cat.slug %}" class="mini-list__item">
+                <div class="mini-list__body">
+                  <div class="mini-list__title" {% if active_cat == cat.slug %}style="color:var(--gold-dark)"{% endif %}>{{ cat.name }}</div>
+                </div>
+                <i class="fas fa-chevron-right" style="color:var(--muted-light);font-size:11px"></i>
+              </a>
+            {% empty %}
+              <div class="mini-list__item"><span class="text-muted" style="font-size:var(--fs-sm)">{% trans "Asnjë kategori" %}</span></div>
+            {% endfor %}
+          </div>
+        </div>
+
+        <div class="card card--pad" style="background:var(--primary);color:#fff">
+          <h3 style="color:#fff;font-family:var(--font-body);font-size:var(--fs-md)">{% trans "Keni një pronë për shitje?" %}</h3>
+          <p style="color:rgba(255,255,255,.68);font-size:var(--fs-sm);margin:var(--space-3) 0 var(--space-4)">
+            {% trans "Merrni një vlerësim falas brenda 48 orëve." %}
+          </p>
+          <a href="{% url 'valuation' %}" class="btn btn--primary btn--block btn--sm">{% trans "Vlerëso tani" %}</a>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+</section>
+
+{% endblock %}

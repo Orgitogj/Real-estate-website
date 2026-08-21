@@ -1,0 +1,53 @@
+{% extends "agency/reports/_base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Raport agjentësh" %} — ValorEstate{% endblock %}
+{% block page_title %}{% trans "Raport agjentësh" %}{% endblock %}
+
+{% block report %}
+
+<div class="stat-row">
+  {% stat_card _("Agjentë totalë") report.total "fa-user-tie" "default" %}
+  {% stat_card _("Aktivë") report.active "fa-circle-check" "success" %}
+</div>
+
+<div class="card">
+  <div class="card__head">
+    <span class="card__title"><i class="fas fa-ranking-star"></i> {% trans "Performanca" %}</span>
+    <a href="{% url 'agency:export' 'agents' %}" class="btn btn--outline btn--sm"><i class="fas fa-file-csv"></i> {% trans "Eksporto" %}</a>
+  </div>
+  <div class="table-wrap" style="border:none;border-radius:0">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>{% trans "Agjenti" %}</th>
+          <th>{% trans "Kontakti" %}</th>
+          <th>{% trans "Prona aktive" %}</th>
+          <th>{% trans "Kërkesa" %}</th>
+          <th>{% trans "Marrëveshje" %}</th>
+          <th>{% trans "Statusi" %}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in report.rows %}
+          <tr>
+            <td><span class="table__name">{{ row.full_name }}</span></td>
+            <td class="table__sub">{{ row.email }}<br>{{ row.phone }}</td>
+            <td style="font-weight:600">{{ row.active_props }}</td>
+            <td class="table__sub">{{ row.total_leads }}</td>
+            <td class="table__sub">{{ row.total_deals }}</td>
+            <td>
+              <span class="badge badge--{% if row.is_active %}success{% else %}muted{% endif %}">
+                {% if row.is_active %}{% trans "Aktiv" %}{% else %}{% trans "Joaktiv" %}{% endif %}
+              </span>
+            </td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="6"><span class="text-muted">{% trans "Asnjë agjent." %}</span></td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% endblock %}

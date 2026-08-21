@@ -1,0 +1,50 @@
+{% extends "base/auth.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Hyr" %} — ValorEstate{% endblock %}
+
+{% block aside_title %}{% trans "Ruani pronat që ju pëlqejnë." %}{% endblock %}
+{% block aside_text %}{% trans "Krijoni një llogari falas për të ruajtur listimet, ndjekur kërkesat tuaja dhe marrë përgjigje më shpejt nga agjentët." %}{% endblock %}
+{% block aside_points %}
+  <li><i class="fas fa-circle-check"></i>{% trans "Ruani pronat e preferuara" %}</li>
+  <li><i class="fas fa-circle-check"></i>{% trans "Ndiqni kërkesat dhe vizitat" %}</li>
+  <li><i class="fas fa-circle-check"></i>{% trans "Kontaktoni agjentët direkt" %}</li>
+{% endblock %}
+
+{% block content %}
+<div class="auth-card">
+  <div class="auth-card__head">
+    <h1 class="auth-card__title">{% trans "Mirë se erdhët" %}</h1>
+    <p class="auth-card__sub">{% trans "Hyni në llogarinë tuaj për të vazhduar." %}</p>
+  </div>
+
+  {% if error %}
+    <div class="alert alert--error"><i class="fas fa-circle-exclamation"></i><span>{{ error }}</span></div>
+  {% endif %}
+
+  <form method="post" novalidate>
+    {% csrf_token %}
+    <input type="hidden" name="next" value="{{ next }}">
+    {% field form.username icon="fa-envelope" %}
+    {% field form.password icon="fa-lock" %}
+    <button type="submit" class="btn btn--primary btn--block btn--lg">
+      <i class="fas fa-right-to-bracket"></i> {% trans "Hyr" %}
+    </button>
+  </form>
+
+  <div class="auth-role-note">
+    <i class="fas fa-circle-info"></i>
+    <span>{% trans "Ridrejtoheni automatikisht te paneli që i përket rolit tuaj." %}</span>
+  </div>
+
+  <p class="auth-card__foot">
+    {% trans "Nuk keni llogari?" %} <a href="{% url 'account:register' %}">{% trans "Regjistrohuni falas" %}</a>
+  </p>
+
+  <div class="flex gap-3 justify-center" style="font-size:var(--fs-xs)">
+    <a href="{% url 'agency:login' %}" class="text-muted">{% trans "Hyrje agjencie" %}</a>
+    <span class="text-muted">·</span>
+    <a href="{% url 'agent:login' %}" class="text-muted">{% trans "Hyrje agjenti" %}</a>
+  </div>
+</div>
+{% endblock %}

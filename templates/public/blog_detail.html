@@ -1,0 +1,113 @@
+{% extends "base/public.html" %}
+{% load i18n %}
+
+{% block title %}{{ post.title }} — ValorEstate{% endblock %}
+{% block meta_description %}{{ post.excerpt|striptags|truncatewords:28 }}{% endblock %}
+
+{% block content %}
+
+<section class="page-header" style="padding-block:var(--space-6)">
+  <div class="container page-header__inner">
+    <nav class="breadcrumbs">
+      <a href="{% url 'home' %}">{% trans "Kryefaqja" %}</a>
+      <span class="breadcrumbs__sep">/</span>
+      <a href="{% url 'blog' %}">{% trans "Blog" %}</a>
+      {% if post.category %}
+        <span class="breadcrumbs__sep">/</span>
+        <a href="{% url 'blog_category' post.category.slug %}">{{ post.category.name }}</a>
+      {% endif %}
+    </nav>
+  </div>
+</section>
+
+<section class="section section--sm" style="padding-top:var(--space-5)">
+  <div class="container">
+    <div class="split">
+
+      <article class="flex flex-col gap-5">
+        {% if post.image %}
+          <div class="article__hero"><img src="{{ post.image.url }}" alt="{{ post.title }}"></div>
+        {% endif %}
+
+        <div>
+          {% if post.category %}<span class="badge badge--gold mb-3">{{ post.category.name }}</span>{% endif %}
+          <h1 style="font-size:var(--fs-3xl);margin-bottom:var(--space-4)">{{ post.title }}</h1>
+          <div class="article__meta">
+            {% if post.author %}
+              <span class="flex items-center gap-2">
+                {% if post.author.photo %}
+                  <img src="{{ post.author.photo.url }}" alt="" class="avatar avatar--sm">
+                {% else %}
+                  <span class="avatar avatar--sm">{{ post.author.full_name|initials }}</span>
+                {% endif %}
+                {{ post.author.full_name }}
+              </span>
+            {% endif %}
+            <span><i class="far fa-calendar"></i> {{ post.created_at|date:"d F Y" }}</span>
+            <span><i class="far fa-eye"></i> {{ post.views }} {% trans "lexime" %}</span>
+          </div>
+        </div>
+
+        <div class="prose">{{ post.body|linebreaks }}</div>
+
+        <div class="card card--pad">
+          <h3 class="card__title mb-4"><i class="far fa-comments"></i> {% trans "Komentet" %} ({{ comments_count }})</h3>
+
+          {% for comment in comments %}
+            <div class="comment">
+              <span class="avatar avatar--sm">{{ comment.name|initials }}</span>
+              <div>
+                <span class="comment__name">{{ comment.name }}</span>
+                <span class="comment__date">· {{ comment.created_at|date:"d/m/Y H:i" }}</span>
+                <p class="comment__body">{{ comment.body|linebreaks }}</p>
+              </div>
+            </div>
+          {% empty %}
+            <p class="text-muted" style="font-size:var(--fs-sm)">{% trans "Bëhuni i pari që komenton këtë artikull." %}</p>
+          {% endfor %}
+
+          <form method="post" novalidate class="flex flex-col gap-4 mt-5" style="padding-top:var(--space-5);border-top:1px solid var(--border)">
+            {% csrf_token %}
+            {{ form.website }}
+            <span class="form-section__title"><i class="fas fa-pen"></i> {% trans "Lini një koment" %}</span>
+            <div class="form-grid form-grid--2">
+              {% field form.name icon="fa-user" %}
+              {% field form.email icon="fa-envelope" %}
+            </div>
+            {% field form.body %}
+            <button type="submit" class="btn btn--primary"><i class="fas fa-paper-plane"></i> {% trans "Dërgo komentin" %}</button>
+          </form>
+        </div>
+      </article>
+
+      <aside class="flex flex-col gap-4 sticky-aside">
+        {% if related %}
+        <div class="card">
+          <div class="card__head"><span class="card__title"><i class="fas fa-newspaper"></i> {% trans "Artikuj të ngjashëm" %}</span></div>
+          <div class="mini-list">
+            {% for item in related %}
+              <a href="{{ item.get_absolute_url }}" class="mini-list__item">
+                <div class="mini-list__body">
+                  <div class="mini-list__title clamp-2">{{ item.title }}</div>
+                  <div class="mini-list__meta">{{ item.created_at|date:"d/m/Y" }}</div>
+                </div>
+              </a>
+            {% endfor %}
+          </div>
+        </div>
+        {% endif %}
+
+        <div class="card card--pad" style="background:var(--primary);color:#fff">
+          <h3 style="color:#fff;font-family:var(--font-body);font-size:var(--fs-md)">{% trans "Gjeni pronën tuaj" %}</h3>
+          <p style="color:rgba(255,255,255,.68);font-size:var(--fs-sm);margin:var(--space-3) 0 var(--space-4)">
+            {% trans "Mijëra listime nga agjenci të verifikuara." %}
+          </p>
+          <a href="{% url 'property_list' %}" class="btn btn--primary btn--block btn--sm">{% trans "Shfleto pronat" %}</a>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+</section>
+
+{% endblock %}

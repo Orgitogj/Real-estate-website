@@ -1,0 +1,36 @@
+{% load i18n humanize %}
+<div class="kpi-grid">
+  {% for kpi in kpis %}
+    <a href="{{ kpi.url|default:'#' }}" class="kpi">
+      <div class="kpi__head">
+        <span class="kpi__icon"><i class="fas {{ kpi.icon }}"></i></span>
+        <span class="kpi__label">{{ kpi.label }}</span>
+      </div>
+
+      <div class="kpi__value">
+        {% if kpi.money %}{{ kpi.total|money:"EUR" }}{% else %}{{ kpi.total|intcomma }}{% endif %}
+      </div>
+
+      <div class="kpi__foot">
+        <span class="kpi__delta {% if kpi.delta > 0 %}kpi__delta--up{% elif kpi.delta < 0 %}kpi__delta--down{% else %}kpi__delta--flat{% endif %}">
+          {% if kpi.delta > 0 %}<i class="fas fa-arrow-up"></i>
+          {% elif kpi.delta < 0 %}<i class="fas fa-arrow-down"></i>
+          {% else %}<i class="fas fa-minus"></i>{% endif %}
+          {{ kpi.delta }}%
+        </span>
+        <span>
+          {% if kpi.money %}
+            {% blocktrans with n=kpi.new|floatformat:0 %}{{ n }} € në këtë periudhë{% endblocktrans %}
+          {% else %}
+            {% blocktrans with n=kpi.new %}{{ n }} të reja në këtë periudhë{% endblocktrans %}
+          {% endif %}
+        </span>
+      </div>
+
+      <div class="kpi__spark">
+        <canvas class="kpi-spark" data-spark="{{ kpi.spark|join:',' }}"
+                data-money="{% if kpi.money %}1{% else %}0{% endif %}"></canvas>
+      </div>
+    </a>
+  {% endfor %}
+</div>

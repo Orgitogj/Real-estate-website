@@ -1,0 +1,92 @@
+{% load i18n %}
+<div class="table-wrap">
+  <table class="table">
+    <thead>
+      <tr>
+        <th>{% trans "Prona" %}</th>
+        {% if show_agent %}<th>{% trans "Agjenti" %}</th>{% endif %}
+        <th>{% trans "Lloji" %}</th>
+        <th>{% trans "Çmimi" %}</th>
+        <th>{% trans "Sipërfaqe" %}</th>
+        <th>{% trans "Statusi" %}</th>
+        <th>{% trans "Vizita" %}</th>
+        {% if edit_url_name or delete_url_name %}<th></th>{% endif %}
+      </tr>
+    </thead>
+    <tbody>
+      {% for property in properties %}
+        <tr>
+          <td>
+            <div class="table__primary">
+              {% if property.cover_url %}
+                <img src="{{ property.cover_url }}" alt="" class="table__thumb">
+              {% else %}
+                <span class="table__thumb table__thumb--placeholder"><i class="fas fa-building"></i></span>
+              {% endif %}
+              <div>
+                <a href="{{ property.get_absolute_url }}" class="table__name">{{ property.title }}</a>
+                <span class="table__sub">{{ property.listing_id }} · {{ property.city }}{% if property.neighborhood %}, {{ property.neighborhood }}{% endif %}</span>
+              </div>
+            </div>
+          </td>
+
+          {% if show_agent %}
+            <td>
+              {% if property.agent %}
+                <span class="table__sub">{{ property.agent.full_name }}</span>
+              {% else %}
+                <span class="text-muted">—</span>
+              {% endif %}
+            </td>
+          {% endif %}
+
+          <td>
+            <span class="badge badge--muted">{{ property.get_type_display }}</span>
+            <span class="table__sub" style="display:block;margin-top:4px">{{ property.get_transaction_display }}</span>
+          </td>
+          <td style="font-weight:600;white-space:nowrap">{{ property.price|money:property.currency }}</td>
+          <td class="table__sub">{{ property.area_m2 }} m²</td>
+          <td>
+            <span class="badge badge--{{ property.status|status_tone }}">{{ property.get_status_display }}</span>
+            {% if property.is_featured %}<span class="badge badge--gold" style="margin-top:4px">{% trans "Premium" %}</span>{% endif %}
+          </td>
+          <td class="table__sub">{{ property.views_count }}</td>
+
+          {% if edit_url_name or delete_url_name %}
+            <td class="table__actions">
+              <a href="{{ property.get_absolute_url }}" class="icon-btn" title="{% trans 'Shiko' %}" target="_blank" rel="noopener">
+                <i class="fas fa-eye"></i>
+              </a>
+
+              {% if edit_url_name %}
+                {% if access and not access.can_modify %}
+                  <span class="icon-btn read-only-action" title="{% trans 'Vetëm lexim' %}" aria-disabled="true">
+                    <i class="fas fa-pen"></i>
+                  </span>
+                {% else %}
+                  <a href="{% url edit_url_name property.pk %}" class="icon-btn" title="{% trans 'Ndrysho' %}">
+                    <i class="fas fa-pen"></i>
+                  </a>
+                {% endif %}
+              {% endif %}
+
+              {% if delete_url_name %}
+                {% if access and not access.can_modify %}
+                  <span class="icon-btn read-only-action" title="{% trans 'Vetëm lexim' %}" aria-disabled="true">
+                    <i class="fas fa-trash"></i>
+                  </span>
+                {% else %}
+                  <form method="post" action="{% url delete_url_name property.pk %}" style="display:inline"
+                        data-confirm="{% trans 'Të fshihet përfundimisht kjo pronë?' %}">
+                    {% csrf_token %}
+                    <button type="submit" class="icon-btn" title="{% trans 'Fshi' %}"><i class="fas fa-trash"></i></button>
+                  </form>
+                {% endif %}
+              {% endif %}
+            </td>
+          {% endif %}
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>

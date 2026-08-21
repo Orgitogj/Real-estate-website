@@ -1,0 +1,62 @@
+{% extends "superadmin/agency/_base.html" %}
+{% load i18n %}
+
+{% block title %}{{ agency.name }} — {% trans "Marrëveshjet" %}{% endblock %}
+{% block page_title %}{% trans "Marrëveshjet e agjencisë" %}{% endblock %}
+
+{% block workspace %}
+
+<div class="table-toolbar">
+  <span class="table-count"><strong>{{ total }}</strong> {% trans "marrëveshje" %}</span>
+  <a href="{% url 'superadmin:agency_export' agency.pk 'deals' %}" class="btn btn--outline btn--sm">
+    <i class="fas fa-file-csv"></i> {% trans "Eksporto CSV" %}
+  </a>
+</div>
+
+{% if deals %}
+  <div class="table-wrap">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>{% trans "Klienti" %}</th>
+          <th>{% trans "Prona" %}</th>
+          <th>{% trans "Agjenti" %}</th>
+          <th>{% trans "Lloji" %}</th>
+          <th>{% trans "Çmimi" %}</th>
+          <th>{% trans "Paguar" %}</th>
+          <th>{% trans "Mbetur" %}</th>
+          <th>{% trans "Statusi" %}</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for deal in deals %}
+          <tr>
+            <td><span class="table__name">{{ deal.client.name|default:"—" }}</span></td>
+            <td class="table__sub">
+              {% if deal.related_property %}{{ deal.related_property.title|truncatechars:24 }}{% else %}—{% endif %}
+            </td>
+            <td class="table__sub">{{ deal.agent.full_name|default:"—" }}</td>
+            <td><span class="badge badge--muted">{{ deal.get_type_display }}</span></td>
+            <td style="font-weight:600">{{ deal.price|money:"EUR" }}</td>
+            <td class="table__sub">{{ deal.paid|money:"EUR" }}</td>
+            <td style="font-weight:600;color:{% if deal.remaining > 0 %}var(--warning){% else %}var(--success){% endif %}">
+              {{ deal.remaining|money:"EUR" }}
+            </td>
+            <td><span class="badge badge--{{ deal.status|status_tone }}">{{ deal.get_status_display }}</span></td>
+            <td class="table__actions">
+              <span class="icon-btn read-only-action" title="{% trans 'Vetëm lexim' %}" aria-disabled="true"><i class="fas fa-pen"></i></span>
+              <span class="icon-btn read-only-action" title="{% trans 'Vetëm lexim' %}" aria-disabled="true"><i class="fas fa-trash"></i></span>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  {% include "components/pagination.html" with page_obj=page_obj %}
+{% else %}
+  {% empty_state title=_("Asnjë marrëveshje") icon="fa-file-signature" %}
+{% endif %}
+
+{% endblock %}

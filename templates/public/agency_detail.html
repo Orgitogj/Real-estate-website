@@ -1,0 +1,141 @@
+{% extends "base/public.html" %}
+{% load i18n %}
+
+{% block title %}{{ agency.name }} — ValorEstate{% endblock %}
+
+{% block content %}
+
+<section class="page-header">
+  <div class="container page-header__inner">
+    <nav class="breadcrumbs">
+      <a href="{% url 'home' %}">{% trans "Kryefaqja" %}</a>
+      <span class="breadcrumbs__sep">/</span>
+      <a href="{% url 'agency_list' %}">{% trans "Agjencitë" %}</a>
+      <span class="breadcrumbs__sep">/</span>
+      <span>{{ agency.name }}</span>
+    </nav>
+
+    <div class="flex gap-5 items-center flex-wrap mt-4">
+      {% if agency.logo %}
+        <img src="{{ agency.logo.url }}" alt="{{ agency.name }}" class="agency-card__logo" style="width:80px;height:80px">
+      {% else %}
+        <span class="agency-card__logo agency-card__logo--placeholder" style="width:80px;height:80px">{{ agency.name|initials }}</span>
+      {% endif %}
+      <div>
+        <h1>{{ agency.name }}</h1>
+        <div class="flex gap-4 flex-wrap mt-2" style="color:rgba(255,255,255,.68);font-size:var(--fs-sm)">
+          {% if agency.city %}<span><i class="fas fa-location-dot" style="color:var(--gold)"></i> {{ agency.city }}</span>{% endif %}
+          <span><i class="fas fa-building" style="color:var(--gold)"></i> {{ total }} {% trans "prona aktive" %}</span>
+          <span><i class="fas fa-user-tie" style="color:var(--gold)"></i> {{ agents|length }} {% trans "agjentë" %}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--sm">
+  <div class="container">
+    <div class="split">
+
+      <div class="flex flex-col gap-5">
+
+        {% if agency.description %}
+        <div class="card card--pad">
+          <h3 class="card__title mb-4"><i class="fas fa-circle-info"></i> {% trans "Rreth agjencisë" %}</h3>
+          <div class="prose">{{ agency.description|linebreaks }}</div>
+        </div>
+        {% endif %}
+
+        <div class="section-head section-head--split" style="margin-bottom:0">
+          <div>
+            <span class="eyebrow">{% trans "Portofoli" %}</span>
+            <h2 style="font-size:var(--fs-2xl)">{% trans "Pronat e agjencisë" %}</h2>
+          </div>
+          <span class="text-muted"><strong>{{ total }}</strong> {% trans "prona" %}</span>
+        </div>
+
+        <form method="get" class="card card--pad">
+          <div class="form-grid form-grid--3">
+            <div class="field">
+              <label class="field__label" for="ap-q">{% trans "Kërko" %}</label>
+              <input type="search" id="ap-q" name="q" class="input" value="{{ filters.q|default:'' }}" placeholder="{% trans 'Titull ose zonë' %}">
+            </div>
+            <div class="field">
+              <label class="field__label" for="ap-type">{% trans "Lloji" %}</label>
+              <select id="ap-type" name="type" class="input select">
+                <option value="">{% trans "Të gjitha" %}</option>
+                {% for value, label in facets.types %}
+                  <option value="{{ value }}" {% if filters.type == value %}selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+              </select>
+            </div>
+            <div class="field">
+              <label class="field__label" for="ap-transaction">{% trans "Shitje / Qira" %}</label>
+              <select id="ap-transaction" name="transaction" class="input select">
+                <option value="">{% trans "Të gjitha" %}</option>
+                {% for value, label in facets.transactions %}
+                  <option value="{{ value }}" {% if filters.transaction == value %}selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+              </select>
+            </div>
+          </div>
+          <div class="mt-4"><button type="submit" class="btn btn--primary btn--sm"><i class="fas fa-filter"></i> {% trans "Filtro" %}</button></div>
+        </form>
+
+        {% if properties %}
+          <div class="grid grid--2">
+            {% for property in properties %}{% property_card property favorite_ids %}{% endfor %}
+          </div>
+          {% include "components/pagination.html" with page_obj=page_obj querystring=querystring %}
+        {% else %}
+          {% empty_state title=_("Kjo agjenci nuk ka prona aktive") icon="fa-building" %}
+        {% endif %}
+
+        {% if agents %}
+        <div class="section-head" style="margin-bottom:0;margin-top:var(--space-5)">
+          <span class="eyebrow">{% trans "Ekipi" %}</span>
+          <h2 style="font-size:var(--fs-2xl)">{% trans "Agjentët e agjencisë" %}</h2>
+        </div>
+        <div class="grid grid--3">
+          {% for agent in agents %}{% agent_card agent False %}{% endfor %}
+        </div>
+        {% endif %}
+
+      </div>
+
+      <aside class="flex flex-col gap-4 sticky-aside">
+        <div class="agent-box">
+          <div class="agent-box__head">
+            <span class="avatar avatar--lg">{{ agency.name|initials }}</span>
+            <div>
+              <div class="agent-box__name">{{ agency.name }}</div>
+              <div class="agent-box__role">{% trans "Agjenci imobiliare" %}</div>
+            </div>
+          </div>
+          <div class="agent-box__contact">
+            {% if agency.phone %}<a href="tel:{{ agency.phone }}"><i class="fas fa-phone"></i>{{ agency.phone }}</a>{% endif %}
+            <a href="mailto:{{ agency.email }}"><i class="fas fa-envelope"></i>{{ agency.email }}</a>
+            {% if agency.address %}<span style="display:flex;gap:var(--space-3);color:rgba(255,255,255,.78)"><i class="fas fa-location-dot" style="color:var(--gold)"></i>{{ agency.address }}</span>{% endif %}
+            {% if agency.website %}<a href="{{ agency.website }}" target="_blank" rel="noopener"><i class="fas fa-globe"></i>{% trans "Website" %}</a>{% endif %}
+            {% if agency.facebook %}<a href="{{ agency.facebook }}" target="_blank" rel="noopener"><i class="fab fa-facebook"></i>Facebook</a>{% endif %}
+            {% if agency.instagram %}<a href="{{ agency.instagram }}" target="_blank" rel="noopener"><i class="fab fa-instagram"></i>Instagram</a>{% endif %}
+            {% if agency.linkedin %}<a href="{{ agency.linkedin }}" target="_blank" rel="noopener"><i class="fab fa-linkedin"></i>LinkedIn</a>{% endif %}
+          </div>
+        </div>
+
+        <div class="card card--pad">
+          <h3 class="card__title mb-4"><i class="fas fa-chart-simple"></i> {% trans "Në shifra" %}</h3>
+          <div class="kv-list">
+            <div class="kv-list__row"><span class="kv-list__key">{% trans "Prona aktive" %}</span><span class="kv-list__value">{{ agency.active_properties_count }}</span></div>
+            <div class="kv-list__row"><span class="kv-list__key">{% trans "Prona totale" %}</span><span class="kv-list__value">{{ agency.properties_count }}</span></div>
+            <div class="kv-list__row"><span class="kv-list__key">{% trans "Agjentë aktivë" %}</span><span class="kv-list__value">{{ agency.agents_count }}</span></div>
+            <div class="kv-list__row"><span class="kv-list__key">{% trans "Në platformë që nga" %}</span><span class="kv-list__value">{{ agency.created_at|date:"m/Y" }}</span></div>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+</section>
+
+{% endblock %}

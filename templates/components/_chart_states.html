@@ -1,0 +1,15 @@
+{% load i18n %}
+<div class="chart-state chart-state--loading">
+  <div class="skeleton-chart" aria-hidden="true">
+    <span style="height:38%"></span><span style="height:66%"></span><span style="height:48%"></span>
+    <span style="height:82%"></span><span style="height:57%"></span><span style="height:73%"></span>
+    <span style="height:44%"></span><span style="height:61%"></span>
+  </div>
+  <span class="sr-only">{% trans "Duke ngarkuar…" %}</span>
+</div>
+
+<div class="chart-state chart-state--empty">
+  <span class="chart-state__icon"><i class="fas fa-chart-simple"></i></span>
+  <span class="chart-state__title">{{ empty_title }}</span>
+  <p class="chart-state__text">{{ empty_text }}</p>
+</div>

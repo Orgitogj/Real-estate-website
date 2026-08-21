@@ -1,0 +1,39 @@
+{% extends "base/auth.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Hyrje Agjenti" %} — ValorEstate{% endblock %}
+
+{% block aside_title %}{% trans "Paneli juaj si agjent." %}{% endblock %}
+{% block aside_text %}{% trans "Publikoni prona, ndiqni kërkesat e klientëve dhe menaxhoni vizitat tuaja." %}{% endblock %}
+{% block aside_points %}
+  <li><i class="fas fa-circle-check"></i>{% trans "Shtoni dhe përditësoni listimet tuaja" %}</li>
+  <li><i class="fas fa-circle-check"></i>{% trans "Përgjigjuni kërkesave në kohë reale" %}</li>
+  <li><i class="fas fa-circle-check"></i>{% trans "Konfirmoni ose refuzoni vizita" %}</li>
+{% endblock %}
+
+{% block content %}
+<div class="auth-card">
+  <div class="auth-card__head">
+    <span class="badge badge--gold" style="align-self:flex-start">{% trans "AGJENT" %}</span>
+    <h1 class="auth-card__title">{% trans "Hyrje për agjentë" %}</h1>
+    <p class="auth-card__sub">{% trans "Kredencialet ju jepen nga agjencia juaj." %}</p>
+  </div>
+
+  {% if error %}
+    <div class="alert alert--error"><i class="fas fa-circle-exclamation"></i><span>{{ error }}</span></div>
+  {% endif %}
+
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {% field form.username icon="fa-envelope" %}
+    {% field form.password icon="fa-lock" %}
+    <button type="submit" class="btn btn--primary btn--block btn--lg">
+      <i class="fas fa-right-to-bracket"></i> {% trans "Hyr në panel" %}
+    </button>
+  </form>
+
+  <p class="auth-card__foot">
+    {% trans "Probleme me hyrjen?" %} <a href="{% url 'contact' %}">{% trans "Kontaktoni agjencinë tuaj" %}</a>
+  </p>
+</div>
+{% endblock %}

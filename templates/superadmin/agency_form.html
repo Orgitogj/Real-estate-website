@@ -1,0 +1,68 @@
+{% extends "superadmin/_base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Regjistro agjenci" %} — ValorEstate{% endblock %}
+{% block page_title %}{% trans "Regjistro një agjenci të re" %}{% endblock %}
+{% block page_sub %}<p class="dash-header__sub">{% trans "Krijohet njëkohësisht llogaria e pronarit." %}</p>{% endblock %}
+
+{% block header_actions %}
+  <a href="{% url 'superadmin:agencies' %}" class="btn btn--outline btn--sm"><i class="fas fa-arrow-left"></i> {% trans "Kthehu" %}</a>
+{% endblock %}
+
+{% block content %}
+
+<div class="split">
+  <form method="post" novalidate class="card card--pad flex flex-col gap-4">
+    {% csrf_token %}
+
+    {% for error in form.non_field_errors %}<div class="form-errors">{{ error }}</div>{% endfor %}
+
+    <div class="form-section">
+      <span class="form-section__title"><i class="fas fa-building-user"></i> {% trans "Të dhënat e agjencisë" %}</span>
+      <div class="form-grid form-grid--2">
+        {% field form.name icon="fa-building" %}
+        {% field form.nipt icon="fa-hashtag" %}
+        {% field form.email icon="fa-envelope" %}
+        {% field form.phone icon="fa-phone" %}
+        {% field form.city icon="fa-city" %}
+      </div>
+      {% field form.description %}
+    </div>
+
+    <div class="form-section">
+      <span class="form-section__title"><i class="fas fa-key"></i> {% trans "Llogaria e pronarit" %}</span>
+      <div class="form-grid form-grid--2">
+        {% field form.password icon="fa-lock" %}
+        {% field form.password2 icon="fa-lock" %}
+      </div>
+      <span class="field__hint">
+        <i class="fas fa-circle-info"></i>
+        {% trans "Pronari do të hyjë me email-in e mësipërm te paneli i agjencisë." %}
+      </span>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn--primary"><i class="fas fa-plus"></i> {% trans "Krijo agjencinë" %}</button>
+      <a href="{% url 'superadmin:agencies' %}" class="btn btn--ghost">{% trans "Anulo" %}</a>
+    </div>
+  </form>
+
+  <aside class="sticky-aside">
+    <div class="card card--pad">
+      <h3 class="card__title mb-4"><i class="fas fa-shield-halved"></i> {% trans "Kufijtë e SuperAdmin-it" %}</h3>
+      <p class="text-muted mb-4" style="font-size:var(--fs-sm)">
+        {% trans "Ju mund të regjistroni agjenci të reja dhe t'i pezulloni ato, por nuk mund të prekni asnjëherë të dhënat e brendshme të tyre." %}
+      </p>
+      <ul class="feature-list" style="grid-template-columns:1fr">
+        <li><i class="fas fa-check" style="color:var(--success)"></i> {% trans "Regjistrim agjencie" %}</li>
+        <li><i class="fas fa-check" style="color:var(--success)"></i> {% trans "Aktivizim / pezullim" %}</li>
+        <li><i class="fas fa-check" style="color:var(--success)"></i> {% trans "Shikim dhe eksport" %}</li>
+        <li><i class="fas fa-xmark" style="color:var(--danger)"></i> {% trans "Ndryshim i profilit të agjencisë" %}</li>
+        <li><i class="fas fa-xmark" style="color:var(--danger)"></i> {% trans "Shtim / ndryshim / fshirje pronash" %}</li>
+        <li><i class="fas fa-xmark" style="color:var(--danger)"></i> {% trans "Ndryshim i agjentëve dhe kërkesave" %}</li>
+      </ul>
+    </div>
+  </aside>
+</div>
+
+{% endblock %}

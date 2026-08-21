@@ -1,0 +1,25 @@
+{% load i18n %}
+<section class="panel">
+  <div class="panel__head">
+    <span class="panel__title"><i class="fas fa-clock-rotate-left"></i> {% trans "Aktiviteti i fundit" %}</span>
+  </div>
+  {% if recent_activity %}
+    <div class="activity">
+      {% for event in recent_activity %}
+        <a href="{{ event.url|default:'#' }}" class="activity__item">
+          <span class="activity__dot activity__dot--{{ event.tone }}"><i class="fas {{ event.icon }}"></i></span>
+          <div class="activity__body">
+            <div class="activity__text">{{ event.text }}</div>
+            <div class="activity__meta">
+              {{ event.at|timesince }} {% trans "më parë" %}{% if event.meta %} · {{ event.meta }}{% endif %}
+            </div>
+          </div>
+        </a>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="panel__body">
+      {% empty_state title=_("Ende asnjë aktivitet") message=_("Veprimet e reja do të shfaqen këtu në kohë reale.") icon="fa-clock-rotate-left" %}
+    </div>
+  {% endif %}
+</section>

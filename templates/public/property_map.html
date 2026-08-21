@@ -1,0 +1,70 @@
+{% extends "base/public.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Kërko në hartë" %} — ValorEstate{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H"
+      crossorigin="anonymous" referrerpolicy="no-referrer">
+{% endblock %}
+
+{% block content %}
+
+<section class="page-header" style="padding-block:var(--space-6)">
+  <div class="container page-header__inner">
+    <nav class="breadcrumbs">
+      <a href="{% url 'home' %}">{% trans "Kryefaqja" %}</a>
+      <span class="breadcrumbs__sep">/</span>
+      <span>{% trans "Harta" %}</span>
+    </nav>
+    <h1>{% trans "Kërkoni pronat në hartë" %}</h1>
+    <p class="page-header__lead">
+      {% trans "Lëvizni ose zmadhoni hartën — lista përditësohet automatikisht me pronat brenda zonës së dukshme." %}
+    </p>
+  </div>
+</section>
+
+<section class="section section--sm">
+  <div class="container container--wide">
+
+    <div class="mb-5">{% include "components/search_form.html" %}</div>
+
+    <div class="results-bar">
+      <div class="results-bar__count">
+        <strong data-map-count>{{ total }}</strong> {% trans "prona në zonën e dukshme" %}
+      </div>
+      <div class="results-bar__tools">
+        <a href="{% url 'property_list' %}{% if querystring %}?{{ querystring }}{% endif %}" class="btn btn--outline btn--sm">
+          <i class="fas fa-list"></i> {% trans "Shiko si listë" %}
+        </a>
+      </div>
+    </div>
+
+    <div class="split">
+      <div class="map-panel">
+        <div class="map-canvas" data-map="{% url 'property_map_data' %}"></div>
+        <div class="map-legend">
+          <i class="fas fa-circle-info" style="color:var(--gold)"></i>
+          {% trans "Klikoni një shenjë për detajet e pronës" %}
+        </div>
+      </div>
+
+      <div class="map-results" data-map-results>
+        <div class="empty-state">
+          <span class="empty-state__icon"><i class="fas fa-spinner fa-spin"></i></span>
+          <p class="empty-state__title">{% trans "Duke ngarkuar pronat…" %}</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH"
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+{% endblock %}

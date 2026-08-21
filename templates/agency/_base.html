@@ -1,0 +1,82 @@
+{% extends "base/dashboard.html" %}
+{% load i18n %}
+
+{% block sidebar_role %}{% trans "Paneli i agjencisë" %}{% endblock %}
+{% block role_label %}{% trans "Agjenci" %}{% endblock %}
+{% block logout_url %}{% url 'agency:logout' %}{% endblock %}
+
+{% block user_menu %}
+  <a href="{% url 'agency:account' %}" class="dropdown__item"><i class="fas fa-gear"></i>{% trans "Cilësimet" %}</a>
+  <a href="{{ agency.get_absolute_url }}" class="dropdown__item"><i class="fas fa-eye"></i>{% trans "Faqja publike e agjencisë" %}</a>
+  <a href="{% url 'home' %}" class="dropdown__item"><i class="fas fa-house"></i>{% trans "Faqja kryesore" %}</a>
+{% endblock %}
+
+{% block sidebar_scope %}
+<div class="dash-sidebar__scope">
+  <span class="dash-sidebar__scope-label">{% trans "Agjencia" %}</span>
+  <span class="dash-sidebar__scope-value">
+    <i class="fas fa-building-user" style="color:var(--gold)"></i> {{ agency.name|truncatechars:22 }}
+  </span>
+</div>
+{% endblock %}
+
+{% block sidebar_nav %}
+  <span class="dash-sidebar__group">{% trans "Përmbledhje" %}</span>
+  <a href="{% url 'agency:dashboard' %}" class="dash-nav-link {% if section == 'dashboard' %}is-active{% endif %}">
+    <i class="fas fa-gauge-high"></i>{% trans "Dashboard" %}
+  </a>
+  <a href="{% url 'agency:properties' %}" class="dash-nav-link {% if section == 'properties' %}is-active{% endif %}">
+    <i class="fas fa-building"></i>{% trans "Pronat" %}
+  </a>
+  <a href="{% url 'agency:agents' %}" class="dash-nav-link {% if section == 'agents' %}is-active{% endif %}">
+    <i class="fas fa-user-tie"></i>{% trans "Agjentët" %}
+  </a>
+
+  <details class="dash-nav-details" data-nav-group="agency-clients"
+           {% if section|in_csv:"leads,visits,valuations,clients" %}open{% endif %}>
+    <summary class="dash-nav-group">
+      <span>{% trans "Klientët" %}</span>
+      <i class="fas fa-chevron-down dash-nav-group__caret" aria-hidden="true"></i>
+    </summary>
+    <div class="dash-nav-sub">
+      <a href="{% url 'agency:leads' %}" class="dash-nav-link {% if section == 'leads' %}is-active{% endif %}">
+        <i class="fas fa-inbox"></i>{% trans "Kërkesat" %}
+        {% if stats.leads_new %}<span class="dash-nav-link__count">{{ stats.leads_new }}</span>{% endif %}
+      </a>
+      <a href="{% url 'agency:visits' %}" class="dash-nav-link {% if section == 'visits' %}is-active{% endif %}">
+        <i class="fas fa-calendar-check"></i>{% trans "Vizitat" %}
+        {% if stats.visits_pending %}<span class="dash-nav-link__count">{{ stats.visits_pending }}</span>{% endif %}
+      </a>
+      <a href="{% url 'agency:valuations' %}" class="dash-nav-link {% if section == 'valuations' %}is-active{% endif %}">
+        <i class="fas fa-scale-balanced"></i>{% trans "Vlerësimet" %}
+      </a>
+      <a href="{% url 'agency:clients' %}" class="dash-nav-link {% if section == 'clients' %}is-active{% endif %}">
+        <i class="fas fa-users"></i>{% trans "Klientët (CRM)" %}
+      </a>
+    </div>
+  </details>
+
+  <details class="dash-nav-details" data-nav-group="agency-ops"
+           {% if section|in_csv:"meetings,deals,reports" %}open{% endif %}>
+    <summary class="dash-nav-group">
+      <span>{% trans "Operacionet" %}</span>
+      <i class="fas fa-chevron-down dash-nav-group__caret" aria-hidden="true"></i>
+    </summary>
+    <div class="dash-nav-sub">
+      <a href="{% url 'agency:meetings' %}" class="dash-nav-link {% if section == 'meetings' %}is-active{% endif %}">
+        <i class="fas fa-calendar-days"></i>{% trans "Takimet" %}
+      </a>
+      <a href="{% url 'agency:deals' %}" class="dash-nav-link {% if section == 'deals' %}is-active{% endif %}">
+        <i class="fas fa-file-signature"></i>{% trans "Marrëveshjet" %}
+      </a>
+      <a href="{% url 'agency:reports' %}" class="dash-nav-link {% if section == 'reports' %}is-active{% endif %}">
+        <i class="fas fa-chart-column"></i>{% trans "Raportet" %}
+      </a>
+    </div>
+  </details>
+
+  <span class="dash-sidebar__group">{% trans "Cilësimet" %}</span>
+  <a href="{% url 'agency:account' %}" class="dash-nav-link {% if section == 'account' %}is-active{% endif %}">
+    <i class="fas fa-gear"></i>{% trans "Llogaria" %}
+  </a>
+{% endblock %}

@@ -1,0 +1,94 @@
+{% load static i18n %}<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <title>{% block title %}Paneli — ValorEstate{% endblock %}</title>
+
+    <link rel="icon" href="{% static 'properties/img/logo.png' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+          integrity="sha384-/o6I2CkkWC//PSjvWC/eYN7l3xM3tJm8ZzVkCOfp//W05QcE3mlGskpoHB6XqI+B"
+          crossorigin="anonymous" referrerpolicy="no-referrer">
+    {% include "components/_css_dashboard.html" %}
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+<a href="#main-content" class="skip-link">{% trans "Kalo te përmbajtja" %}</a>
+
+<div class="dash">
+    <div class="dash-overlay" data-sidebar-overlay></div>
+
+    <aside class="dash-sidebar" data-sidebar>
+        <a href="{% url 'home' %}" class="dash-sidebar__brand">
+            <img src="{% static 'properties/img/logo.png' %}" alt="ValorEstate" class="dash-sidebar__logo">
+            <span class="dash-sidebar__wordmark">
+                Valor<span>Estate</span>
+                <span class="dash-sidebar__role">{% block sidebar_role %}Panel{% endblock %}</span>
+            </span>
+        </a>
+
+        {% block sidebar_scope %}{% endblock %}
+
+        <nav class="dash-sidebar__nav">
+            {% block sidebar_nav %}{% endblock %}
+        </nav>
+
+        <div class="dash-sidebar__foot">
+            {% block sidebar_foot %}
+            <a href="{% url 'home' %}" class="dash-nav-link">
+                <i class="fas fa-arrow-left"></i>{% trans "Kthehu në faqe" %}
+            </a>
+            {% endblock %}
+        </div>
+    </aside>
+
+    <div class="dash-main">
+        <header class="dash-header">
+            <button class="dash-header__toggle" data-sidebar-toggle aria-label="{% trans 'Menu' %}">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <div>
+                <h1 class="dash-header__title">{% block page_title %}{% endblock %}</h1>
+                {% block page_sub %}{% endblock %}
+            </div>
+
+            <div class="dash-header__actions">
+                {% block header_actions %}{% endblock %}
+
+                <div class="dropdown dash-user" data-dropdown>
+                    <button class="dropdown__toggle" data-dropdown-toggle aria-expanded="false" style="color:var(--text)">
+                        <span class="avatar avatar--sm">{{ user.get_full_name|default:user.username|slice:":1"|upper }}</span>
+                        <span class="dash-user__name">{{ user.get_full_name|default:user.username|truncatechars:22 }}</span>
+                        <i class="fas fa-chevron-down dropdown__caret"></i>
+                    </button>
+                    <div class="dropdown__menu">
+                        <span class="dropdown__label">{% block role_label %}{% endblock %}</span>
+                        {% block user_menu %}{% endblock %}
+                        <div class="dropdown__divider"></div>
+                        <form method="post" action="{% block logout_url %}{% url 'account:logout' %}{% endblock %}" class="dropdown__form">
+                            {% csrf_token %}
+                            <button type="submit" class="dropdown__item">
+                                <i class="fas fa-right-from-bracket"></i>{% trans "Dilni" %}
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="dash-body" id="main-content">
+            {% include "components/messages.html" %}
+            {% block content %}{% endblock %}
+        </div>
+    </div>
+</div>
+
+<script type="module" src="{% static 'js/dashboard.js' %}"></script>
+{% block extra_js %}{% endblock %}
+
+</body>
+</html>

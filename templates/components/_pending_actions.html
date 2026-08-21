@@ -1,0 +1,24 @@
+{% load i18n %}
+<section class="panel">
+  <div class="panel__head">
+    <span class="panel__title"><i class="fas fa-triangle-exclamation"></i> {% trans "Kërkojnë vëmendje" %}</span>
+  </div>
+  {% if pending_actions %}
+    <div class="pending">
+      {% for item in pending_actions %}
+        <div class="pending__item">
+          <span class="pending__icon pending__icon--{{ item.tone }}"><i class="fas {{ item.icon }}"></i></span>
+          <div class="pending__body">
+            <span class="pending__count">{{ item.count }}</span>
+            <span class="pending__label">{{ item.label }}</span>
+          </div>
+          <a href="{{ item.url }}" class="btn btn--outline btn--xs">{{ item.action }}</a>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="panel__body">
+      {% empty_state title=_("Gjithçka në rregull") message=_("Nuk ka asgjë në pritje për miratim ose shqyrtim.") icon="fa-circle-check" %}
+    </div>
+  {% endif %}
+</section>

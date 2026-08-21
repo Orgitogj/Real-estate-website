@@ -1,0 +1,104 @@
+{% load static i18n %}
+{% get_current_language as CURRENT_LANGUAGE %}
+
+<nav class="navbar">
+  <div class="navbar__container navbar__inner">
+
+    <a href="{% url 'home' %}" class="navbar__brand">
+      <img src="{% static 'properties/img/logo.png' %}" alt="ValorEstate" class="navbar__logo">
+      <span class="navbar__wordmark">Valor<span>Estate</span></span>
+    </a>
+
+    <div class="navbar__nav">
+      <a href="{% url 'home' %}" class="navbar__link {% if request.resolver_match.url_name == 'home' %}is-active{% endif %}">{% trans "Kryefaqja" %}</a>
+      <a href="{% url 'property_list' %}?transaction=sale" class="navbar__link {% if request.resolver_match.url_name == 'property_list' %}is-active{% endif %}">{% trans "Blej" %}</a>
+      <a href="{% url 'property_list' %}?transaction=rent" class="navbar__link">{% trans "Qira" %}</a>
+      <a href="{% url 'property_map' %}" class="navbar__link {% if request.resolver_match.url_name == 'property_map' %}is-active{% endif %}">{% trans "Harta" %}</a>
+      <a href="{% url 'agency_list' %}" class="navbar__link {% if request.resolver_match.url_name == 'agency_list' %}is-active{% endif %}">{% trans "Agjencitë" %}</a>
+      <a href="{% url 'agent_list' %}" class="navbar__link {% if request.resolver_match.url_name == 'agent_list' %}is-active{% endif %}">{% trans "Agjentët" %}</a>
+      <a href="{% url 'valuation' %}" class="navbar__link {% if request.resolver_match.url_name == 'valuation' %}is-active{% endif %}">{% trans "Vlerëso Pronën" %}</a>
+      <a href="{% url 'blog' %}" class="navbar__link {% if request.resolver_match.url_name == 'blog' %}is-active{% endif %}">{% trans "Blog" %}</a>
+      <a href="{% url 'contact' %}" class="navbar__link {% if request.resolver_match.url_name == 'contact' %}is-active{% endif %}">{% trans "Kontakt" %}</a>
+    </div>
+
+    <div class="navbar__actions">
+
+      <div class="dropdown" data-dropdown>
+        <button class="dropdown__toggle" data-dropdown-toggle aria-expanded="false" aria-label="{% trans 'Gjuha' %}">
+          <img src="{% static 'properties/img/flags/' %}{{ CURRENT_LANGUAGE }}.png" alt="" class="flag">
+          <span>{{ CURRENT_LANGUAGE|upper }}</span>
+          <i class="fas fa-chevron-down dropdown__caret"></i>
+        </button>
+        <div class="dropdown__menu">
+          {% get_available_languages as LANGUAGES %}
+          {% get_language_info_list for LANGUAGES as languages_info %}
+          {% for lang in languages_info %}
+            <form action="{% url 'set_language' %}" method="post">
+              {% csrf_token %}
+              <input type="hidden" name="language" value="{{ lang.code }}">
+              <input type="hidden" name="next" value="{{ request.get_full_path }}">
+              <button type="submit" class="dropdown__item {% if lang.code == CURRENT_LANGUAGE %}is-active{% endif %}">
+                <img src="{% static 'properties/img/flags/' %}{{ lang.code }}.png" alt="" class="flag">
+                {{ lang.name_local|capfirst }}
+              </button>
+            </form>
+          {% endfor %}
+        </div>
+      </div>
+
+      {% if user.is_authenticated %}
+        <a href="{% url 'account:favorites' %}" class="navbar__icon-link" aria-label="{% trans 'Të preferuarat' %}">
+          <i class="far fa-heart"></i>
+          <span class="navbar__count" data-favorites-count {% if not favorites_count %}hidden{% endif %}>{{ favorites_count }}</span>
+        </a>
+
+        <div class="dropdown" data-dropdown>
+          <button class="dropdown__toggle" data-dropdown-toggle aria-expanded="false">
+            <span class="avatar avatar--sm">{{ user.get_full_name|default:user.username|slice:":1"|upper }}</span>
+            <i class="fas fa-chevron-down dropdown__caret"></i>
+          </button>
+          <div class="dropdown__menu">
+            {% trans "Llogaria" as fallback_label %}
+            <span class="dropdown__label">{{ dashboard_label|default:fallback_label }}</span>
+            {% if dashboard_url %}
+              <a href="{{ dashboard_url }}" class="dropdown__item"><i class="fas fa-gauge-high"></i>{% trans "Paneli im" %}</a>
+            {% endif %}
+            {% if is_customer %}
+              <a href="{% url 'account:favorites' %}" class="dropdown__item"><i class="far fa-heart"></i>{% trans "Të preferuarat" %}</a>
+              <a href="{% url 'account:inquiries' %}" class="dropdown__item"><i class="fas fa-inbox"></i>{% trans "Kërkesat e mia" %}</a>
+              <a href="{% url 'account:profile' %}" class="dropdown__item"><i class="fas fa-user"></i>{% trans "Profili" %}</a>
+            {% endif %}
+            <div class="dropdown__divider"></div>
+            <form method="post" action="{% url 'account:logout' %}" class="dropdown__form">
+              {% csrf_token %}
+              <button type="submit" class="dropdown__item"><i class="fas fa-right-from-bracket"></i>{% trans "Dilni" %}</button>
+            </form>
+          </div>
+        </div>
+      {% else %}
+        <a href="{% url 'account:login' %}" class="navbar__link">{% trans "Hyr" %}</a>
+        <a href="{% url 'valuation' %}" class="btn btn--primary btn--sm">{% trans "Vlerëso falas" %}</a>
+      {% endif %}
+
+      <button class="navbar__toggle" data-nav-toggle aria-expanded="false" aria-label="{% trans 'Menu' %}">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </div>
+
+  <div class="navbar__container">
+    <div class="navbar__mobile" data-nav-mobile>
+      <a href="{% url 'home' %}" class="navbar__link">{% trans "Kryefaqja" %}</a>
+      <a href="{% url 'property_list' %}?transaction=sale" class="navbar__link">{% trans "Blej" %}</a>
+      <a href="{% url 'property_list' %}?transaction=rent" class="navbar__link">{% trans "Qira" %}</a>
+      <a href="{% url 'property_map' %}" class="navbar__link">{% trans "Harta" %}</a>
+      <a href="{% url 'agency_list' %}" class="navbar__link">{% trans "Agjencitë" %}</a>
+      <a href="{% url 'agent_list' %}" class="navbar__link">{% trans "Agjentët" %}</a>
+      <a href="{% url 'valuation' %}" class="navbar__link">{% trans "Vlerëso Pronën" %}</a>
+      <a href="{% url 'blog' %}" class="navbar__link">{% trans "Blog" %}</a>
+      <a href="{% url 'about' %}" class="navbar__link">{% trans "Rreth Nesh" %}</a>
+      <a href="{% url 'careers' %}" class="navbar__link">{% trans "Karriera" %}</a>
+      <a href="{% url 'contact' %}" class="navbar__link">{% trans "Kontakt" %}</a>
+    </div>
+  </div>
+</nav>

@@ -1,0 +1,36 @@
+{% extends "base/dashboard.html" %}
+{% load i18n %}
+
+{% block sidebar_role %}{% trans "Llogaria ime" %}{% endblock %}
+{% block role_label %}{% trans "Klient" %}{% endblock %}
+{% block logout_url %}{% url 'account:logout' %}{% endblock %}
+
+{% block user_menu %}
+  <a href="{% url 'account:profile' %}" class="dropdown__item"><i class="fas fa-user"></i>{% trans "Profili im" %}</a>
+  <a href="{% url 'home' %}" class="dropdown__item"><i class="fas fa-house"></i>{% trans "Faqja publike" %}</a>
+{% endblock %}
+
+{% block sidebar_nav %}
+  <span class="dash-sidebar__group">{% trans "Menaxhimi" %}</span>
+  <a href="{% url 'account:dashboard' %}" class="dash-nav-link {% if section == 'dashboard' %}is-active{% endif %}">
+    <i class="fas fa-gauge-high"></i>{% trans "Përmbledhje" %}
+  </a>
+  <a href="{% url 'account:favorites' %}" class="dash-nav-link {% if section == 'favorites' %}is-active{% endif %}">
+    <i class="fas fa-heart"></i>{% trans "Të preferuarat" %}
+    {% if favorites_count %}<span class="dash-nav-link__count">{{ favorites_count }}</span>{% endif %}
+  </a>
+  <a href="{% url 'account:inquiries' %}" class="dash-nav-link {% if section == 'inquiries' %}is-active{% endif %}">
+    <i class="fas fa-inbox"></i>{% trans "Kërkesat e mia" %}
+  </a>
+  <a href="{% url 'account:visits' %}" class="dash-nav-link {% if section == 'visits' %}is-active{% endif %}">
+    <i class="fas fa-calendar-check"></i>{% trans "Vizitat" %}
+  </a>
+
+  <span class="dash-sidebar__group">{% trans "Llogaria" %}</span>
+  <a href="{% url 'account:profile' %}" class="dash-nav-link {% if section == 'profile' %}is-active{% endif %}">
+    <i class="fas fa-user-gear"></i>{% trans "Profili" %}
+  </a>
+  <a href="{% url 'property_list' %}" class="dash-nav-link">
+    <i class="fas fa-magnifying-glass"></i>{% trans "Kërko prona" %}
+  </a>
+{% endblock %}

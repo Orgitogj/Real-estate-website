@@ -1,0 +1,99 @@
+{% extends "agency/_base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Agjentët" %} — ValorEstate{% endblock %}
+{% block page_title %}{% trans "Agjentët e agjencisë" %}{% endblock %}
+{% block page_sub %}<p class="dash-header__sub">{{ total }} {% trans "agjentë" %}</p>{% endblock %}
+
+{% block header_actions %}
+  <a href="{% url 'agency:export' 'agents' %}" class="btn btn--outline btn--sm"><i class="fas fa-file-csv"></i> {% trans "Eksporto" %}</a>
+  {% if access.can_modify %}
+    <a href="{% url 'agency:agent_add' %}" class="btn btn--primary btn--sm"><i class="fas fa-user-plus"></i> {% trans "Shto agjent" %}</a>
+  {% else %}
+    <span class="btn btn--primary btn--sm read-only-action"><i class="fas fa-user-plus"></i> {% trans "Shto agjent" %}</span>
+  {% endif %}
+{% endblock %}
+
+{% block content %}
+
+{% include "components/readonly_banner.html" %}
+
+<form method="get" class="table-toolbar">
+  <div class="table-toolbar__search">
+    <input type="search" name="q" class="input" value="{{ q }}" placeholder="{% trans 'Kërko agjent…' %}" data-search-input>
+  </div>
+  <span class="table-count"><strong>{{ total }}</strong> {% trans "rezultate" %}</span>
+</form>
+
+{% if agents %}
+  <div class="table-wrap">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>{% trans "Agjenti" %}</th>
+          <th>{% trans "Kontakti" %}</th>
+          <th>{% trans "Prona aktive" %}</th>
+          <th>{% trans "Kërkesa" %}</th>
+          <th>{% trans "Marrëveshje" %}</th>
+          <th>{% trans "Statusi" %}</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for agent in agents %}
+          <tr>
+            <td>
+              <div class="table__primary">
+                {% if agent.photo %}
+                  <img src="{{ agent.photo.url }}" alt="" class="avatar avatar--sm">
+                {% else %}
+                  <span class="avatar avatar--sm">{{ agent.full_name|initials }}</span>
+                {% endif %}
+                <div>
+                  <a href="{% url 'agent_detail' agent.pk %}" class="table__name">{{ agent.full_name }}</a>
+                  <span class="table__sub">{{ agent.role }}</span>
+                </div>
+              </div>
+            </td>
+            <td>
+              <span class="table__sub" style="display:block">{{ agent.email }}</span>
+              <span class="table__sub">{{ agent.phone }}</span>
+            </td>
+            <td style="font-weight:600">{{ agent.active_props }}</td>
+            <td class="table__sub">{{ agent.total_leads }}</td>
+            <td class="table__sub">{{ agent.total_deals }}</td>
+            <td>
+              <span class="badge badge--{% if agent.is_active %}success{% else %}muted{% endif %}">
+                {% if agent.is_active %}{% trans "Aktiv" %}{% else %}{% trans "Joaktiv" %}{% endif %}
+              </span>
+            </td>
+            <td class="table__actions">
+              {% if access.can_modify %}
+                <a href="{% url 'agency:agent_edit' agent.pk %}" class="icon-btn" title="{% trans 'Ndrysho' %}"><i class="fas fa-pen"></i></a>
+                <form method="post" action="{% url 'agency:agent_toggle' agent.pk %}" style="display:inline">
+                  {% csrf_token %}
+                  <button type="submit" class="icon-btn" title="{% trans 'Aktivizo/Çaktivizo' %}">
+                    <i class="fas fa-power-off"></i>
+                  </button>
+                </form>
+                <form method="post" action="{% url 'agency:agent_delete' agent.pk %}" style="display:inline"
+                      data-confirm="{% trans 'Të fshihet përfundimisht ky agjent dhe llogaria e tij?' %}">
+                  {% csrf_token %}
+                  <button type="submit" class="icon-btn" title="{% trans 'Fshi' %}"><i class="fas fa-trash"></i></button>
+                </form>
+              {% else %}
+                <span class="icon-btn read-only-action" aria-disabled="true"><i class="fas fa-pen"></i></span>
+                <span class="icon-btn read-only-action" aria-disabled="true"><i class="fas fa-power-off"></i></span>
+                <span class="icon-btn read-only-action" aria-disabled="true"><i class="fas fa-trash"></i></span>
+              {% endif %}
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% else %}
+  {% empty_state title=_("Asnjë agjent") message=_("Shtoni agjentin e parë për të filluar publikimin e pronave.") icon="fa-user-tie" %}
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,21 @@
+{% load static i18n %}<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>500 — ValorEstate</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    {% include "components/_css_public.html" %}
+</head>
+<body>
+  <div class="container">
+    <div class="error-page">
+      <div class="error-page__code">500</div>
+      <h1>{% trans "Diçka shkoi keq" %}</h1>
+      <p class="error-page__text">{% trans "Ndodhi një gabim i papritur në server. Ekipi ynë është njoftuar. Ju lutem provoni sërish pas pak." %}</p>
+      <a href="/" class="btn btn--primary mt-4"><i class="fas fa-house"></i> {% trans "Kthehu në kryefaqe" %}</a>
+    </div>
+  </div>
+</body>
+</html>

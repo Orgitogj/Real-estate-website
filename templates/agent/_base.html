@@ -1,0 +1,46 @@
+{% extends "base/dashboard.html" %}
+{% load i18n %}
+
+{% block sidebar_role %}{% trans "Paneli i agjentit" %}{% endblock %}
+{% block role_label %}{% trans "Agjent" %}{% endblock %}
+{% block logout_url %}{% url 'agent:logout' %}{% endblock %}
+
+{% block user_menu %}
+  <a href="{% url 'agent:profile' %}" class="dropdown__item"><i class="fas fa-user"></i>{% trans "Profili im" %}</a>
+  {% if agent %}
+    <a href="{% url 'agent_detail' agent.pk %}" class="dropdown__item"><i class="fas fa-eye"></i>{% trans "Profili publik" %}</a>
+  {% endif %}
+  <a href="{% url 'home' %}" class="dropdown__item"><i class="fas fa-house"></i>{% trans "Faqja publike" %}</a>
+{% endblock %}
+
+{% block sidebar_scope %}
+  {% if agent.agency %}
+  <div class="dash-sidebar__scope">
+    <span class="dash-sidebar__scope-label">{% trans "Agjencia" %}</span>
+    <span class="dash-sidebar__scope-value"><i class="fas fa-building-user" style="color:var(--gold)"></i> {{ agent.agency.name }}</span>
+  </div>
+  {% endif %}
+{% endblock %}
+
+{% block sidebar_nav %}
+  <span class="dash-sidebar__group">{% trans "Puna ime" %}</span>
+  <a href="{% url 'agent:dashboard' %}" class="dash-nav-link {% if section == 'dashboard' %}is-active{% endif %}">
+    <i class="fas fa-gauge-high"></i>{% trans "Përmbledhje" %}
+  </a>
+  <a href="{% url 'agent:properties' %}" class="dash-nav-link {% if section == 'properties' %}is-active{% endif %}">
+    <i class="fas fa-building"></i>{% trans "Pronat e mia" %}
+  </a>
+  <a href="{% url 'agent:leads' %}" class="dash-nav-link {% if section == 'leads' %}is-active{% endif %}">
+    <i class="fas fa-inbox"></i>{% trans "Kërkesat" %}
+    {% if leads_new %}<span class="dash-nav-link__count">{{ leads_new }}</span>{% endif %}
+  </a>
+  <a href="{% url 'agent:visits' %}" class="dash-nav-link {% if section == 'visits' %}is-active{% endif %}">
+    <i class="fas fa-calendar-check"></i>{% trans "Vizitat" %}
+    {% if visits_pending %}<span class="dash-nav-link__count">{{ visits_pending }}</span>{% endif %}
+  </a>
+
+  <span class="dash-sidebar__group">{% trans "Llogaria" %}</span>
+  <a href="{% url 'agent:profile' %}" class="dash-nav-link {% if section == 'profile' %}is-active{% endif %}">
+    <i class="fas fa-user-gear"></i>{% trans "Profili" %}
+  </a>
+{% endblock %}

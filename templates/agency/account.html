@@ -1,0 +1,115 @@
+{% extends "agency/_base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Llogaria" %} — ValorEstate{% endblock %}
+{% block page_title %}{% trans "Cilësimet e agjencisë" %}{% endblock %}
+{% block page_sub %}<p class="dash-header__sub">{{ agency.name }}</p>{% endblock %}
+
+{% block header_actions %}
+  <a href="{{ agency.get_absolute_url }}" class="btn btn--outline btn--sm" target="_blank" rel="noopener">
+    <i class="fas fa-eye"></i> {% trans "Faqja publike" %}
+  </a>
+{% endblock %}
+
+{% block content %}
+
+{% include "components/readonly_banner.html" %}
+
+<div class="panel-row panel-row--2-1">
+
+  <div class="card">
+    <div class="card__head"><span class="card__title"><i class="fas fa-building-user"></i> {% trans "Profili i agjencisë" %}</span></div>
+    <div class="card__body">
+      <form method="post" enctype="multipart/form-data" novalidate class="flex flex-col gap-4">
+        {% csrf_token %}
+        <input type="hidden" name="form_type" value="profile">
+
+        {% for error in profile_form.non_field_errors %}<div class="form-errors">{{ error }}</div>{% endfor %}
+
+        <div class="form-section">
+          <span class="form-section__title"><i class="fas fa-circle-info"></i> {% trans "Të dhënat bazë" %}</span>
+          <div class="form-grid form-grid--2">
+            {% field profile_form.name icon="fa-building" %}
+            {% field profile_form.nipt icon="fa-hashtag" %}
+            {% field profile_form.email icon="fa-envelope" %}
+            {% field profile_form.phone icon="fa-phone" %}
+            {% field profile_form.city icon="fa-city" %}
+            {% field profile_form.address icon="fa-location-dot" %}
+          </div>
+          {% field profile_form.description %}
+        </div>
+
+        <div class="form-section">
+          <span class="form-section__title"><i class="fas fa-image"></i> {% trans "Identiteti vizual" %}</span>
+          <div class="form-grid form-grid--2">
+            {% field profile_form.logo %}
+            {% field profile_form.cover %}
+          </div>
+        </div>
+
+        <div class="form-section">
+          <span class="form-section__title"><i class="fas fa-share-nodes"></i> {% trans "Prania online" %}</span>
+          <div class="form-grid form-grid--2">
+            {% field profile_form.website icon="fa-globe" %}
+            {% field profile_form.facebook %}
+            {% field profile_form.instagram %}
+            {% field profile_form.linkedin %}
+          </div>
+        </div>
+
+        <div class="form-actions">
+          {% if access.can_modify %}
+            <button type="submit" class="btn btn--primary"><i class="fas fa-floppy-disk"></i> {% trans "Ruaj profilin" %}</button>
+          {% else %}
+            <span class="btn btn--primary read-only-action"><i class="fas fa-floppy-disk"></i> {% trans "Ruaj profilin" %}</span>
+          {% endif %}
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="flex flex-col gap-5">
+    <div class="card card--pad text-center">
+      {% if agency.logo %}
+        <img src="{{ agency.logo.url }}" alt="{{ agency.name }}" class="avatar avatar--xl" style="margin:0 auto;object-fit:contain;background:var(--surface-alt)">
+      {% else %}
+        <span class="avatar avatar--xl" style="margin:0 auto">{{ agency.name|initials }}</span>
+      {% endif %}
+      <h3 class="mt-4" style="font-family:var(--font-body);font-size:var(--fs-md)">{{ agency.name }}</h3>
+      <p class="text-muted" style="font-size:var(--fs-sm)">{{ agency.email }}</p>
+      <div class="kv-list mt-5" style="text-align:left">
+        <div class="kv-list__row"><span class="kv-list__key">{% trans "Prona" %}</span><span class="kv-list__value">{{ stats.properties_total }}</span></div>
+        <div class="kv-list__row"><span class="kv-list__key">{% trans "Agjentë" %}</span><span class="kv-list__value">{{ stats.agents_total }}</span></div>
+        <div class="kv-list__row"><span class="kv-list__key">{% trans "Statusi" %}</span>
+          <span class="kv-list__value">
+            <span class="badge badge--{% if agency.is_active %}success{% else %}danger{% endif %}">
+              {% if agency.is_active %}{% trans "Aktive" %}{% else %}{% trans "Pezulluar" %}{% endif %}
+            </span>
+          </span>
+        </div>
+        <div class="kv-list__row"><span class="kv-list__key">{% trans "Regjistruar" %}</span><span class="kv-list__value">{{ agency.created_at|date:"d/m/Y" }}</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card__head"><span class="card__title"><i class="fas fa-lock"></i> {% trans "Fjalëkalimi" %}</span></div>
+      <div class="card__body">
+        <form method="post" novalidate class="flex flex-col gap-4">
+          {% csrf_token %}
+          <input type="hidden" name="form_type" value="password">
+          {% for error in password_form.non_field_errors %}<div class="form-errors">{{ error }}</div>{% endfor %}
+          {% field password_form.current_password icon="fa-lock" %}
+          {% field password_form.new_password icon="fa-key" %}
+          {% field password_form.confirm_password icon="fa-key" %}
+          {% if access.can_modify %}
+            <button type="submit" class="btn btn--dark btn--block"><i class="fas fa-shield-halved"></i> {% trans "Ndrysho fjalëkalimin" %}</button>
+          {% else %}
+            <span class="btn btn--dark btn--block read-only-action"><i class="fas fa-shield-halved"></i> {% trans "Ndrysho fjalëkalimin" %}</span>
+          {% endif %}
+        </form>
+      </div>
+    </div>
+  </div>
+
+</div>
+{% endblock %}

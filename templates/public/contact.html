@@ -1,0 +1,110 @@
+{% extends "base/public.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Kontakt" %} — ValorEstate{% endblock %}
+
+{% block content %}
+
+<section class="page-header">
+  <div class="container page-header__inner">
+    <nav class="breadcrumbs">
+      <a href="{% url 'home' %}">{% trans "Kryefaqja" %}</a>
+      <span class="breadcrumbs__sep">/</span>
+      <span>{% trans "Kontakt" %}</span>
+    </nav>
+    <h1>{% trans "Na shkruani" %}</h1>
+    <p class="page-header__lead">{% trans "Ekipi ynë përgjigjet brenda 24 orëve në ditët e punës." %}</p>
+  </div>
+</section>
+
+<section class="section section--sm">
+  <div class="container">
+    <div class="contact-grid">
+
+      <div class="card card--pad">
+        <h2 class="card__title mb-5"><i class="fas fa-envelope-open-text"></i> {% trans "Dërgoni një mesazh" %}</h2>
+
+        <form method="post" novalidate class="flex flex-col gap-4">
+          {% csrf_token %}
+          {{ form.website }}
+
+          {% for error in form.non_field_errors %}
+            <div class="form-errors">{{ error }}</div>
+          {% endfor %}
+
+          <div class="form-grid form-grid--2">
+            {% field form.name icon="fa-user" %}
+            {% field form.email icon="fa-envelope" %}
+            {% field form.phone icon="fa-phone" %}
+            {% field form.subject icon="fa-tag" %}
+          </div>
+
+          {% field form.message %}
+
+          <label class="check-row">
+            {{ form.privacy }}
+            <span style="font-size:var(--fs-sm)">
+              {% trans "Pranoj" %} <a href="{% url 'privacy_policy' %}" class="text-gold">{% trans "politikën e privatësisë" %}</a>
+            </span>
+          </label>
+          {% for error in form.privacy.errors %}
+            <span class="field__error"><i class="fas fa-circle-exclamation"></i>{{ error }}</span>
+          {% endfor %}
+
+          <button type="submit" class="btn btn--primary btn--lg">
+            <i class="fas fa-paper-plane"></i> {% trans "Dërgo mesazhin" %}
+          </button>
+        </form>
+      </div>
+
+      <aside class="flex flex-col gap-4">
+        <div class="contact-info">
+          <div class="contact-info__item">
+            <span class="contact-info__icon"><i class="fas fa-location-dot"></i></span>
+            <div>
+              <div class="contact-info__label">{% trans "Adresa" %}</div>
+              <div class="contact-info__value">{% trans "Rruga Myslym Shyri, Nr. 24" %}<br>{% trans "Tiranë, Shqipëri" %}</div>
+            </div>
+          </div>
+          <div class="contact-info__item">
+            <span class="contact-info__icon"><i class="fas fa-phone"></i></span>
+            <div>
+              <div class="contact-info__label">{% trans "Telefon" %}</div>
+              <div class="contact-info__value"><a href="tel:+355692963205">+355 69 296 3205</a></div>
+            </div>
+          </div>
+          <div class="contact-info__item">
+            <span class="contact-info__icon"><i class="fas fa-envelope"></i></span>
+            <div>
+              <div class="contact-info__label">{% trans "Email" %}</div>
+              <div class="contact-info__value"><a href="mailto:info@valorestate.com">info@valorestate.com</a></div>
+            </div>
+          </div>
+          <div class="contact-info__item">
+            <span class="contact-info__icon"><i class="fas fa-clock"></i></span>
+            <div>
+              <div class="contact-info__label">{% trans "Orari" %}</div>
+              <div class="contact-info__value">{% trans "E hënë – E premte: 09:00 – 18:00" %}<br>{% trans "E shtunë: 10:00 – 14:00" %}</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card card--pad">
+          <h3 class="card__title mb-4"><i class="fas fa-circle-question"></i> {% trans "Keni një pyetje tjetër?" %}</h3>
+          <div class="flex flex-col gap-3">
+            <a href="{% url 'valuation' %}" class="btn btn--outline btn--sm btn--block"><i class="fas fa-scale-balanced"></i> {% trans "Vlerëso pronën" %}</a>
+            <a href="{% url 'careers' %}" class="btn btn--outline btn--sm btn--block"><i class="fas fa-briefcase"></i> {% trans "Punësim" %}</a>
+            <a href="{% url 'agency:login' %}" class="btn btn--outline btn--sm btn--block"><i class="fas fa-building-user"></i> {% trans "Hyrje për agjenci" %}</a>
+          </div>
+        </div>
+
+        <iframe class="map-embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+                src="https://www.openstreetmap.org/export/embed.html?bbox=19.8087%2C41.3225%2C19.8287%2C41.3325&layer=mapnik&marker=41.3275%2C19.8187"
+                title="{% trans 'Harta e zyrës' %}"></iframe>
+      </aside>
+
+    </div>
+  </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends "base/auth.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Hyrje SuperAdmin" %} — ValorEstate{% endblock %}
+
+{% block aside_title %}{% trans "Kontrolli i plotë i platformës." %}{% endblock %}
+{% block aside_text %}{% trans "Shikoni çdo agjenci, pronë dhe kërkesë në platformë. Të dhënat e agjencive janë gjithnjë vetëm për lexim." %}{% endblock %}
+{% block aside_points %}
+  <li><i class="fas fa-circle-check"></i>{% trans "Mbikëqyrje e të gjitha agjencive" %}</li>
+  <li><i class="fas fa-lock"></i>{% trans "Akses read-only mbi të dhënat e agjencive" %}</li>
+  <li><i class="fas fa-circle-check"></i>{% trans "Raporte dhe eksporte të plota" %}</li>
+{% endblock %}
+
+{% block content %}
+<div class="auth-card">
+  <div class="auth-card__head">
+    <span class="badge badge--dark" style="align-self:flex-start">{% trans "SUPERADMIN" %}</span>
+    <h1 class="auth-card__title">{% trans "Paneli i platformës" %}</h1>
+    <p class="auth-card__sub">{% trans "Vetëm për administratorët e ValorEstate." %}</p>
+  </div>
+
+  {% if error %}
+    <div class="alert alert--error"><i class="fas fa-circle-exclamation"></i><span>{{ error }}</span></div>
+  {% endif %}
+
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {% field form.username icon="fa-user-shield" %}
+    {% field form.password icon="fa-lock" %}
+    <button type="submit" class="btn btn--dark btn--block btn--lg">
+      <i class="fas fa-shield-halved"></i> {% trans "Hyr" %}
+    </button>
+  </form>
+
+  <div class="auth-role-note">
+    <i class="fas fa-lock"></i>
+    <span>{% trans "SuperAdmin nuk mund të modifikojë kurrë të dhënat e një agjencie." %}</span>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,49 @@
+{% load static i18n %}<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}ValorEstate{% endblock %}</title>
+
+    <link rel="icon" href="{% static 'properties/img/logo.png' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+          integrity="sha384-/o6I2CkkWC//PSjvWC/eYN7l3xM3tJm8ZzVkCOfp//W05QcE3mlGskpoHB6XqI+B"
+          crossorigin="anonymous" referrerpolicy="no-referrer">
+    {% include "components/_css_public.html" %}
+</head>
+<body>
+
+<div class="auth-page">
+    <aside class="auth-page__aside">
+        <a href="{% url 'home' %}" class="auth-page__brand">
+            <img src="{% static 'properties/img/logo.png' %}" alt="ValorEstate" style="height:34px">
+            <span>Valor<span>Estate</span></span>
+        </a>
+
+        <div class="auth-page__pitch">
+            <h2>{% block aside_title %}{% trans "Pronat premium në një platformë të vetme." %}{% endblock %}</h2>
+            <p>{% block aside_text %}{% trans "Menaxhoni listimet, agjentët dhe klientët tuaj nga një panel i vetëm, i sigurt dhe i shpejtë." %}{% endblock %}</p>
+            <ul class="auth-page__points">
+                {% block aside_points %}
+                <li><i class="fas fa-circle-check"></i>{% trans "Listime të pakufizuara" %}</li>
+                <li><i class="fas fa-circle-check"></i>{% trans "Menaxhim agjentësh dhe kërkesash" %}</li>
+                <li><i class="fas fa-circle-check"></i>{% trans "Raporte dhe eksporte CSV" %}</li>
+                {% endblock %}
+            </ul>
+        </div>
+
+        <p style="font-size:.75rem;color:rgba(255,255,255,.45)">
+            © {% now "Y" %} ValorEstate. {% trans "Të gjitha të drejtat e rezervuara." %}
+        </p>
+    </aside>
+
+    <div class="auth-page__main">
+        {% block content %}{% endblock %}
+    </div>
+</div>
+
+<script type="module" src="{% static 'js/public.js' %}"></script>
+
+</body>
+</html>

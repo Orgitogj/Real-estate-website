@@ -1,0 +1,91 @@
+{% extends "agency/_base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Vlerësimet" %} — ValorEstate{% endblock %}
+{% block page_title %}{% trans "Kërkesat për vlerësim" %}{% endblock %}
+{% block page_sub %}<p class="dash-header__sub">{{ total }} {% trans "kërkesa" %}</p>{% endblock %}
+
+{% block header_actions %}
+  <a href="{% url 'agency:export' 'valuations' %}" class="btn btn--outline btn--sm"><i class="fas fa-file-csv"></i> {% trans "Eksporto" %}</a>
+{% endblock %}
+
+{% block content %}
+
+{% include "components/readonly_banner.html" %}
+
+<form method="get" class="table-toolbar">
+  <div class="table-toolbar__filters">
+    <div class="table-toolbar__search">
+      <input type="search" name="q" class="input" value="{{ q }}" placeholder="{% trans 'Emër, email ose adresë…' %}" data-search-input>
+    </div>
+    <select name="status" class="input select" data-inline-select style="min-width:190px">
+      <option value="">{% trans "Të gjitha statuset" %}</option>
+      {% for value, label in statuses %}
+        <option value="{{ value }}" {% if active_status == value %}selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <span class="table-count"><strong>{{ total }}</strong> {% trans "rezultate" %}</span>
+</form>
+
+{% if valuations %}
+  <div class="table-wrap">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>{% trans "Klienti" %}</th>
+          <th>{% trans "Prona" %}</th>
+          <th>{% trans "Adresa" %}</th>
+          <th>{% trans "Çmimi i pritur" %}</th>
+          <th>{% trans "Statusi" %}</th>
+          <th>{% trans "Data" %}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in valuations %}
+          <tr>
+            <td>
+              <div class="table__primary">
+                <span class="avatar avatar--sm">{{ item.full_name|initials }}</span>
+                <div>
+                  <span class="table__name">{{ item.full_name }}</span>
+                  <span class="table__sub">{{ item.email }} · {{ item.phone }}</span>
+                </div>
+              </div>
+            </td>
+            <td>
+              <span class="badge badge--muted">{{ item.get_prop_type_display }}</span>
+              <span class="table__sub" style="display:block;margin-top:4px">
+                {{ item.area }} m²{% if item.rooms %} · {{ item.rooms }}{% endif %}
+              </span>
+            </td>
+            <td class="table__sub">{{ item.address|truncatechars:40 }}</td>
+            <td style="font-weight:600">{% if item.expected_price %}{{ item.expected_price|money:"EUR" }}{% else %}—{% endif %}</td>
+            <td>
+              {% if access.can_modify %}
+                <form method="post" action="{% url 'agency:valuation_status' item.pk %}">
+                  {% csrf_token %}
+                  <select name="status" class="input select" data-inline-select
+                          style="min-width:150px;padding:6px 30px 6px 10px;font-size:var(--fs-xs)">
+                    {% for value, label in statuses %}
+                      <option value="{{ value }}" {% if item.status == value %}selected{% endif %}>{{ label }}</option>
+                    {% endfor %}
+                  </select>
+                </form>
+              {% else %}
+                <span class="badge badge--{{ item.status|status_tone }}">{{ item.get_status_display }}</span>
+              {% endif %}
+            </td>
+            <td class="table__sub">{{ item.created_at|date:"d/m/Y" }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  {% include "components/pagination.html" with page_obj=page_obj %}
+{% else %}
+  {% empty_state title=_("Asnjë kërkesë vlerësimi") message=_("Kërkesat e caktuara agjencisë suaj do të shfaqen këtu.") icon="fa-scale-balanced" %}
+{% endif %}
+
+{% endblock %}

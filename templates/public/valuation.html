@@ -1,0 +1,106 @@
+{% extends "base/public.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Vlerëso Pronën" %} — ValorEstate{% endblock %}
+
+{% block content %}
+
+<section class="page-header">
+  <div class="container page-header__inner">
+    <nav class="breadcrumbs">
+      <a href="{% url 'home' %}">{% trans "Kryefaqja" %}</a>
+      <span class="breadcrumbs__sep">/</span>
+      <span>{% trans "Vlerësim Prone" %}</span>
+    </nav>
+    <h1>{% trans "Sa vlen prona juaj?" %}</h1>
+    <p class="page-header__lead">{% trans "Plotësoni formularin dhe një agjent i licencuar do t'ju kthejë një vlerësim profesional brenda 48 orëve — pa asnjë kosto." %}</p>
+  </div>
+</section>
+
+<section class="section section--sm">
+  <div class="container">
+    <div class="split">
+
+      <div class="card card--pad">
+        <form method="post" novalidate class="flex flex-col gap-2">
+          {% csrf_token %}
+          {{ form.website }}
+
+          {% for error in form.non_field_errors %}
+            <div class="form-errors">{{ error }}</div>
+          {% endfor %}
+
+          <div class="form-section">
+            <span class="form-section__title"><i class="fas fa-house"></i> {% trans "Të dhënat e pronës" %}</span>
+            <div class="form-grid form-grid--2">
+              {% field form.prop_type %}
+              {% field form.rooms %}
+              {% field form.area %}
+              {% field form.period %}
+              {% field form.condition %}
+              {% field form.parking %}
+            </div>
+            {% field form.address icon="fa-location-dot" wrapper_class="field--full" %}
+            {% field form.expected_price icon="fa-tag" %}
+          </div>
+
+          <div class="form-section">
+            <span class="form-section__title"><i class="fas fa-user"></i> {% trans "Kontakti juaj" %}</span>
+            <div class="form-grid form-grid--2">
+              {% field form.first_name icon="fa-user" %}
+              {% field form.last_name icon="fa-user" %}
+              {% field form.email icon="fa-envelope" %}
+              {% field form.phone icon="fa-phone" %}
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn--primary btn--lg">
+              <i class="fas fa-scale-balanced"></i> {% trans "Kërko vlerësim falas" %}
+            </button>
+            <span class="text-muted" style="font-size:var(--fs-xs)">
+              <i class="fas fa-lock"></i> {% trans "Të dhënat tuaja nuk ndahen me palë të treta." %}
+            </span>
+          </div>
+        </form>
+      </div>
+
+      <aside class="flex flex-col gap-4 sticky-aside">
+        <div class="card card--pad">
+          <h3 class="card__title mb-4"><i class="fas fa-list-ol"></i> {% trans "Si funksionon" %}</h3>
+          <div class="steps" style="grid-template-columns:1fr;gap:var(--space-3)">
+            <div class="step" style="padding:var(--space-4)">
+              <span class="step__title">{% trans "Plotësoni formularin" %}</span>
+              <p class="step__text">{% trans "Na jepni të dhënat bazë të pronës dhe kontaktin tuaj." %}</p>
+            </div>
+            <div class="step" style="padding:var(--space-4)">
+              <span class="step__title">{% trans "Analiza e tregut" %}</span>
+              <p class="step__text">{% trans "Krahasojmë pronën tuaj me shitjet reale në të njëjtën zonë." %}</p>
+            </div>
+            <div class="step" style="padding:var(--space-4)">
+              <span class="step__title">{% trans "Merrni vlerësimin" %}</span>
+              <p class="step__text">{% trans "Një agjent ju kontakton brenda 48 orëve me raportin e plotë." %}</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="agent-box">
+          <div class="agent-box__head">
+            <span class="avatar avatar--lg"><i class="fas fa-headset"></i></span>
+            <div>
+              <div class="agent-box__name">{% trans "Keni pyetje?" %}</div>
+              <div class="agent-box__role">{% trans "Flisni me një agjent" %}</div>
+            </div>
+          </div>
+          <div class="agent-box__contact">
+            <a href="tel:+355692963205"><i class="fas fa-phone"></i>+355 69 296 3205</a>
+            <a href="mailto:info@valorestate.com"><i class="fas fa-envelope"></i>info@valorestate.com</a>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+</section>
+
+{% endblock %}

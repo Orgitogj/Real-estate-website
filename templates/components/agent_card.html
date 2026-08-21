@@ -1,0 +1,24 @@
+{% load i18n %}
+<a href="{% url 'agent_detail' agent.pk %}" class="agent-card">
+  <div class="agent-card__media">
+    {% if agent.photo %}
+      <img src="{{ agent.photo.url }}" alt="{{ agent.full_name }}" loading="lazy">
+    {% else %}
+      <div class="agent-card__placeholder">{{ agent.full_name|initials }}</div>
+    {% endif %}
+  </div>
+
+  <div class="agent-card__body">
+    <span class="agent-card__name">{{ agent.full_name }}</span>
+    <span class="agent-card__role">{{ agent.role }}</span>
+
+    {% if show_agency and agent.agency %}
+      <span class="text-muted" style="font-size:var(--fs-xs)">{{ agent.agency.name }}</span>
+    {% endif %}
+
+    <div class="agent-card__meta">
+      <span><i class="fas fa-building" style="color:var(--gold)"></i> {{ agent.listings_total|default:agent.get_active_listings }} {% trans "prona" %}</span>
+      <span><i class="fas fa-star" style="color:var(--gold)"></i> {{ agent.rating_display }}</span>
+    </div>
+  </div>
+</a>

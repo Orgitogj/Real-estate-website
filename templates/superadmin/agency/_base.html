@@ -1,0 +1,71 @@
+{% extends "superadmin/_base.html" %}
+{% load i18n %}
+
+{% block sidebar_scope %}
+<div class="dash-sidebar__scope">
+  <span class="dash-sidebar__scope-label">{% trans "Agjencia e selektuar" %}</span>
+  <span class="dash-sidebar__scope-value">
+    <i class="fas fa-lock" style="color:var(--gold)"></i> {{ agency.name|truncatechars:20 }}
+  </span>
+  <a href="{% url 'superadmin:agencies' %}" style="font-size:var(--fs-xs);color:var(--muted-light)">
+    <i class="fas fa-arrow-left"></i> {% trans "Ndrysho agjencinë" %}
+  </a>
+</div>
+{% endblock %}
+
+{% block page_sub %}
+  <p class="dash-header__sub">
+    <i class="fas fa-lock" style="color:var(--gold-dark)"></i>
+    {{ agency.name }} · {% trans "vetëm lexim" %}
+  </p>
+{% endblock %}
+
+{% block header_actions %}
+  <span class="readonly-badge"><i class="fas fa-eye"></i> {% trans "Read-only" %}</span>
+{% endblock %}
+
+{% block content %}
+
+{% include "components/readonly_banner.html" %}
+
+<div class="agency-hero">
+  {% if agency.logo %}
+    <img src="{{ agency.logo.url }}" alt="{{ agency.name }}" class="agency-hero__logo">
+  {% else %}
+    <span class="agency-hero__logo agency-hero__logo--placeholder">{{ agency.name|initials }}</span>
+  {% endif %}
+
+  <div class="agency-hero__body">
+    <div class="agency-hero__name">{{ agency.name }}</div>
+    <div class="agency-hero__meta">
+      <span><i class="fas fa-envelope"></i>{{ agency.email }}</span>
+      {% if agency.phone %}<span><i class="fas fa-phone"></i>{{ agency.phone }}</span>{% endif %}
+      {% if agency.city %}<span><i class="fas fa-location-dot"></i>{{ agency.city }}</span>{% endif %}
+      {% if agency.nipt %}<span><i class="fas fa-hashtag"></i>{{ agency.nipt }}</span>{% endif %}
+      <span><i class="fas fa-calendar"></i>{{ agency.created_at|date:"d/m/Y" }}</span>
+    </div>
+  </div>
+
+  <div class="agency-hero__actions">
+    <span class="badge badge--{% if agency.is_active %}success{% else %}danger{% endif %}">
+      {% if agency.is_active %}{% trans "Aktive" %}{% else %}{% trans "Pezulluar" %}{% endif %}
+    </span>
+    <a href="{{ agency.get_absolute_url }}" class="btn btn--outline btn--sm" target="_blank" rel="noopener"
+       style="color:#fff;border-color:rgba(255,255,255,.25)">
+      <i class="fas fa-external-link"></i> {% trans "Faqja publike" %}
+    </a>
+  </div>
+</div>
+
+<div class="dash-tabs">
+  {% for item in sections %}
+    <a href="{% url item.url agency.pk %}"
+       class="dash-tab {% if active_section == item.key %}is-active{% endif %}">
+      <i class="fas {{ item.icon }}"></i> {{ item.label }}
+    </a>
+  {% endfor %}
+</div>
+
+{% block workspace %}{% endblock %}
+
+{% endblock %}

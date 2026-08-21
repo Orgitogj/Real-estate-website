@@ -1,0 +1,86 @@
+{% extends "agency/_base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Klientët" %} — ValorEstate{% endblock %}
+{% block page_title %}{% trans "Klientët (CRM)" %}{% endblock %}
+{% block page_sub %}<p class="dash-header__sub">{{ total }} {% trans "klientë" %}</p>{% endblock %}
+
+{% block header_actions %}
+  <a href="{% url 'agency:export' 'clients' %}" class="btn btn--outline btn--sm"><i class="fas fa-file-csv"></i> {% trans "Eksporto" %}</a>
+  {% if access.can_modify %}
+    <a href="{% url 'agency:client_add' %}" class="btn btn--primary btn--sm"><i class="fas fa-plus"></i> {% trans "Shto klient" %}</a>
+  {% else %}
+    <span class="btn btn--primary btn--sm read-only-action"><i class="fas fa-plus"></i> {% trans "Shto klient" %}</span>
+  {% endif %}
+{% endblock %}
+
+{% block content %}
+
+{% include "components/readonly_banner.html" %}
+
+<form method="get" class="table-toolbar">
+  <div class="table-toolbar__search">
+    <input type="search" name="q" class="input" value="{{ q }}" placeholder="{% trans 'Emër, email ose telefon…' %}" data-search-input>
+  </div>
+  <span class="table-count"><strong>{{ total }}</strong> {% trans "rezultate" %}</span>
+</form>
+
+{% if clients %}
+  <div class="table-wrap">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>{% trans "Klienti" %}</th>
+          <th>{% trans "Agjenti" %}</th>
+          <th>{% trans "Prona me interes" %}</th>
+          <th>{% trans "Burimi" %}</th>
+          <th>{% trans "Statusi" %}</th>
+          <th>{% trans "Krijuar" %}</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for client in clients %}
+          <tr>
+            <td>
+              <div class="table__primary">
+                <span class="avatar avatar--sm">{{ client.name|initials }}</span>
+                <div>
+                  <span class="table__name">{{ client.name }}</span>
+                  <span class="table__sub">{{ client.email|default:"—" }}{% if client.phone %} · {{ client.phone }}{% endif %}</span>
+                </div>
+              </div>
+            </td>
+            <td class="table__sub">{{ client.agent.full_name|default:"—" }}</td>
+            <td class="table__sub">
+              {% if client.related_property %}{{ client.related_property.title|truncatechars:28 }}{% else %}—{% endif %}
+            </td>
+            <td><span class="badge badge--muted">{{ client.get_source_display }}</span></td>
+            <td><span class="badge badge--{{ client.status|status_tone }}">{{ client.get_status_display }}</span></td>
+            <td class="table__sub">{{ client.created_at|date:"d/m/Y" }}</td>
+            <td class="table__actions">
+              {% if access.can_modify %}
+                <a href="{% url 'agency:client_edit' client.pk %}" class="icon-btn" title="{% trans 'Ndrysho' %}"><i class="fas fa-pen"></i></a>
+                <form method="post" action="{% url 'agency:client_delete' client.pk %}" style="display:inline"
+                      data-confirm="{% trans 'Të fshihet ky klient?' %}">
+                  {% csrf_token %}
+                  <button type="submit" class="icon-btn" title="{% trans 'Fshi' %}"><i class="fas fa-trash"></i></button>
+                </form>
+              {% else %}
+                <span class="icon-btn read-only-action" aria-disabled="true"><i class="fas fa-pen"></i></span>
+                <span class="icon-btn read-only-action" aria-disabled="true"><i class="fas fa-trash"></i></span>
+              {% endif %}
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  {% include "components/pagination.html" with page_obj=page_obj %}
+{% else %}
+  {% url 'agency:client_add' as add_url %}
+  {% empty_state title=_("Asnjë klient në CRM") message=_("Shtoni klientët tuaj për të ndjekur interesimet dhe marrëveshjet.") icon="fa-users" action_url=add_url action_label=_("Shto klient") %}
+{% endif %}
+
+{% endblock %}

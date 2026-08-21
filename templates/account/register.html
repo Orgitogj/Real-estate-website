@@ -1,0 +1,52 @@
+{% extends "base/auth.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Regjistrohu" %} — ValorEstate{% endblock %}
+
+{% block aside_title %}{% trans "Filloni kërkimin tuaj sot." %}{% endblock %}
+{% block aside_text %}{% trans "Një llogari falas ju jep akses te të preferuarat, historiku i kërkesave dhe njoftime për prona të reja." %}{% endblock %}
+
+{% block content %}
+<div class="auth-card">
+  <div class="auth-card__head">
+    <h1 class="auth-card__title">{% trans "Krijoni llogarinë tuaj" %}</h1>
+    <p class="auth-card__sub">{% trans "Falas, pa asnjë detyrim." %}</p>
+  </div>
+
+  <form method="post" novalidate>
+    {% csrf_token %}
+
+    {% for error in form.non_field_errors %}
+      <div class="form-errors">{{ error }}</div>
+    {% endfor %}
+
+    <div class="form-grid form-grid--2">
+      {% field form.first_name icon="fa-user" %}
+      {% field form.last_name icon="fa-user" %}
+    </div>
+    {% field form.email icon="fa-envelope" %}
+    {% field form.phone icon="fa-phone" %}
+    {% field form.password icon="fa-lock" %}
+    {% field form.password2 icon="fa-lock" %}
+
+    <label class="check-row">
+      {{ form.terms }}
+      <span style="font-size:var(--fs-sm)">
+        {% trans "Pranoj" %} <a href="{% url 'terms_of_use' %}" class="text-gold">{% trans "kushtet" %}</a>
+        {% trans "dhe" %} <a href="{% url 'privacy_policy' %}" class="text-gold">{% trans "privatësinë" %}</a>
+      </span>
+    </label>
+    {% for error in form.terms.errors %}
+      <span class="field__error"><i class="fas fa-circle-exclamation"></i>{{ error }}</span>
+    {% endfor %}
+
+    <button type="submit" class="btn btn--primary btn--block btn--lg">
+      <i class="fas fa-user-plus"></i> {% trans "Krijo llogarinë" %}
+    </button>
+  </form>
+
+  <p class="auth-card__foot">
+    {% trans "Keni tashmë llogari?" %} <a href="{% url 'account:login' %}">{% trans "Hyni këtu" %}</a>
+  </p>
+</div>
+{% endblock %}

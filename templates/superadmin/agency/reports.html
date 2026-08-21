@@ -1,0 +1,155 @@
+{% extends "superadmin/agency/_base.html" %}
+{% load i18n %}
+
+{% block title %}{{ agency.name }} — {% trans "Raportet" %}{% endblock %}
+{% block page_title %}{% trans "Raportet e agjencisë" %}{% endblock %}
+
+{% block workspace %}
+
+<div class="table-toolbar">
+  <div class="segmented">
+    {% for key, label in reports %}
+      <a href="?report={{ key }}" class="segmented__item {% if report_key == key %}is-active{% endif %}">{{ label }}</a>
+    {% endfor %}
+  </div>
+</div>
+
+{% if report_key == 'properties' %}
+  <div class="stat-row">
+    {% stat_card _("Prona totale") report.total "fa-building" "default" %}
+    {% stat_card _("Aktive") report.active "fa-circle-check" "success" %}
+    {% stat_card _("Vlera totale") report.total_value|money:"EUR" "fa-coins" "info" %}
+    {% stat_card _("Shikime") report.total_views "fa-eye" "danger" %}
+  </div>
+
+  <div class="panel-row">
+    <div class="card card--pad">
+      <h3 class="card__title mb-4"><i class="fas fa-layer-group"></i> {% trans "Sipas llojit" %}</h3>
+      <div class="bar-chart">
+        {% for row in report.by_type %}
+          <div class="bar-chart__row">
+            <div class="bar-chart__head">
+              <span class="bar-chart__label">{{ row.label }}</span>
+              <span class="bar-chart__value">{{ row.total }} · {{ row.avg_price|money:"EUR" }}</span>
+            </div>
+            <div class="progress"><div class="progress__bar" style="width:{% widthratio row.total report.total|default:1 100 %}%"></div></div>
+          </div>
+        {% empty %}<p class="text-muted" style="font-size:var(--fs-sm)">{% trans "Asnjë e dhënë." %}</p>{% endfor %}
+      </div>
+    </div>
+
+    <div class="card card--pad">
+      <h3 class="card__title mb-4"><i class="fas fa-location-dot"></i> {% trans "Sipas qytetit" %}</h3>
+      <div class="bar-chart">
+        {% for row in report.by_city %}
+          <div class="bar-chart__row">
+            <div class="bar-chart__head">
+              <span class="bar-chart__label">{{ row.city }}</span>
+              <span class="bar-chart__value">{{ row.total }}</span>
+            </div>
+            <div class="progress"><div class="progress__bar" style="width:{% widthratio row.total report.total|default:1 100 %}%"></div></div>
+          </div>
+        {% empty %}<p class="text-muted" style="font-size:var(--fs-sm)">{% trans "Asnjë e dhënë." %}</p>{% endfor %}
+      </div>
+    </div>
+  </div>
+
+{% elif report_key == 'agents' %}
+  <div class="stat-row">
+    {% stat_card _("Agjentë") report.total "fa-user-tie" "default" %}
+    {% stat_card _("Aktivë") report.active "fa-circle-check" "success" %}
+  </div>
+  <div class="table-wrap">
+    <table class="table">
+      <thead>
+        <tr><th>{% trans "Agjenti" %}</th><th>{% trans "Email" %}</th><th>{% trans "Prona" %}</th><th>{% trans "Kërkesa" %}</th><th>{% trans "Marrëveshje" %}</th></tr>
+      </thead>
+      <tbody>
+        {% for row in report.rows %}
+          <tr>
+            <td><span class="table__name">{{ row.full_name }}</span></td>
+            <td class="table__sub">{{ row.email }}</td>
+            <td style="font-weight:600">{{ row.active_props }}</td>
+            <td class="table__sub">{{ row.total_leads }}</td>
+            <td class="table__sub">{{ row.total_deals }}</td>
+          </tr>
+        {% empty %}<tr><td colspan="5" class="text-muted">{% trans "Asnjë agjent." %}</td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+{% elif report_key == 'leads' %}
+  <div class="stat-row">
+    {% stat_card _("Kërkesa") report.total "fa-inbox" "default" %}
+    {% stat_card _("Të reja") report.new "fa-envelope" "danger" %}
+  </div>
+  <div class="card card--pad">
+    <h3 class="card__title mb-4"><i class="fas fa-chart-pie"></i> {% trans "Sipas statusit" %}</h3>
+    <div class="bar-chart">
+      {% for row in report.by_status %}
+        <div class="bar-chart__row">
+          <div class="bar-chart__head">
+            <span class="bar-chart__label">{{ row.label }}</span>
+            <span class="bar-chart__value">{{ row.total }}</span>
+          </div>
+          <div class="progress"><div class="progress__bar" style="width:{% widthratio row.total report.total|default:1 100 %}%"></div></div>
+        </div>
+      {% empty %}<p class="text-muted" style="font-size:var(--fs-sm)">{% trans "Asnjë e dhënë." %}</p>{% endfor %}
+    </div>
+  </div>
+
+{% elif report_key == 'valuations' %}
+  <div class="stat-row">
+    {% stat_card _("Vlerësime") report.total "fa-scale-balanced" "default" %}
+    {% stat_card _("Të reja") report.new "fa-envelope" "danger" %}
+  </div>
+
+{% elif report_key == 'deals' %}
+  <form method="get" class="card card--pad mb-4">
+    <input type="hidden" name="report" value="deals">
+    <div class="form-grid form-grid--3">
+      <div class="field">
+        <label class="field__label" for="rf">{% trans "Nga data" %}</label>
+        <input type="date" id="rf" name="from" class="input" value="{{ date_from }}">
+      </div>
+      <div class="field">
+        <label class="field__label" for="rt">{% trans "Deri në datë" %}</label>
+        <input type="date" id="rt" name="to" class="input" value="{{ date_to }}">
+      </div>
+      <div class="field">
+        <label class="field__label">&nbsp;</label>
+        <button type="submit" class="btn btn--primary"><i class="fas fa-filter"></i> {% trans "Apliko" %}</button>
+      </div>
+    </div>
+  </form>
+  <div class="stat-row">
+    {% stat_card _("Marrëveshje") report.total "fa-file-signature" "default" %}
+    {% stat_card _("Vlera totale") report.total_value|money:"EUR" "fa-coins" "success" %}
+    {% stat_card _("Arkëtuar") report.total_paid|money:"EUR" "fa-hand-holding-dollar" "info" %}
+    {% stat_card _("Për t'u arkëtuar") report.outstanding|money:"EUR" "fa-clock" "danger" %}
+  </div>
+
+{% else %}
+  <div class="stat-row">
+    {% stat_card _("Prona") report.properties_total "fa-building" "default" %}
+    {% stat_card _("Agjentë") report.agents_total "fa-user-tie" "info" %}
+    {% stat_card _("Kërkesa") report.leads_total "fa-inbox" "danger" %}
+    {% stat_card _("Marrëveshje") report.deals_total "fa-file-signature" "success" %}
+  </div>
+{% endif %}
+
+<div class="card card--pad">
+  <h3 class="card__title mb-4"><i class="fas fa-file-csv"></i> {% trans "Eksporto të dhënat e kësaj agjencie" %}</h3>
+  <p class="text-muted mb-4" style="font-size:var(--fs-xs)">
+    <i class="fas fa-lock"></i> {% trans "Eksporti është leximi i vetëm i lejuar për SuperAdmin dhe kufizohet te kjo agjenci." %}
+  </p>
+  <div class="export-grid">
+    {% for dataset in exports %}
+      <a href="{% url 'superadmin:agency_export' agency.pk dataset %}" class="export-card">
+        <i class="fas fa-download"></i> {{ dataset|capfirst }}
+      </a>
+    {% endfor %}
+  </div>
+</div>
+
+{% endblock %}

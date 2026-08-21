@@ -1,0 +1,98 @@
+{% extends "base/public.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Karriera" %} — ValorEstate{% endblock %}
+
+{% block content %}
+
+<section class="page-header">
+  <div class="container page-header__inner">
+    <nav class="breadcrumbs">
+      <a href="{% url 'home' %}">{% trans "Kryefaqja" %}</a>
+      <span class="breadcrumbs__sep">/</span>
+      <span>{% trans "Karriera" %}</span>
+    </nav>
+    <h1>{% trans "Ndërtoni karrierën tuaj me ne" %}</h1>
+    <p class="page-header__lead">{% trans "Kërkojmë njerëz që duan ta bëjnë tregun e pronave më transparent dhe më njerëzor." %}</p>
+  </div>
+</section>
+
+<section class="section section--sm">
+  <div class="container">
+    <div class="split">
+
+      <div class="flex flex-col gap-5">
+        <div class="section-head" style="margin-bottom:0">
+          <span class="eyebrow">{% trans "Pozicionet" %}</span>
+          <h2 style="font-size:var(--fs-2xl)">{% trans "Pozicionet e hapura" %}</h2>
+        </div>
+
+        {% for value, label in form.fields.position.choices %}
+          {% if value %}
+          <div class="job-card">
+            <div>
+              <div style="font-weight:600;color:var(--primary)">{{ label }}</div>
+              <div class="text-muted" style="font-size:var(--fs-sm)">
+                <i class="fas fa-location-dot" style="color:var(--gold)"></i> {% trans "Tiranë" %} ·
+                <i class="fas fa-clock" style="color:var(--gold)"></i> {% trans "Kohë e plotë" %}
+              </div>
+            </div>
+            <a href="#apply" class="btn btn--outline btn--sm">{% trans "Apliko" %} <i class="fas fa-arrow-right"></i></a>
+          </div>
+          {% endif %}
+        {% endfor %}
+
+        <div class="card card--pad mt-5">
+          <h3 class="card__title mb-4"><i class="fas fa-gift"></i> {% trans "Çfarë ofrojmë" %}</h3>
+          <ul class="feature-list">
+            <li><i class="fas fa-chart-line"></i> {% trans "Komision konkurrues" %}</li>
+            <li><i class="fas fa-graduation-cap"></i> {% trans "Trajnime të vazhdueshme" %}</li>
+            <li><i class="fas fa-laptop"></i> {% trans "CRM dhe mjete moderne" %}</li>
+            <li><i class="fas fa-users"></i> {% trans "Ekip mbështetës" %}</li>
+            <li><i class="fas fa-calendar-check"></i> {% trans "Orar fleksibël" %}</li>
+            <li><i class="fas fa-trophy"></i> {% trans "Bonus performance" %}</li>
+          </ul>
+        </div>
+      </div>
+
+      <aside class="sticky-aside" id="apply">
+        <div class="card card--pad">
+          <h3 class="card__title mb-5"><i class="fas fa-paper-plane"></i> {% trans "Aplikoni tani" %}</h3>
+
+          <form method="post" enctype="multipart/form-data" novalidate class="flex flex-col gap-4">
+            {% csrf_token %}
+            {{ form.website }}
+
+            {% for error in form.non_field_errors %}
+              <div class="form-errors">{{ error }}</div>
+            {% endfor %}
+
+            {% field form.first_name icon="fa-user" %}
+            {% field form.last_name icon="fa-user" %}
+            {% field form.email icon="fa-envelope" %}
+            {% field form.phone icon="fa-phone" %}
+            {% field form.position %}
+            {% field form.cv %}
+
+            <label class="check-row">
+              {{ form.privacy }}
+              <span style="font-size:var(--fs-sm)">
+                {% trans "Pranoj" %} <a href="{% url 'terms_of_use' %}" class="text-gold">{% trans "kushtet e përdorimit" %}</a>
+              </span>
+            </label>
+            {% for error in form.privacy.errors %}
+              <span class="field__error"><i class="fas fa-circle-exclamation"></i>{{ error }}</span>
+            {% endfor %}
+
+            <button type="submit" class="btn btn--primary btn--block">
+              <i class="fas fa-paper-plane"></i> {% trans "Dërgo aplikimin" %}
+            </button>
+          </form>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+</section>
+
+{% endblock %}

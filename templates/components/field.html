@@ -1,0 +1,18 @@
+<div class="field {% if field.errors %}field--invalid{% endif %} {{ wrapper_class }}">
+  {% if field.label %}
+    <label class="field__label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+  {% endif %}
+
+  <div class="field__control {% if icon %}field__control--icon{% endif %}">
+    {% if icon %}<i class="fas {{ icon }} field__icon"></i>{% endif %}
+    {{ field }}
+  </div>
+
+  {% if field.help_text %}
+    <span class="field__hint">{{ field.help_text }}</span>
+  {% endif %}
+
+  {% for error in field.errors %}
+    <span class="field__error"><i class="fas fa-circle-exclamation"></i>{{ error }}</span>
+  {% endfor %}
+</div>

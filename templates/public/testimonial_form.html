@@ -1,0 +1,94 @@
+{% extends "base/public.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Lini përshtypjen tuaj" %} — ValorEstate{% endblock %}
+
+{% block content %}
+
+<section class="page-header">
+  <div class="container page-header__inner">
+    <nav class="breadcrumbs">
+      <a href="{% url 'home' %}">{% trans "Kryefaqja" %}</a>
+      <span class="breadcrumbs__sep">/</span>
+      <span>{% trans "Përshtypje" %}</span>
+    </nav>
+    <h1>{% trans "Si ishte përvoja juaj?" %}</h1>
+    <p class="page-header__lead">{% trans "Përshtypja juaj i ndihmon klientët e tjerë të zgjedhin agjentin e duhur." %}</p>
+  </div>
+</section>
+
+<section class="section section--sm">
+  <div class="container">
+    <div class="split">
+
+      <div class="card card--pad">
+        <form method="post" novalidate class="flex flex-col gap-4">
+          {% csrf_token %}
+          {{ form.honeypot }}
+
+          {% for error in form.non_field_errors %}
+            <div class="form-errors">{{ error }}</div>
+          {% endfor %}
+
+          <div class="form-grid form-grid--2">
+            {% field form.client_name icon="fa-user" %}
+            {% field form.client_city icon="fa-location-dot" %}
+            {% field form.client_email icon="fa-envelope" %}
+            {% field form.client_phone icon="fa-phone" %}
+          </div>
+
+          <div class="form-grid form-grid--2">
+            {% field form.agent %}
+            {% field form.agent_label %}
+          </div>
+
+          <div class="field">
+            <span class="field__label">{{ form.rating.label }}</span>
+            <div class="flex gap-4 flex-wrap">
+              {% for radio in form.rating %}
+                <label class="check-row">{{ radio.tag }} <span style="color:var(--gold)">{{ radio.choice_label }}</span></label>
+              {% endfor %}
+            </div>
+            {% for error in form.rating.errors %}
+              <span class="field__error"><i class="fas fa-circle-exclamation"></i>{{ error }}</span>
+            {% endfor %}
+          </div>
+
+          {% field form.message %}
+
+          <button type="submit" class="btn btn--primary btn--lg">
+            <i class="fas fa-star"></i> {% trans "Dërgo përshtypjen" %}
+          </button>
+          <span class="text-muted" style="font-size:var(--fs-xs)">
+            <i class="fas fa-circle-info"></i> {% trans "Përshtypja publikohet pas miratimit nga ekipi ynë." %}
+          </span>
+        </form>
+      </div>
+
+      <aside class="flex flex-col gap-4 sticky-aside">
+        <h3 class="card__title"><i class="fas fa-quote-left"></i> {% trans "Përshtypjet e fundit" %}</h3>
+        {% for item in testimonials %}
+          <article class="testimonial-card">
+            <div class="rating">
+              {% for _ in item.stars_range %}<i class="fas fa-star"></i>{% endfor %}
+              {% for _ in item.empty_stars_range %}<i class="far fa-star rating__empty"></i>{% endfor %}
+            </div>
+            <p class="testimonial-card__quote" style="font-size:var(--fs-base)">“{{ item.preview }}”</p>
+            <div class="testimonial-card__author">
+              <span class="avatar avatar--sm">{{ item.client_name|initials }}</span>
+              <div>
+                <div class="testimonial-card__name">{{ item.client_name }}</div>
+                <div class="testimonial-card__meta">{{ item.client_city|default:"—" }}</div>
+              </div>
+            </div>
+          </article>
+        {% empty %}
+          {% empty_state title=_("Ende asnjë përshtypje") icon="fa-comment" %}
+        {% endfor %}
+      </aside>
+
+    </div>
+  </div>
+</section>
+
+{% endblock %}

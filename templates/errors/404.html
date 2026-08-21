@@ -1,0 +1,18 @@
+{% extends "base/public.html" %}
+{% load i18n %}
+
+{% block title %}404 — {% trans "Faqja nuk u gjet" %}{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="error-page">
+    <div class="error-page__code">404</div>
+    <h1>{% trans "Kjo faqe nuk ekziston" %}</h1>
+    <p class="error-page__text">{% trans "Prona mund të jetë hequr nga listimi ose linku është i gabuar." %}</p>
+    <div class="btn-group mt-4">
+      <a href="{% url 'property_list' %}" class="btn btn--primary"><i class="fas fa-building"></i> {% trans "Shfleto pronat" %}</a>
+      <a href="{% url 'home' %}" class="btn btn--outline">{% trans "Kryefaqja" %}</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

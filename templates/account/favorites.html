@@ -1,0 +1,34 @@
+{% extends "account/_base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Të preferuarat" %} — ValorEstate{% endblock %}
+{% block page_title %}{% trans "Të preferuarat" %}{% endblock %}
+{% block page_sub %}<p class="dash-header__sub">{{ total }} {% trans "prona të ruajtura" %}</p>{% endblock %}
+
+{% block header_actions %}
+  <a href="{% url 'property_list' %}" class="btn btn--primary btn--sm"><i class="fas fa-magnifying-glass"></i> {% trans "Kërko më shumë" %}</a>
+{% endblock %}
+
+{% block content %}
+{% if properties %}
+  <div class="grid grid--3">
+    {% for property in properties %}
+      <div class="flex flex-col gap-3">
+        {% property_card property favorite_ids %}
+        <form method="post" action="{% url 'account:favorite_remove' property.pk %}"
+              data-confirm="{% trans 'Ta heqim këtë pronë nga të preferuarat?' %}">
+          {% csrf_token %}
+          <button type="submit" class="btn btn--danger btn--sm btn--block">
+            <i class="fas fa-trash"></i> {% trans "Hiq nga të preferuarat" %}
+          </button>
+        </form>
+      </div>
+    {% endfor %}
+  </div>
+
+  {% include "components/pagination.html" with page_obj=page_obj %}
+{% else %}
+  {% url 'property_list' as browse_url %}
+  {% empty_state title=_("Nuk keni ruajtur asnjë pronë") message=_("Klikoni ikonën e zemrës në çdo listim për ta gjetur shpejt këtu më vonë.") icon="fa-heart" action_url=browse_url action_label=_("Shfleto pronat") %}
+{% endif %}
+{% endblock %}

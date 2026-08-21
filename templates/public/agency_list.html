@@ -1,0 +1,51 @@
+{% extends "base/public.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Agjencitë" %} — ValorEstate{% endblock %}
+
+{% block content %}
+
+<section class="page-header">
+  <div class="container page-header__inner">
+    <nav class="breadcrumbs">
+      <a href="{% url 'home' %}">{% trans "Kryefaqja" %}</a>
+      <span class="breadcrumbs__sep">/</span>
+      <span>{% trans "Agjencitë" %}</span>
+    </nav>
+    <h1>{% trans "Agjencitë partnere" %}</h1>
+    <p class="page-header__lead">{% trans "Kompani imobiliare të verifikuara që publikojnë listimet e tyre në ValorEstate." %}</p>
+  </div>
+</section>
+
+<section class="section section--sm">
+  <div class="container">
+
+    <form method="get" class="card card--pad mb-6">
+      <div class="flex gap-3 flex-wrap items-end">
+        <div class="field flex-1" style="min-width:260px">
+          <label class="field__label" for="ag-q">{% trans "Kërko agjenci" %}</label>
+          <div class="field__control field__control--icon">
+            <i class="fas fa-magnifying-glass field__icon"></i>
+            <input type="search" id="ag-q" name="q" class="input" value="{{ q }}" placeholder="{% trans 'Emri ose qyteti' %}">
+          </div>
+        </div>
+        <button type="submit" class="btn btn--primary"><i class="fas fa-magnifying-glass"></i> {% trans "Kërko" %}</button>
+      </div>
+    </form>
+
+    <div class="results-bar" style="padding-top:0">
+      <div class="results-bar__count"><strong>{{ total }}</strong> {% trans "agjenci" %}</div>
+    </div>
+
+    {% if agencies %}
+      <div class="grid grid--2">
+        {% for agency in agencies %}{% agency_card agency %}{% endfor %}
+      </div>
+    {% else %}
+      {% empty_state title=_("Asnjë agjenci nuk u gjet") message=_("Provoni një emër ose qytet tjetër.") icon="fa-building-user" %}
+    {% endif %}
+
+  </div>
+</section>
+
+{% endblock %}

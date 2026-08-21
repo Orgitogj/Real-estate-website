@@ -1,0 +1,30 @@
+{% load i18n %}
+{% if page_obj.paginator.num_pages > 1 %}
+<nav class="pagination" aria-label="{% trans 'Faqet' %}">
+
+  <a href="{% if page_obj.has_previous %}?{% if querystring %}{{ querystring }}&{% endif %}page={{ page_obj.previous_page_number }}{% else %}#{% endif %}"
+     class="pagination__link {% if not page_obj.has_previous %}is-disabled{% endif %}"
+     aria-label="{% trans 'Faqja e mëparshme' %}">
+    <i class="fas fa-chevron-left"></i>
+  </a>
+
+  {% for num in page_obj.paginator.page_range %}
+    {% if num == page_obj.number %}
+      <span class="pagination__link is-active" aria-current="page">{{ num }}</span>
+    {% elif num > page_obj.number|add:"-3" and num < page_obj.number|add:"3" %}
+      <a href="?{% if querystring %}{{ querystring }}&{% endif %}page={{ num }}" class="pagination__link">{{ num }}</a>
+    {% elif num == 1 or num == page_obj.paginator.num_pages %}
+      <a href="?{% if querystring %}{{ querystring }}&{% endif %}page={{ num }}" class="pagination__link">{{ num }}</a>
+    {% elif num == page_obj.number|add:"-3" or num == page_obj.number|add:"3" %}
+      <span class="pagination__gap">…</span>
+    {% endif %}
+  {% endfor %}
+
+  <a href="{% if page_obj.has_next %}?{% if querystring %}{{ querystring }}&{% endif %}page={{ page_obj.next_page_number }}{% else %}#{% endif %}"
+     class="pagination__link {% if not page_obj.has_next %}is-disabled{% endif %}"
+     aria-label="{% trans 'Faqja tjetër' %}">
+    <i class="fas fa-chevron-right"></i>
+  </a>
+
+</nav>
+{% endif %}

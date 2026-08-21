@@ -1,0 +1,290 @@
+{% extends "base/public.html" %}
+{% load static i18n %}
+
+{% block title %}ValorEstate — {% trans "Prona premium në Shqipëri" %}{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+  <img src="{% static 'properties/img/hero-bg.jpg' %}" alt="" class="hero__bg">
+  <div class="container hero__inner">
+
+    <div class="hero__content">
+      <span class="eyebrow eyebrow--light">{% trans "Platforma premium imobiliare" %}</span>
+      <h1 class="hero__title">
+        {% trans "Gjeni pronën" %} <em>{% trans "që ju përfaqëson" %}</em>
+      </h1>
+      <p class="hero__lead">
+        {% trans "Mbi mijëra listime nga agjenci të verifikuara në të gjithë Shqipërinë. Kërkim i saktë, agjentë profesionistë dhe transparencë e plotë." %}
+      </p>
+
+      <div class="hero__stats">
+        <div>
+          <div class="hero__stat-value">{{ stats.properties_live }}</div>
+          <div class="hero__stat-label">{% trans "Prona aktive" %}</div>
+        </div>
+        <div>
+          <div class="hero__stat-value">{{ stats.agencies_active }}</div>
+          <div class="hero__stat-label">{% trans "Agjenci partnere" %}</div>
+        </div>
+        <div>
+          <div class="hero__stat-value">{{ stats.agents_active }}</div>
+          <div class="hero__stat-label">{% trans "Agjentë" %}</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero__search">
+      {% include "components/search_form.html" %}
+    </div>
+
+  </div>
+</section>
+
+<section class="section section--alt">
+  <div class="container">
+    <div class="section-head section-head--center">
+      <span class="eyebrow">{% trans "Kategoritë" %}</span>
+      <h2 class="section-head__title">{% trans "Shfletoni sipas llojit të pronës" %}</h2>
+      <p class="section-head__sub">{% trans "Çdo kategori përditësohet automatikisht nga listimet aktive të agjencive tona." %}</p>
+    </div>
+
+    <div class="type-tiles">
+      {% for item in type_counts %}
+        <a href="{% url 'property_list' %}?type={{ item.key }}" class="type-tile">
+          <span class="type-tile__icon">
+            <i class="fas {% if item.key == 'apartment' %}fa-building{% elif item.key == 'house' %}fa-house{% elif item.key == 'villa' %}fa-house-chimney-window{% elif item.key == 'land' %}fa-mountain-sun{% elif item.key == 'office' %}fa-briefcase{% elif item.key == 'shop' %}fa-store{% elif item.key == 'commercial' %}fa-warehouse{% else %}fa-square-parking{% endif %}"></i>
+          </span>
+          <span class="type-tile__name">{{ item.label }}</span>
+          <span class="type-tile__count">{{ item.total }} {% trans "prona" %}</span>
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head section-head--split">
+      <div>
+        <span class="eyebrow">{% trans "Të zgjedhura" %}</span>
+        <h2 class="section-head__title">{% trans "Pronat premium të javës" %}</h2>
+      </div>
+      <a href="{% url 'property_list' %}" class="btn btn--outline btn--sm">
+        {% trans "Shiko të gjitha" %} <i class="fas fa-arrow-right"></i>
+      </a>
+    </div>
+
+    {% if featured_properties %}
+      <div class="grid grid--auto">
+        {% for property in featured_properties %}
+          {% property_card property favorite_ids %}
+        {% endfor %}
+      </div>
+    {% else %}
+      {% empty_state title=_("Ende asnjë pronë e publikuar") message=_("Sapo agjencitë të shtojnë listimet e para, ato do të shfaqen këtu.") icon="fa-building" %}
+    {% endif %}
+  </div>
+</section>
+
+{% if city_counts %}
+<section class="section section--dark">
+  <div class="container">
+    <div class="section-head section-head--center">
+      <span class="eyebrow eyebrow--light">{% trans "Lokacionet" %}</span>
+      <h2 class="section-head__title">{% trans "Kërkoni sipas qytetit" %}</h2>
+    </div>
+
+    <div class="city-grid">
+      {% for item in city_counts %}
+        <a href="{% url 'property_list' %}?city={{ item.city|urlencode }}" class="city-tile">
+          <div class="city-tile__body">
+            <div class="city-tile__name">{{ item.city }}</div>
+            <div class="city-tile__count">{{ item.total }} {% trans "prona aktive" %}</div>
+          </div>
+        </a>
+      {% endfor %}
+    </div>
+
+    <div class="feature-strip mt-6" style="padding-top:var(--space-7);border-top:1px solid var(--border-dark)">
+      <div class="feature-item">
+        <span class="feature-item__icon"><i class="fas fa-shield-halved"></i></span>
+        <div>
+          <div class="feature-item__title">{% trans "Agjenci të verifikuara" %}</div>
+          <p class="feature-item__text">{% trans "Çdo agjenci kalon nëpër verifikim përpara se të publikojë." %}</p>
+        </div>
+      </div>
+      <div class="feature-item">
+        <span class="feature-item__icon"><i class="fas fa-magnifying-glass-chart"></i></span>
+        <div>
+          <div class="feature-item__title">{% trans "Kërkim i saktë" %}</div>
+          <p class="feature-item__text">{% trans "Filtrat kombinohen në bazën e të dhënave — rezultate reale, gjithnjë." %}</p>
+        </div>
+      </div>
+      <div class="feature-item">
+        <span class="feature-item__icon"><i class="fas fa-map-location-dot"></i></span>
+        <div>
+          <div class="feature-item__title">{% trans "Kërkim në hartë" %}</div>
+          <p class="feature-item__text">{% trans "Lëvizni hartën dhe shihni vetëm pronat në zonën që ju intereson." %}</p>
+        </div>
+      </div>
+      <div class="feature-item">
+        <span class="feature-item__icon"><i class="fas fa-scale-balanced"></i></span>
+        <div>
+          <div class="feature-item__title">{% trans "Vlerësim falas" %}</div>
+          <p class="feature-item__text">{% trans "Merrni një vlerësim profesional të pronës suaj brenda 48 orëve." %}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="section">
+  <div class="container">
+    <div class="section-head section-head--split">
+      <div>
+        <span class="eyebrow">{% trans "Të fundit" %}</span>
+        <h2 class="section-head__title">{% trans "Listimet më të reja" %}</h2>
+      </div>
+      <a href="{% url 'property_list' %}?sort=newest" class="btn btn--outline btn--sm">
+        {% trans "Të gjitha" %} <i class="fas fa-arrow-right"></i>
+      </a>
+    </div>
+
+    <div class="grid grid--auto">
+      {% for property in latest_properties %}
+        {% property_card property favorite_ids %}
+      {% empty %}
+        {% empty_state title=_("Ende asnjë listim") icon="fa-building" %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% if agencies %}
+<section class="section section--alt">
+  <div class="container">
+    <div class="section-head section-head--split">
+      <div>
+        <span class="eyebrow">{% trans "Partnerët tanë" %}</span>
+        <h2 class="section-head__title">{% trans "Agjencitë në platformë" %}</h2>
+      </div>
+      <a href="{% url 'agency_list' %}" class="btn btn--outline btn--sm">{% trans "Të gjitha agjencitë" %} <i class="fas fa-arrow-right"></i></a>
+    </div>
+
+    <div class="grid grid--3">
+      {% for agency in agencies %}{% agency_card agency %}{% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if agents %}
+<section class="section">
+  <div class="container">
+    <div class="section-head section-head--split">
+      <div>
+        <span class="eyebrow">{% trans "Ekipi" %}</span>
+        <h2 class="section-head__title">{% trans "Agjentët tanë kryesorë" %}</h2>
+      </div>
+      <a href="{% url 'agent_list' %}" class="btn btn--outline btn--sm">{% trans "Të gjithë agjentët" %} <i class="fas fa-arrow-right"></i></a>
+    </div>
+
+    <div class="grid grid--4">
+      {% for agent in agents %}{% agent_card agent %}{% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if testimonials %}
+<section class="section section--alt">
+  <div class="container">
+    <div class="section-head section-head--center">
+      <span class="eyebrow">{% trans "Përshtypjet" %}</span>
+      <h2 class="section-head__title">{% trans "Çfarë thonë klientët tanë" %}</h2>
+    </div>
+
+    <div class="grid grid--3">
+      {% for item in testimonials %}
+        <article class="testimonial-card">
+          <div class="rating">
+            {% for _ in item.stars_range %}<i class="fas fa-star"></i>{% endfor %}
+            {% for _ in item.empty_stars_range %}<i class="far fa-star rating__empty"></i>{% endfor %}
+          </div>
+          <p class="testimonial-card__quote">“{{ item.preview }}”</p>
+          <div class="testimonial-card__author">
+            <span class="avatar avatar--sm">{{ item.client_name|initials }}</span>
+            <div>
+              <div class="testimonial-card__name">{{ item.client_name }}</div>
+              <div class="testimonial-card__meta">
+                {{ item.client_city|default:"—" }}{% if item.agent_display != '—' %} · {{ item.agent_display }}{% endif %}
+              </div>
+            </div>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+
+    <div class="text-center mt-6">
+      <a href="{% url 'testimonial_submit' %}" class="btn btn--outline-gold">
+        <i class="fas fa-pen"></i> {% trans "Lini përshtypjen tuaj" %}
+      </a>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if posts %}
+<section class="section">
+  <div class="container">
+    <div class="section-head section-head--split">
+      <div>
+        <span class="eyebrow">{% trans "Blog" %}</span>
+        <h2 class="section-head__title">{% trans "Këshilla dhe lajme nga tregu" %}</h2>
+      </div>
+      <a href="{% url 'blog' %}" class="btn btn--outline btn--sm">{% trans "Të gjitha artikujt" %} <i class="fas fa-arrow-right"></i></a>
+    </div>
+
+    <div class="grid grid--3">
+      {% for post in posts %}
+        <a href="{{ post.get_absolute_url }}" class="post-card">
+          <div class="post-card__media">
+            {% if post.image %}
+              <img src="{{ post.image.url }}" alt="{{ post.title }}" loading="lazy">
+            {% else %}
+              <div class="property-card__placeholder" style="background:var(--primary-light)"><i class="fas fa-newspaper"></i></div>
+            {% endif %}
+          </div>
+          <div class="post-card__body">
+            {% if post.category %}<span class="badge badge--muted">{{ post.category.name }}</span>{% endif %}
+            <span class="post-card__title clamp-2">{{ post.title }}</span>
+            <p class="text-muted clamp-2" style="font-size:var(--fs-sm)">{{ post.excerpt }}</p>
+            <div class="post-card__meta">
+              <span><i class="far fa-calendar"></i> {{ post.created_at|date:"d/m/Y" }}</span>
+              <span><i class="far fa-eye"></i> {{ post.views }}</span>
+            </div>
+          </div>
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="cta-band">
+  <div class="container cta-band__inner">
+    <div>
+      <span class="eyebrow eyebrow--light">{% trans "Keni një pronë?" %}</span>
+      <h2 class="cta-band__title">{% trans "Zbuloni sa vlen prona juaj sot" %}</h2>
+      <p class="cta-band__text">{% trans "Plotësoni formularin dhe një nga agjentët tanë do t'ju kthejë një vlerësim profesional brenda 48 orëve — pa asnjë kosto." %}</p>
+    </div>
+    <div class="btn-group">
+      <a href="{% url 'valuation' %}" class="btn btn--primary btn--lg"><i class="fas fa-scale-balanced"></i> {% trans "Vlerëso pronën" %}</a>
+      <a href="{% url 'contact' %}" class="btn btn--outline" style="color:#fff;border-color:rgba(255,255,255,.3)">{% trans "Na kontaktoni" %}</a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

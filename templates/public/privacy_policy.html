@@ -1,0 +1,52 @@
+{% extends "base/public.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Politika e Privatësisë" %} — ValorEstate{% endblock %}
+
+{% block content %}
+
+<section class="page-header">
+  <div class="container page-header__inner">
+    <nav class="breadcrumbs">
+      <a href="{% url 'home' %}">{% trans "Kryefaqja" %}</a>
+      <span class="breadcrumbs__sep">/</span>
+      <span>{% trans "Privatësia" %}</span>
+    </nav>
+    <h1>{% trans "Politika e Privatësisë" %}</h1>
+    <p class="page-header__lead">{% trans "Përditësuar së fundmi:" %} {% now "d/m/Y" %}</p>
+  </div>
+</section>
+
+<section class="section section--sm">
+  <div class="container container--narrow">
+    <div class="card card--pad prose">
+      <h2>{% trans "1. Të dhënat që mbledhim" %}</h2>
+      <p>{% trans "Mbledhim vetëm të dhënat që ju na jepni vullnetarisht: emri, email-i, numri i telefonit dhe mesazhet që dërgoni përmes formularëve tanë. Ruajmë gjithashtu adresën IP për mbrojtje nga spam-i." %}</p>
+
+      <h2>{% trans "2. Si i përdorim" %}</h2>
+      <ul>
+        <li>{% trans "Për t'ju përgjigjur kërkesave dhe pyetjeve tuaja." %}</li>
+        <li>{% trans "Për t'ju lidhur me agjentin ose agjencinë përgjegjëse për një pronë." %}</li>
+        <li>{% trans "Për të ruajtur pronat tuaja të preferuara nëse keni një llogari." %}</li>
+        <li>{% trans "Për të përmirësuar shërbimin dhe përvojën në platformë." %}</li>
+      </ul>
+
+      <h2>{% trans "3. Ndarja me palë të treta" %}</h2>
+      <p>{% trans "Të dhënat tuaja i ndajmë vetëm me agjencinë ose agjentin që lidhet me kërkesën tuaj konkrete. Nuk i shesim dhe nuk i ndajmë të dhënat tuaja për qëllime marketingu me palë të treta." %}</p>
+
+      <h2>{% trans "4. Cookies" %}</h2>
+      <p>{% trans "Përdorim cookies teknike për sesionin, gjuhën e zgjedhur dhe sigurinë (CSRF). Këto janë të domosdoshme për funksionimin e faqes." %}</p>
+
+      <h2>{% trans "5. Të drejtat tuaja" %}</h2>
+      <p>{% trans "Keni të drejtë të kërkoni akses, korrigjim ose fshirje të të dhënave tuaja. Na shkruani në info@valorestate.com dhe do t'ju përgjigjemi brenda 30 ditëve." %}</p>
+
+      <h2>{% trans "6. Siguria" %}</h2>
+      <p>{% trans "Të dhënat ruhen në serverë të mbrojtur. Aksesi kufizohet sipas rolit: çdo agjenci sheh vetëm të dhënat e veta." %}</p>
+
+      <h2>{% trans "7. Kontakti" %}</h2>
+      <p>{% trans "Për çdo pyetje rreth privatësisë:" %} <a href="mailto:info@valorestate.com">info@valorestate.com</a></p>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

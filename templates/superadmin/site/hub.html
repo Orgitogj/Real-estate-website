@@ -1,0 +1,66 @@
+{% extends "superadmin/_base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Qendra e moderimit" %} — ValorEstate{% endblock %}
+{% block page_title %}{% trans "Qendra e moderimit" %}{% endblock %}
+{% block page_sub %}<p class="dash-header__sub">{% trans "Përmbajtja publike e faqes — jo të dhëna agjencie" %}</p>{% endblock %}
+
+{% block content %}
+
+<div class="alert alert--info">
+  <i class="fas fa-circle-info"></i>
+  <span>{% trans "Këtu menaxhoni përmbajtjen e platformës (blog, përshtypje, mesazhe, aplikime). Të dhënat operative të agjencive mbeten të paprekshme." %}</span>
+</div>
+
+<div class="hub-grid">
+  <a href="{% url 'superadmin:messages' %}" class="hub-card">
+    <span class="hub-card__icon"><i class="fas fa-envelope"></i></span>
+    <span class="hub-card__title">{% trans "Mesazhet e kontaktit" %}</span>
+    <span class="hub-card__text">{% trans "Mesazhet nga forma publike e kontaktit." %}</span>
+    <span class="hub-card__count">{{ counts.messages_new }} {% trans "të reja" %}</span>
+  </a>
+
+  <a href="{% url 'superadmin:testimonials' %}" class="hub-card">
+    <span class="hub-card__icon"><i class="fas fa-star"></i></span>
+    <span class="hub-card__title">{% trans "Përshtypjet" %}</span>
+    <span class="hub-card__text">{% trans "Aprovoni ose refuzoni përshtypjet e klientëve." %}</span>
+    <span class="hub-card__count">{{ counts.testimonials_new }} {% trans "në pritje" %}</span>
+  </a>
+
+  <a href="{% url 'superadmin:comments' %}" class="hub-card">
+    <span class="hub-card__icon"><i class="fas fa-comments"></i></span>
+    <span class="hub-card__title">{% trans "Komentet e blogut" %}</span>
+    <span class="hub-card__text">{% trans "Moderoni komentet përpara publikimit." %}</span>
+    <span class="hub-card__count">{{ counts.comments_new }} {% trans "në pritje" %}</span>
+  </a>
+
+  <a href="{% url 'superadmin:applications' %}" class="hub-card">
+    <span class="hub-card__icon"><i class="fas fa-briefcase"></i></span>
+    <span class="hub-card__title">{% trans "Aplikimet për punë" %}</span>
+    <span class="hub-card__text">{% trans "Shqyrtoni CV-të dhe përditësoni statuset." %}</span>
+    <span class="hub-card__count">{{ counts.applications_new }} {% trans "të reja" %}</span>
+  </a>
+
+  <a href="{% url 'superadmin:valuations' %}" class="hub-card">
+    <span class="hub-card__icon"><i class="fas fa-scale-balanced"></i></span>
+    <span class="hub-card__title">{% trans "Kërkesat për vlerësim" %}</span>
+    <span class="hub-card__text">{% trans "Kërkesat e ardhura nga faqja publike." %}</span>
+    <span class="hub-card__count">{{ counts.valuations_new }} {% trans "të reja" %}</span>
+  </a>
+
+  <a href="{% url 'superadmin:blog_posts' %}" class="hub-card">
+    <span class="hub-card__icon"><i class="fas fa-newspaper"></i></span>
+    <span class="hub-card__title">{% trans "Blogu" %}</span>
+    <span class="hub-card__text">{% trans "Krijoni dhe publikoni artikuj." %}</span>
+    <span class="hub-card__count">{{ counts.posts_total }} {% trans "artikuj" %}</span>
+  </a>
+
+  <a href="{% url 'superadmin:blog_categories' %}" class="hub-card">
+    <span class="hub-card__icon"><i class="fas fa-folder"></i></span>
+    <span class="hub-card__title">{% trans "Kategoritë e blogut" %}</span>
+    <span class="hub-card__text">{% trans "Organizoni artikujt sipas temave." %}</span>
+    <span class="hub-card__count"><i class="fas fa-arrow-right"></i> {% trans "Hap" %}</span>
+  </a>
+</div>
+
+{% endblock %}

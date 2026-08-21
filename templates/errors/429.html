@@ -1,0 +1,19 @@
+{% extends "base/public.html" %}
+{% load i18n %}
+
+{% block title %}429 — {% trans "Shumë kërkesa" %}{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="error-page">
+    <div class="error-page__code">429</div>
+    <h1>{% trans "Shumë kërkesa" %}</h1>
+    <p class="error-page__text">
+      {% if message %}{{ message }}{% else %}{% trans "Keni bërë shumë kërkesa. Ju lutem prisni pak para se të provoni përsëri." %}{% endif %}
+    </p>
+    <div class="btn-group mt-4">
+      <a href="{% url 'home' %}" class="btn btn--primary"><i class="fas fa-house"></i> {% trans "Kryefaqja" %}</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

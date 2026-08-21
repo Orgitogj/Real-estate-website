@@ -1,0 +1,76 @@
+{% extends "superadmin/_base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Përdoruesit" %} — ValorEstate{% endblock %}
+{% block page_title %}{% trans "Përdoruesit e platformës" %}{% endblock %}
+{% block page_sub %}<p class="dash-header__sub">{{ total }} {% trans "llogari" %}</p>{% endblock %}
+
+{% block content %}
+
+<form method="get" class="table-toolbar">
+  <div class="table-toolbar__filters">
+    <div class="table-toolbar__search">
+      <input type="search" name="q" class="input" value="{{ q }}" placeholder="{% trans 'Emër, email ose përdorues…' %}" data-search-input>
+    </div>
+    <select name="role" class="input select" data-inline-select style="min-width:190px">
+      <option value="">{% trans "Të gjitha rolet" %}</option>
+      {% for value, label in roles %}
+        <option value="{{ value }}" {% if active_role == value %}selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <span class="table-count"><strong>{{ total }}</strong> {% trans "rezultate" %}</span>
+</form>
+
+{% if rows %}
+  <div class="table-wrap">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>{% trans "Përdoruesi" %}</th>
+          <th>{% trans "Email" %}</th>
+          <th>{% trans "Roli" %}</th>
+          <th>{% trans "Lidhja" %}</th>
+          <th>{% trans "Regjistruar" %}</th>
+          <th>{% trans "Hyrja e fundit" %}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in rows %}
+          <tr>
+            <td>
+              <div class="table__primary">
+                <span class="avatar avatar--sm">{{ row.user.get_full_name|default:row.user.username|initials }}</span>
+                <div>
+                  <span class="table__name">{{ row.user.get_full_name|default:row.user.username }}</span>
+                  <span class="table__sub">{{ row.user.username }}</span>
+                </div>
+              </div>
+            </td>
+            <td class="table__sub">{{ row.user.email|default:"—" }}</td>
+            <td>
+              <span class="badge badge--{% if row.role == 'superadmin' %}dark{% elif row.role == 'agency' %}gold{% elif row.role == 'agent' %}info{% else %}muted{% endif %}">
+                {{ row.role }}
+              </span>
+            </td>
+            <td class="table__sub">
+              {% if row.role == 'agency' %}
+                <a href="{% url 'superadmin:agency_overview' row.user.agency.pk %}">{{ row.user.agency.name }}</a>
+              {% elif row.role == 'agent' %}
+                {{ row.user.agent_profile.agency.name|default:"—" }}
+              {% else %}—{% endif %}
+            </td>
+            <td class="table__sub">{{ row.user.date_joined|date:"d/m/Y" }}</td>
+            <td class="table__sub">{{ row.user.last_login|date:"d/m/Y H:i"|default:"—" }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  {% include "components/pagination.html" with page_obj=page_obj %}
+{% else %}
+  {% empty_state title=_("Asnjë përdorues") icon="fa-users" %}
+{% endif %}
+
+{% endblock %}

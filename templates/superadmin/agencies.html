@@ -1,0 +1,97 @@
+{% extends "superadmin/_base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Agjencitë" %} — ValorEstate{% endblock %}
+{% block page_title %}{% trans "Agjencitë e platformës" %}{% endblock %}
+{% block page_sub %}<p class="dash-header__sub">{{ total }} {% trans "agjenci të regjistruara" %}</p>{% endblock %}
+
+{% block header_actions %}
+  <a href="{% url 'superadmin:agency_add' %}" class="btn btn--primary btn--sm"><i class="fas fa-plus"></i> {% trans "Regjistro agjenci" %}</a>
+{% endblock %}
+
+{% block content %}
+
+<div class="alert alert--info">
+  <i class="fas fa-lock"></i>
+  <span>{% trans "Klikoni «Shiko» për të hapur hapësirën e punës së një agjencie në modalitetin READ-ONLY." %}</span>
+</div>
+
+<form method="get" class="table-toolbar">
+  <div class="table-toolbar__filters">
+    <div class="table-toolbar__search">
+      <input type="search" name="q" class="input" value="{{ q }}" placeholder="{% trans 'Emër, email, NIPT ose qytet…' %}" data-search-input>
+    </div>
+    <select name="status" class="input select" data-inline-select style="min-width:180px">
+      <option value="">{% trans "Të gjitha" %}</option>
+      <option value="active" {% if active_status == 'active' %}selected{% endif %}>{% trans "Aktive" %}</option>
+      <option value="inactive" {% if active_status == 'inactive' %}selected{% endif %}>{% trans "Pezulluar" %}</option>
+    </select>
+  </div>
+  <span class="table-count"><strong>{{ total }}</strong> {% trans "rezultate" %}</span>
+</form>
+
+{% if agencies %}
+  <div class="table-wrap">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>{% trans "Agjencia" %}</th>
+          <th>{% trans "Lokacioni" %}</th>
+          <th>{% trans "Prona" %}</th>
+          <th>{% trans "Agjentë" %}</th>
+          <th>{% trans "Kërkesa" %}</th>
+          <th>{% trans "Statusi" %}</th>
+          <th>{% trans "Veprim" %}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for agency in agencies %}
+          <tr>
+            <td>
+              <div class="table__primary">
+                {% if agency.logo %}
+                  <img src="{{ agency.logo.url }}" alt="" class="table__thumb" style="object-fit:contain;background:var(--surface-alt)">
+                {% else %}
+                  <span class="avatar avatar--sm">{{ agency.name|initials }}</span>
+                {% endif %}
+                <div>
+                  <span class="table__name">{{ agency.name }}</span>
+                  <span class="table__sub">{{ agency.email }}{% if agency.nipt %} · {{ agency.nipt }}{% endif %}</span>
+                </div>
+              </div>
+            </td>
+            <td class="table__sub">{{ agency.city|default:"—" }}</td>
+            <td style="font-weight:600">{{ agency.properties_total }}</td>
+            <td class="table__sub">{{ agency.agents_total }}</td>
+            <td class="table__sub">{{ agency.leads_total }}</td>
+            <td>
+              <span class="badge badge--{% if agency.is_active %}success{% else %}danger{% endif %}">
+                {% if agency.is_active %}{% trans "Aktive" %}{% else %}{% trans "Pezulluar" %}{% endif %}
+              </span>
+            </td>
+            <td class="table__actions">
+              <a href="{% url 'superadmin:agency_overview' agency.pk %}" class="btn btn--dark btn--xs">
+                <i class="fas fa-eye"></i> {% trans "Shiko" %}
+              </a>
+              <form method="post" action="{% url 'superadmin:agency_suspend' agency.pk %}" style="display:inline"
+                    data-confirm="{% trans 'Të ndryshohet statusi i kësaj agjencie?' %}">
+                {% csrf_token %}
+                <input type="hidden" name="next" value="{% url 'superadmin:agencies' %}">
+                <button type="submit" class="icon-btn" title="{% trans 'Aktivizo / Pezullo' %}">
+                  <i class="fas fa-power-off"></i>
+                </button>
+              </form>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  {% include "components/pagination.html" with page_obj=page_obj %}
+{% else %}
+  {% url 'superadmin:agency_add' as add_url %}
+  {% empty_state title=_("Asnjë agjenci") message=_("Regjistroni agjencinë e parë për të filluar.") icon="fa-building-user" action_url=add_url action_label=_("Regjistro agjenci") %}
+{% endif %}
+
+{% endblock %}

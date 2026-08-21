@@ -1,0 +1,142 @@
+{% extends "account/_base.html" %}
+{% load static i18n humanize %}
+
+{% block title %}{% trans "Llogaria ime" %} — ValorEstate{% endblock %}
+{% block page_title %}{% trans "Përmbledhje" %}{% endblock %}
+{% block page_sub %}
+  <p class="dash-header__sub">{% trans "Mirë se erdhët" %}, {{ user.get_full_name|default:user.username }}</p>
+{% endblock %}
+
+{% block header_actions %}
+  <a href="{% url 'property_list' %}" class="btn btn--primary btn--sm">
+    <i class="fas fa-magnifying-glass"></i> {% trans "Kërko prona" %}
+  </a>
+{% endblock %}
+
+{% block content %}
+<div data-dashboard="{% url 'account:dashboard_data' %}">
+
+  {% include "components/_period_picker.html" %}
+
+  <div class="mt-5">{% include "components/_kpi_grid.html" %}</div>
+
+  <div class="panel-grid panel-grid--2-1 mt-5">
+    <section class="panel">
+      <div class="panel__head">
+        <div>
+          <span class="panel__title"><i class="fas fa-chart-line"></i> {% trans "Aktiviteti juaj" %}</span>
+          <div class="panel__sub">{% trans "Prona të ruajtura dhe kërkesa të dërguara" %}</div>
+        </div>
+      </div>
+      <div class="panel__body">
+        <div class="chart-box chart-box--lg is-loading">
+          <canvas id="chart-saved"></canvas>
+          {% include "components/_chart_states.html" with empty_title=_("Ende asnjë aktivitet") empty_text=_("Ruani një pronë ose dërgoni një kërkesë dhe aktiviteti juaj do të shfaqet këtu.") %}
+        </div>
+      </div>
+    </section>
+
+    {% include "components/_pending_actions.html" %}
+  </div>
+
+  <div class="panel-grid panel-grid--1-1 mt-5">
+    <section class="panel">
+      <div class="panel__head">
+        <span class="panel__title"><i class="fas fa-layer-group"></i> {% trans "Çfarë po kërkoni" %}</span>
+      </div>
+      <div class="panel__body">
+        <div class="chart-box chart-box--md is-loading">
+          <canvas id="chart-saved-types"></canvas>
+          {% include "components/_chart_states.html" with empty_title=_("Asnjë pronë e ruajtur") empty_text=_("Kur të ruani prona, do të shihni se cilat kategori ju interesojnë më shumë.") %}
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel__head">
+        <span class="panel__title"><i class="fas fa-chart-pie"></i> {% trans "Blerje apo qira" %}</span>
+      </div>
+      <div class="panel__body">
+        <div class="chart-box chart-box--sm is-loading">
+          <canvas id="chart-saved-split"></canvas>
+          {% include "components/_chart_states.html" with empty_title=_("Asnjë pronë e ruajtur") empty_text=_("Shpërndarja shfaqet pas pronës së parë të ruajtur.") %}
+        </div>
+        <div class="donut-legend" data-donut-legend="chart-saved-split"></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="panel-grid panel-grid--1-2 mt-5">
+    <section class="panel">
+      <div class="panel__head">
+        <span class="panel__title"><i class="fas fa-location-dot"></i> {% trans "Qytetet që ju interesojnë" %}</span>
+      </div>
+      <div class="panel__body">
+        <div class="chart-box is-loading" data-rank-list="top_locations" style="min-height:200px">
+          <div class="rank-list" data-rank-target="top_locations"></div>
+          {% include "components/_chart_states.html" with empty_title=_("Asnjë lokacion") empty_text=_("Qytetet renditen sipas pronave që keni ruajtur.") %}
+        </div>
+      </div>
+    </section>
+
+    {% include "components/_activity_feed.html" %}
+  </div>
+
+  <div class="panel-grid panel-grid--2-1 mt-5">
+    <section class="panel">
+      <div class="panel__head">
+        <span class="panel__title"><i class="fas fa-heart"></i> {% trans "Të preferuarat e fundit" %}</span>
+        <a href="{% url 'account:favorites' %}" class="btn btn--ghost btn--sm">
+          {% trans "Të gjitha" %} <i class="fas fa-arrow-right"></i>
+        </a>
+      </div>
+      {% if recent_favorites %}
+        <div class="panel__body">
+          <div class="grid grid--2">
+            {% for property in recent_favorites %}{% property_card property favorite_ids %}{% endfor %}
+          </div>
+        </div>
+      {% else %}
+        <div class="panel__body">
+          {% url 'property_list' as browse_url %}
+          {% empty_state title=_("Ende asnjë pronë e ruajtur") message=_("Klikoni zemrën në çdo listim për ta ruajtur këtu.") icon="fa-heart" action_url=browse_url action_label=_("Shfleto pronat") %}
+        </div>
+      {% endif %}
+    </section>
+
+    <section class="panel">
+      <div class="panel__head">
+        <span class="panel__title"><i class="fas fa-bolt"></i> {% trans "Veprime të shpejta" %}</span>
+      </div>
+      <div class="panel__body">
+        <div class="quick-actions">
+          <a href="{% url 'property_list' %}" class="quick-action">
+            <i class="fas fa-magnifying-glass"></i> {% trans "Kërko prona" %}
+          </a>
+          <a href="{% url 'property_map' %}" class="quick-action">
+            <i class="fas fa-map-location-dot"></i> {% trans "Harta" %}
+          </a>
+          <a href="{% url 'account:favorites' %}" class="quick-action">
+            <i class="fas fa-heart"></i> {% trans "Të preferuarat" %}
+          </a>
+          <a href="{% url 'account:inquiries' %}" class="quick-action">
+            <i class="fas fa-inbox"></i> {% trans "Kërkesat e mia" %}
+          </a>
+          <a href="{% url 'valuation' %}" class="quick-action">
+            <i class="fas fa-scale-balanced"></i> {% trans "Vlerëso pronën" %}
+          </a>
+          <a href="{% url 'account:profile' %}" class="quick-action">
+            <i class="fas fa-user-gear"></i> {% trans "Profili" %}
+          </a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://unpkg.com/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script type="module" src="{% static 'js/dashboard-analytics.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,131 @@
+{% extends "superadmin/agency/_base.html" %}
+{% load i18n %}
+
+{% block title %}{{ agency.name }} — {% trans "Përmbledhje" %}{% endblock %}
+{% block page_title %}{% trans "Përmbledhje e agjencisë" %}{% endblock %}
+
+{% block workspace %}
+
+<div class="stat-row">
+  {% stat_card _("Prona totale") stats.properties_total "fa-building" "default" %}
+  {% stat_card _("Prona aktive") stats.properties_active "fa-circle-check" "success" %}
+  {% stat_card _("Agjentë") stats.agents_total "fa-user-tie" "info" %}
+  {% stat_card _("Kërkesa") stats.leads_total "fa-inbox" "danger" %}
+</div>
+
+<div class="panel-row panel-row--2-1">
+
+  <div class="card">
+    <div class="card__head">
+      <span class="card__title"><i class="fas fa-ranking-star"></i> {% trans "Performanca e agjentëve" %}</span>
+      <a href="{% url 'superadmin:agency_agents' agency.pk %}" class="btn btn--ghost btn--sm">{% trans "Të gjithë" %}</a>
+    </div>
+    <div>
+      {% for agent in agent_performance %}
+        <div class="perf-row">
+          {% if agent.photo %}
+            <img src="{{ agent.photo.url }}" alt="" class="avatar avatar--sm">
+          {% else %}
+            <span class="avatar avatar--sm">{{ agent.full_name|initials }}</span>
+          {% endif %}
+          <div class="perf-row__body">
+            <div class="perf-row__name">{{ agent.full_name }}</div>
+            <div class="perf-row__meta">
+              {{ agent.active_props }} {% trans "prona" %} · {{ agent.total_leads }} {% trans "kërkesa" %} · {{ agent.total_deals }} {% trans "marrëveshje" %}
+            </div>
+            <div class="progress">
+              <div class="progress__bar" style="width:{% widthratio agent.active_props stats.properties_total|default:1 100 %}%"></div>
+            </div>
+          </div>
+          <span class="badge badge--{% if agent.is_active %}success{% else %}muted{% endif %}">
+            {% if agent.is_active %}{% trans "Aktiv" %}{% else %}{% trans "Joaktiv" %}{% endif %}
+          </span>
+        </div>
+      {% empty %}
+        <div class="card__body">{% empty_state title=_("Asnjë agjent") icon="fa-user-tie" %}</div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="flex flex-col gap-5">
+    <div class="card card--pad">
+      <h3 class="card__title mb-4"><i class="fas fa-chart-simple"></i> {% trans "Të gjitha shifrat" %}</h3>
+      <div class="kv-list">
+        <div class="kv-list__row"><span class="kv-list__key">{% trans "Prona premium" %}</span><span class="kv-list__value">{{ stats.properties_featured }}</span></div>
+        <div class="kv-list__row"><span class="kv-list__key">{% trans "Agjentë aktivë" %}</span><span class="kv-list__value">{{ stats.agents_active }}</span></div>
+        <div class="kv-list__row"><span class="kv-list__key">{% trans "Klientë CRM" %}</span><span class="kv-list__value">{{ stats.clients_total }}</span></div>
+        <div class="kv-list__row"><span class="kv-list__key">{% trans "Kërkesa të reja" %}</span><span class="kv-list__value">{{ stats.leads_new }}</span></div>
+        <div class="kv-list__row"><span class="kv-list__key">{% trans "Vizita" %}</span><span class="kv-list__value">{{ stats.visits_total }}</span></div>
+        <div class="kv-list__row"><span class="kv-list__key">{% trans "Vlerësime" %}</span><span class="kv-list__value">{{ stats.valuations_total }}</span></div>
+        <div class="kv-list__row"><span class="kv-list__key">{% trans "Marrëveshje" %}</span><span class="kv-list__value">{{ stats.deals_total }}</span></div>
+        <div class="kv-list__row"><span class="kv-list__key">{% trans "Vlera totale" %}</span><span class="kv-list__value">{{ stats.deals_value|money:"EUR" }}</span></div>
+        <div class="kv-list__row"><span class="kv-list__key">{% trans "Shikime" %}</span><span class="kv-list__value">{{ stats.views_total }}</span></div>
+      </div>
+    </div>
+
+    <div class="card card--pad">
+      <h3 class="card__title mb-4"><i class="fas fa-file-csv"></i> {% trans "Eksporto të dhënat" %}</h3>
+      <p class="text-muted mb-4" style="font-size:var(--fs-xs)">
+        <i class="fas fa-lock"></i> {% trans "Eksporti është veprim leximi dhe kufizohet vetëm te kjo agjenci." %}
+      </p>
+      <div class="export-grid">
+        {% for dataset in exports %}
+          <a href="{% url 'superadmin:agency_export' agency.pk dataset %}" class="export-card">
+            <i class="fas fa-download"></i> {{ dataset|capfirst }}
+          </a>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="panel-row">
+  <div class="card">
+    <div class="card__head">
+      <span class="card__title"><i class="fas fa-building"></i> {% trans "Pronat e fundit" %}</span>
+      <a href="{% url 'superadmin:agency_properties' agency.pk %}" class="btn btn--ghost btn--sm">{% trans "Të gjitha" %}</a>
+    </div>
+    <div class="mini-list">
+      {% for property in recent_properties %}
+        <a href="{{ property.get_absolute_url }}" class="mini-list__item" target="_blank" rel="noopener">
+          {% if property.cover_url %}
+            <img src="{{ property.cover_url }}" alt="" class="table__thumb">
+          {% else %}
+            <span class="table__thumb table__thumb--placeholder"><i class="fas fa-building"></i></span>
+          {% endif %}
+          <div class="mini-list__body">
+            <div class="mini-list__title clamp-2">{{ property.title }}</div>
+            <div class="mini-list__meta">{{ property.listing_id }} · {{ property.city }}</div>
+          </div>
+          <div class="mini-list__aside text-gold" style="font-weight:600">{{ property.price|money:property.currency }}</div>
+        </a>
+      {% empty %}
+        <div class="mini-list__item"><span class="text-muted" style="font-size:var(--fs-sm)">{% trans "Asnjë pronë." %}</span></div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card__head">
+      <span class="card__title"><i class="fas fa-inbox"></i> {% trans "Kërkesat e fundit" %}</span>
+      <a href="{% url 'superadmin:agency_leads' agency.pk %}" class="btn btn--ghost btn--sm">{% trans "Të gjitha" %}</a>
+    </div>
+    <div class="mini-list">
+      {% for lead in recent_leads %}
+        <div class="mini-list__item">
+          <span class="avatar avatar--sm">{{ lead.name|initials }}</span>
+          <div class="mini-list__body">
+            <div class="mini-list__title">{{ lead.name }}</div>
+            <div class="mini-list__meta clamp-2">{{ lead.property.title|default:"—" }}</div>
+          </div>
+          <span class="badge badge--{{ lead.status|status_tone }}">{{ lead.get_status_display }}</span>
+        </div>
+      {% empty %}
+        <div class="mini-list__item"><span class="text-muted" style="font-size:var(--fs-sm)">{% trans "Asnjë kërkesë." %}</span></div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+{% endblock %}
