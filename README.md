@@ -258,6 +258,8 @@ The project settings use PostgreSQL, so the command above needs a reachable data
 - **No email verification** on customer registration.
 - **Valuation is a request form**, not an automatic price estimator. There is no mortgage or loan calculator.
 - **Translation catalogs.** `ARCHITECTURE.md` says gettext tools were not available when the catalogs were generated. New strings need `makemessages -a` and `compilemessages` once gettext is installed, or they fall back to Albanian.
+- **Some form labels are not translated.** Many model `verbose_name` values are plain Albanian strings, so in the English UI fields such as "Lloji i pronës" or "Telefon" stay in Albanian.
+- **`seed_demo` creates no property photos**, so demo listings show a placeholder icon instead of a gallery.
 - **CDN dependencies.** Leaflet, Chart.js and icons load from external CDNs, so maps and charts need internet access.
 - **Local media storage** only, with no cloud storage backend.
 - **Sessions last a year** (`SESSION_COOKIE_AGE`), refreshed on every request.
