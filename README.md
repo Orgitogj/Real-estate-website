@@ -10,13 +10,9 @@ A multi-agency real estate platform built with Django: public property search wi
 
 ## Screenshots
 
-<!-- TODO: add screenshots to docs/screenshots/ and reference them here, e.g.
-![Home](docs/screenshots/home.png)
-![Property search and map](docs/screenshots/search-map.png)
-![Agency dashboard](docs/screenshots/agency-dashboard.png)
-![SuperAdmin analytics](docs/screenshots/superadmin-analytics.png)
--->
-_No screenshots yet._
+![Home page with search](docs/screenshots/home.png)
+![Property detail with inquiry form](docs/screenshots/property-detail.png)
+![Property valuation request](docs/screenshots/valuation.png)
 
 ## Highlights
 
@@ -41,7 +37,6 @@ _No screenshots yet._
 - [Deployment notes](#deployment-notes)
 - [Known limitations](#known-limitations)
 - [How to review](#how-to-review)
-- [Author and license](#author-and-license)
 
 ## Features
 
@@ -274,9 +269,3 @@ The project settings use PostgreSQL, so the command above needs a reachable data
 - Search: `filters.py`, `services/search.py`, `tests/test_search.py`.
 - Security: `middleware.py`, `ratelimit.py`, `validators.py`, `services/exports.py`, `tests/test_security.py`.
 - Seeing it live: run `seed_demo`, then browse the SuperAdmin dashboard, an agency drill-down and the agency panel.
-
-## Author and license
-
-- **Author:** TODO (add your name)
-- **Contact:** TODO (add email / LinkedIn)
-- **License:** TODO (no license file exists in the repo; add one before sharing publicly)
