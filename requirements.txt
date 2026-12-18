@@ -1,0 +1,10 @@
+# Direct dependencies only (versions are the ones the test suite was run against).
+# Django's own dependencies (asgiref, sqlparse, tzdata) are pulled in automatically.
+Django==6.0.7
+django-modeltranslation==0.20.3
+Pillow==12.3.0
+psycopg2-binary==2.9.12
+python-decouple==3.8
+
+# Optional: only needed if you set REDIS_URL (Django's RedisCache backend).
+# redis
